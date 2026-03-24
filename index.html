@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francisco di Rago | Asesor Inmobiliario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-dark: #1a1a1a;
+            --color-gray: #4a4a4a;
+            --color-light: #f5f5f5;
+            --color-accent: #d4a574;
+            --color-accent-dark: #b8915f;
+            --font-display: 'Georgia', serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--color-accent);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header img {
+            max-height: 60px;
+            width: auto;
+            margin-bottom: 20px;
+            filter: brightness(1.1);
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: 2.5em;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: var(--color-accent);
+            font-weight: 300;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* PROFILE SECTION */
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+            align-items: start;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .profile-photo {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #999;
+            font-size: 0.95em;
+        }
+
+        .profile-photo.empty {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+        }
+
+        .profile-info h2 {
+            font-family: var(--font-display);
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+
+        .profile-info p {
+            font-size: 1em;
+            color: var(--color-gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .edad {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.3s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.5s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.7s; }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.8em;
+            color: var(--color-dark);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--color-accent);
+            display: inline-block;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--color-accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-card h3 {
+            color: var(--color-accent);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            font-family: var(--font-display);
+        }
+
+        .info-card p {
+            color: var(--color-gray);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        .history-text {
+            background: white;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--color-accent);
+            color: var(--color-gray);
+            line-height: 1.9;
+            font-size: 0.98em;
+            text-align: justify;
+        }
+
+        /* VALUE PROPOSITION */
+        .value-section {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+        }
+
+        .value-section .section-title {
+            color: white;
+            border-bottom-color: var(--color-accent);
+        }
+
+        .value-section .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: var(--color-accent);
+            color: white;
+        }
+
+        .value-section .info-card h3 {
+            color: var(--color-accent);
+        }
+
+        .value-section .info-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            background: var(--color-accent);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item a,
+        .contact-item p {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            word-break: break-all;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--color-gray);
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>Francisco di Rago</h1>
+        <p>Asesor Inmobiliario Profesional</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- PROFILE SECTION -->
+        <section class="profile-section">
+            <!-- FOTO DEL ASESOR -->
+            <div class="profile-photo">
+                <img src="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg" alt="Francisco di Rago">
+            </div>
+
+            <!-- INFORMACIÓN PERSONAL -->
+            <div class="profile-info">
+                <h2>Sobre mí</h2>
+                <div class="edad">48 años (4 de abril)</div>
+                
+                <p>Soy Francisco di Rago, asesor inmobiliario especializado en propiedades y desarrollos en City Bell, Gonnet y La Plata.</p>
+                
+                <p>Me enfoco en brindar un servicio cercano, profesional y ordenado, acompañando a cada cliente con empatía, paciencia y compromiso durante todo el proceso de compra o venta.</p>
+            </div>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="section">
+            <h2 class="section-title">Mi recorrido profesional</h2>
+            <div class="history-text">
+                <p>Comencé mi camino en el rubro inmobiliario hace 8 años, con la convicción de que detrás de cada operación hay una historia personal importante. Con el tiempo fui consolidando una forma de trabajo basada en la prolijidad, la confianza y la atención personalizada, entendiendo que cada cliente necesita un acompañamiento distinto. Hoy me especializo en asesorar tanto a familias como a inversores, siempre buscando que cada operación sea clara, segura y satisfactoria.</p>
+            </div>
+        </section>
+
+        <!-- ESPECIALIZACIÓN -->
+        <section class="section">
+            <h2 class="section-title">Especialización</h2>
+            <div class="section-content">
+                <div class="info-card">
+                    <h3>📍 Zonas de trabajo</h3>
+                    <p>La Plata, City Bell y Gonnet</p>
+                </div>
+                <div class="info-card">
+                    <h3>🏠 Tipos de propiedades</h3>
+                    <p>Casas, departamentos, lotes y desarrollos inmobiliarios</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN LABORAL -->
+        <section class="section">
+            <h2 class="section-title">Datos laborales</h2>
+            <div class="section-content">
+                <div class="info-card">
+                    <h3>Rol</h3>
+                    <p>Asesor Inmobiliario</p>
+                </div>
+                <div class="info-card">
+                    <h3>Oficina</h3>
+                    <p>Century 21 Esposito</p>
+                </div>
+                <div class="info-card">
+                    <h3>Martillero responsable</h3>
+                    <p>Adolfo Esposito<br>Col. 7307</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPUESTA DE VALOR -->
+        <section class="section value-section">
+            <h2 class="section-title">¿Por qué trabajar conmigo?</h2>
+            <div class="section-content">
+                <div class="info-card">
+                    <h3>Mi diferencia</h3>
+                    <p>Priorizo la empatía, la paciencia y la prolijidad en cada operación. No busco solo concretar una venta, sino representar los intereses de cada cliente como si fueran propios, brindando asesoramiento claro y responsable.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Compromiso real</h3>
+                    <p>Ofrezco cercanía, compromiso y seguimiento real durante todo el proceso. Entiendo que comprar o vender una propiedad es una decisión importante, por eso acompaño a cada cliente con dedicación y transparencia.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Atención personalizada</h3>
+                    <p>Cada cliente y cada propiedad son distintos. Trabajo de manera intuitiva, profesional y enfocada en encontrar soluciones concretas para que la experiencia sea lo más ordenada y tranquila posible.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="section contact-section">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>📱 WhatsApp</h4>
+                    <a href="https://wa.me/5492215929767">221-5929767</a>
+                </div>
+                <div class="contact-item">
+                    <h4>✉️ Email</h4>
+                    <a href="mailto:fdirago@c21esposito.com.ar">fdirago@c21esposito.com.ar</a>
+                </div>
+                <div class="contact-item">
+                    <h4>📸 Instagram</h4>
+                    <a href="https://instagram.com/franciscodiragoc21espostio" target="_blank">@franciscodiragoc21espostio</a>
+                </div>
+                <div class="contact-item">
+                    <h4>📍 Oficina</h4>
+                    <p>Calle 473 (Cantilo) Nro 724</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 Francisco di Rago | Asesor Inmobiliario Profesional</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>

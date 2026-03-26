@@ -65,7 +65,7 @@
         }
 
         header img {
-            max-height: 120px;
+            max-height: 180px;
             width: auto;
             margin-bottom: 20px;
             filter: brightness(1.1);
@@ -83,6 +83,52 @@
             font-size: 1.1em;
             color: var(--color-accent);
             font-weight: 300;
+        }
+
+        /* NAVEGACIÓN */
+        .main-nav {
+            background: white;
+            border-bottom: 2px solid var(--color-accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            border: none;
+            background: none;
+            color: var(--color-dark);
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-btn.active {
+            color: var(--color-accent);
+            border-bottom-color: var(--color-accent);
+        }
+
+        /* SECCIONES PRINCIPALES */
+        .main-section {
+            display: none;
+        }
+
+        .main-section.active {
+            display: block;
         }
 
         /* MAIN CONTAINER */
@@ -302,6 +348,174 @@
             text-decoration: underline;
         }
 
+        /* PROPIEDADES */
+        .properties-header {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--color-accent);
+            background: white;
+            color: var(--color-accent);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-photos {
+            position: relative;
+            width: 100%;
+            height: 375px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .property-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .property-photo.active {
+            display: block;
+        }
+
+        .photo-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .photo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-dot.active {
+            background: var(--color-accent);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .photo-arrows {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            pointer-events: none;
+        }
+
+        .arrow-btn {
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .arrow-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .property-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .property-data {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .property-data-item {
+            text-align: center;
+        }
+
+        .property-data-item label {
+            display: block;
+            font-size: 0.85em;
+            color: var(--color-gray);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .property-data-item value {
+            display: block;
+            font-size: 1.1em;
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        .property-zone {
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--color-gray);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
         /* FOOTER */
         footer {
             text-align: center;
@@ -371,6 +585,10 @@
             .contact-grid {
                 grid-template-columns: 1fr;
             }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -386,114 +604,233 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <div class="container">
-        <!-- PROFILE SECTION -->
-        <section class="profile-section">
-            <!-- FOTO DEL ASESOR -->
-            <div class="profile-photo">
-                <img src="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg" alt="Francisco di Rago">
-            </div>
+    <!-- NAVEGACIÓN -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('about')">Sobre mí</button>
+            <button class="nav-btn" onclick="showSection('properties')">Propiedades</button>
+        </div>
+    </nav>
 
-            <!-- INFORMACIÓN PERSONAL -->
-            <div class="profile-info">
-                <h2>Sobre mí</h2>
-                <div class="edad">48 años (4 de abril)</div>
+    <!-- SECCIÓN: SOBRE MÍ -->
+    <div id="about-section" class="main-section active">
+        <div class="container">
+            <!-- PROFILE SECTION -->
+            <section class="profile-section">
+                <!-- FOTO DEL ASESOR -->
+                <div class="profile-photo">
+                    <img src="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg" alt="Francisco di Rago">
+                </div>
+
+                <!-- INFORMACIÓN PERSONAL -->
+                <div class="profile-info">
+                    <h2>Sobre mí</h2>
+                    <div class="edad">48 años (4 de abril 1977)</div>
+                    
+                    <p>Soy Francisco di Rago, asesor inmobiliario especializado en propiedades y desarrollos en City Bell, Gonnet y La Plata.</p>
+                    
+                    <p>Me enfoco en brindar un servicio cercano, profesional y ordenado, acompañando a cada cliente con empatía, paciencia y compromiso durante todo el proceso de compra o venta.</p>
+                </div>
+            </section>
+
+            <!-- HISTORIA -->
+            <section class="section">
+                <h2 class="section-title">Mi recorrido profesional</h2>
+                <div class="history-text">
+                    <p>Comencé mi camino en el rubro inmobiliario hace 8 años, con la convicción de que detrás de cada operación hay una historia personal importante. Con el tiempo fui consolidando una forma de trabajo basada en la prolijidad, la confianza y la atención personalizada, entendiendo que cada cliente necesita un acompañamiento distinto. Hoy me especializo en asesorar tanto a familias como a inversores, siempre buscando que cada operación sea clara, segura y satisfactoria.</p>
+                </div>
+            </section>
+
+            <!-- ESPECIALIZACIÓN -->
+            <section class="section">
+                <h2 class="section-title">Especialización</h2>
+                <div class="section-content">
+                    <div class="info-card">
+                        <h3>📍 Zonas de trabajo</h3>
+                        <p>La Plata, City Bell y Gonnet</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🏠 Tipos de propiedades</h3>
+                        <p>Casas, departamentos, lotes, galpones y desarrollos inmobiliarios</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INFORMACIÓN LABORAL -->
+            <section class="section">
+                <h2 class="section-title">Datos laborales</h2>
+                <div class="section-content">
+                    <div class="info-card">
+                        <h3>Rol</h3>
+                        <p>Asesor Inmobiliario</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Oficina</h3>
+                        <p>Century 21 Esposito</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Martillero responsable</h3>
+                        <p>Adolfo Esposito<br>Col. 7307</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROPUESTA DE VALOR -->
+            <section class="section value-section">
+                <h2 class="section-title">¿Por qué trabajar conmigo?</h2>
+                <div class="section-content">
+                    <div class="info-card">
+                        <h3>Mi diferencia</h3>
+                        <p>Priorizo la empatía, la paciencia y la prolijidad en cada operación. No busco solo concretar una venta, sino representar los intereses de cada cliente como si fueran propios, brindando asesoramiento claro y responsable.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Compromiso real</h3>
+                        <p>Ofrezco cercanía, compromiso y seguimiento real durante todo el proceso. Entiendo que comprar o vender una propiedad es una decisión importante, por eso acompaño a cada cliente con dedicación y transparencia.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Atención personalizada</h3>
+                        <p>Cada cliente y cada propiedad son distintos. Trabajo de manera intuitiva, profesional y enfocada en encontrar soluciones concretas para que la experiencia sea lo más ordenada y tranquila posible.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACTO -->
+            <section class="section contact-section">
+                <h2 class="section-title">Contacto</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h4>📱 WhatsApp</h4>
+                        <a href="https://wa.me/5492215929767">221-5929767</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>✉️ Email</h4>
+                        <a href="mailto:fdirago@c21esposito.com.ar">fdirago@c21esposito.com.ar</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📸 Instagram</h4>
+                        <a href="https://instagram.com/franciscodiragoc21esposito" target="_blank">@franciscodiragoc21esposito</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Oficina</h4>
+                        <p>Calle 473 (Cantilo) Nro 724</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: PROPIEDADES -->
+    <div id="properties-section" class="main-section">
+        <div class="container">
+            <section class="section">
+                <h2 class="section-title">Propiedades en venta</h2>
                 
-                <p>Soy Francisco di Rago, asesor inmobiliario especializado en propiedades y desarrollos en City Bell, Gonnet y La Plata.</p>
-                
-                <p>Me enfoco en brindar un servicio cercano, profesional y ordenado, acompañando a cada cliente con empatía, paciencia y compromiso durante todo el proceso de compra o venta.</p>
-            </div>
-        </section>
+                <!-- FILTROS -->
+                <div class="properties-header">
+                    <button class="filter-btn active" onclick="filterProperties('todos')">Todas</button>
+                    <button class="filter-btn" onclick="filterProperties('casas')">Casas</button>
+                    <button class="filter-btn" onclick="filterProperties('departamentos')">Departamentos</button>
+                    <button class="filter-btn" onclick="filterProperties('galpones')">Galpones</button>
+                    <button class="filter-btn" onclick="filterProperties('lotes')">Lotes</button>
+                </div>
 
-        <!-- HISTORIA -->
-        <section class="section">
-            <h2 class="section-title">Mi recorrido profesional</h2>
-            <div class="history-text">
-                <p>Comencé mi camino en el rubro inmobiliario hace 8 años, con la convicción de que detrás de cada operación hay una historia personal importante. Con el tiempo fui consolidando una forma de trabajo basada en la prolijidad, la confianza y la atención personalizada, entendiendo que cada cliente necesita un acompañamiento distinto. Hoy me especializo en asesorar tanto a familias como a inversores, siempre buscando que cada operación sea clara, segura y satisfactoria.</p>
-            </div>
-        </section>
-
-        <!-- ESPECIALIZACIÓN -->
-        <section class="section">
-            <h2 class="section-title">Especialización</h2>
-            <div class="section-content">
-                <div class="info-card">
-                    <h3>📍 Zonas de trabajo</h3>
-                    <p>La Plata, City Bell y Gonnet</p>
+                <!-- TARJETAS DE PROPIEDADES -->
+                <div class="properties-grid">
+                    <!-- AQUÍ IRÁN LAS TARJETAS DE PROPIEDADES -->
                 </div>
-                <div class="info-card">
-                    <h3>🏠 Tipos de propiedades</h3>
-                    <p>Casas, departamentos, lotes, galpones y desarrollos inmobiliarios</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- INFORMACIÓN LABORAL -->
-        <section class="section">
-            <h2 class="section-title">Datos laborales</h2>
-            <div class="section-content">
-                <div class="info-card">
-                    <h3>Rol</h3>
-                    <p>Asesor Inmobiliario</p>
-                </div>
-                <div class="info-card">
-                    <h3>Oficina</h3>
-                    <p>Century 21 Esposito</p>
-                </div>
-                <div class="info-card">
-                    <h3>Martillero responsable</h3>
-                    <p>Adolfo Esposito<br>Col. 7307</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROPUESTA DE VALOR -->
-        <section class="section value-section">
-            <h2 class="section-title">¿Por qué trabajar conmigo?</h2>
-            <div class="section-content">
-                <div class="info-card">
-                    <h3>Mi diferencia</h3>
-                    <p>Priorizo la empatía, la paciencia y la prolijidad en cada operación. No busco solo concretar una venta, sino representar los intereses de cada cliente como si fueran propios, brindando asesoramiento claro y responsable.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Compromiso real</h3>
-                    <p>Ofrezco cercanía, compromiso y seguimiento real durante todo el proceso. Entiendo que comprar o vender una propiedad es una decisión importante, por eso acompaño a cada cliente con dedicación y transparencia.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Atención personalizada</h3>
-                    <p>Cada cliente y cada propiedad son distintos. Trabajo de manera intuitiva, profesional y enfocada en encontrar soluciones concretas para que la experiencia sea lo más ordenada y tranquila posible.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACTO -->
-        <section class="section contact-section">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <h4>📱 WhatsApp</h4>
-                    <a href="https://wa.me/5492215929767">221-5929767</a>
-                </div>
-                <div class="contact-item">
-                    <h4>✉️ Email</h4>
-                    <a href="mailto:fdirago@c21esposito.com.ar">fdirago@c21esposito.com.ar</a>
-                </div>
-                <div class="contact-item">
-                    <h4>📸 Instagram</h4>
-                    <a href="https://instagram.com/franciscodiragoc21esposito" target="_blank">@franciscodiragoc21esposito</a>
-                </div>
-                <div class="contact-item">
-                    <h4>📍 Oficina</h4>
-                    <p>Calle 473 (Cantilo) Nro 724</p>
-                </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </div>
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2024 Francisco di Rago | Asesor Inmobiliario</p>
+        <p>&copy; 2026 Francisco di Rago | Asesor Inmobiliario</p>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><scri
+    <script>
+        // FUNCIÓN: Mostrar sección (Sobre mí o Propiedades)
+        function showSection(section) {
+            // Ocultar todas las secciones
+            document.getElementById('about-section').classList.remove('active');
+            document.getElementById('properties-section').classList.remove('active');
+            
+            // Quitar active de todos los botones
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Mostrar la sección seleccionada
+            if (section === 'about') {
+                document.getElementById('about-section').classList.add('active');
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            } else if (section === 'properties') {
+                document.getElementById('properties-section').classList.add('active');
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            }
+        }
+
+        // FUNCIÓN: Cambiar a siguiente foto
+        function nextPhoto(e) {
+            e.stopPropagation();
+            const card = e.target.closest('.property-card');
+            const photos = card.querySelectorAll('.property-photo');
+            const dots = card.querySelectorAll('.photo-dot');
+            let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
+            let nextIndex = (currentIndex + 1) % photos.length;
+            
+            photos.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            photos[nextIndex].classList.add('active');
+            dots[nextIndex].classList.add('active');
+        }
+
+        // FUNCIÓN: Cambiar a foto anterior
+        function prevPhoto(e) {
+            e.stopPropagation();
+            const card = e.target.closest('.property-card');
+            const photos = card.querySelectorAll('.property-photo');
+            const dots = card.querySelectorAll('.photo-dot');
+            let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
+            let prevIndex = (currentIndex - 1 + photos.length) % photos.length;
+            
+            photos.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            photos[prevIndex].classList.add('active');
+            dots[prevIndex].classList.add('active');
+        }
+
+        // FUNCIÓN: Ir a foto específica
+        function goToPhoto(e, index) {
+            e.stopPropagation();
+            const card = e.target.closest('.property-card');
+            const photos = card.querySelectorAll('.property-photo');
+            const dots = card.querySelectorAll('.photo-dot');
+            
+            photos.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            photos[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        // FUNCIÓN: Abrir propiedad en otra pestaña
+        function openProperty(url) {
+            window.open(url, '_blank');
+        }
+
+        // FUNCIÓN: Filtrar propiedades
+        function filterProperties(type) {
+            const cards = document.querySelectorAll('.property-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (type === 'todos' || card.dataset.type === type) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

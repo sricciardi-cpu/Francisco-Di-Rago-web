@@ -410,7 +410,7 @@
         .property-photo {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: none;
         }
 
@@ -593,7 +593,6 @@
     </style>
 </head>
 <body>
-    <!-- HEADER -->
     <header>
         <div class="header-content">
             <img src="https://i.ibb.co/276dhdzb/39ca0395-0693-4dd7-a6ac-647ffaab6cce.jpg" alt="Century 21 Esposito" class="header-logo">
@@ -604,7 +603,6 @@
         </div>
     </header>
 
-    <!-- NAVEGACIÓN -->
     <nav class="main-nav">
         <div class="nav-container">
             <button class="nav-btn active" onclick="showSection('about')">Sobre mí</button>
@@ -612,17 +610,13 @@
         </div>
     </nav>
 
-    <!-- SECCIÓN: SOBRE MÍ -->
     <div id="about-section" class="main-section active">
         <div class="container">
-            <!-- PROFILE SECTION -->
             <section class="profile-section">
-                <!-- FOTO DEL ASESOR -->
                 <div class="profile-photo">
                     <img src="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg" alt="Francisco di Rago">
                 </div>
 
-                <!-- INFORMACIÓN PERSONAL -->
                 <div class="profile-info">
                     <h2>Sobre mí</h2>
                     <div class="edad">48 años (4 de abril 1978)</div>
@@ -633,7 +627,6 @@
                 </div>
             </section>
 
-            <!-- HISTORIA -->
             <section class="section">
                 <h2 class="section-title">Mi recorrido profesional</h2>
                 <div class="history-text">
@@ -641,7 +634,6 @@
                 </div>
             </section>
 
-            <!-- ESPECIALIZACIÓN -->
             <section class="section">
                 <h2 class="section-title">Especialización</h2>
                 <div class="section-content">
@@ -656,7 +648,6 @@
                 </div>
             </section>
 
-            <!-- INFORMACIÓN LABORAL -->
             <section class="section">
                 <h2 class="section-title">Datos laborales</h2>
                 <div class="section-content">
@@ -675,7 +666,6 @@
                 </div>
             </section>
 
-            <!-- PROPUESTA DE VALOR -->
             <section class="section value-section">
                 <h2 class="section-title">¿Por qué trabajar conmigo?</h2>
                 <div class="section-content">
@@ -694,7 +684,6 @@
                 </div>
             </section>
 
-            <!-- CONTACTO -->
             <section class="section contact-section">
                 <h2 class="section-title">Contacto</h2>
                 <div class="contact-grid">
@@ -719,13 +708,11 @@
         </div>
     </div>
 
-    <!-- SECCIÓN: PROPIEDADES -->
     <div id="properties-section" class="main-section">
         <div class="container">
             <section class="section">
                 <h2 class="section-title">Propiedades en venta</h2>
                 
-                <!-- FILTROS -->
                 <div class="properties-header">
                     <button class="filter-btn active" onclick="filterProperties('todos')">Todas</button>
                     <button class="filter-btn" onclick="filterProperties('casas')">Casas</button>
@@ -734,15 +721,768 @@
                     <button class="filter-btn" onclick="filterProperties('lotes')">Lotes</button>
                 </div>
 
-                <!-- TARJETAS DE PROPIEDADES -->
                 <div class="properties-grid">
-                    <!-- AQUÍ IRÁN LAS TARJETAS DE PROPIEDADES -->
+                    
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/296168_casa-tipo-duplex-en-venta-barrio-privado-el-cauce-city-bell')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/5g71PdM5/Captura-de-pantalla-2026-03-27-a-la-s-12-21-03.png" alt="Casa en City Bell" class="property-photo active">
+                            <img src="https://i.ibb.co/twrhQ5fM/Captura-de-pantalla-2026-03-27-a-la-s-12-21-13.png" alt="Interior Casa 1" class="property-photo">
+                            <img src="https://i.ibb.co/Y7SjgD0j/Captura-de-pantalla-2026-03-27-a-la-s-12-21-42.png" alt="Parque Casa 1" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 175.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>100 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>188 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Calle 173 y 478, City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/261099_venta-duplex-en-la-plata-complejo-cerrado-calle-58-e-29-y-30')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/k22GBnw1/Captura-de-pantalla-2026-03-27-a-la-s-12-19-26.png" alt="Casa en Gonnet" class="property-photo active">
+                            <img src="https://i.ibb.co/TD11pFzV/Captura-de-pantalla-2026-03-27-a-la-s-12-19-35.png" alt="Interior Casa 2" class="property-photo">
+                            <img src="https://i.ibb.co/QvZcvZVN/Captura-de-pantalla-2026-03-27-a-la-s-12-20-00.png" alt="Frente Casa 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 85.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>65 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Dormitorios</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 58 e/ 29 y 30 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/318196_casa-en-venta-calle-494-e-17-y-18-gonnet')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/qYjWdfPW/Captura-de-pantalla-2026-03-27-a-la-s-12-15-57.png" alt="Moderna Casa La Plata" class="property-photo active">
+                            <img src="https://i.ibb.co/9mLzdxyj/Captura-de-pantalla-2026-03-27-a-la-s-12-16-33.png" alt="Interior Casa 3" class="property-photo">
+                            <img src="https://i.ibb.co/xtN0k4DM/Captura-de-pantalla-2026-03-27-a-la-s-12-17-17.png" alt="Cocina Casa 3" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 230.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>164 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>sup. total</label>
+                                    <value>378 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 494 17 y 18 , Manuel B Gonnet</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/280685_venta-casa-en-calle-45-e-19-y-20-la-plata')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/rBZThv3/Captura-de-pantalla-2026-03-27-a-la-s-12-14-13.png" alt="Casa Estilo Campo" class="property-photo active">
+                            <img src="https://i.ibb.co/6J76Lzyj/Captura-de-pantalla-2026-03-27-a-la-s-12-13-55.png" alt="Interior Casa 4" class="property-photo">
+                            <img src="https://i.ibb.co/Fb5qKs1V/Captura-de-pantalla-2026-03-27-a-la-s-12-13-24.png" alt="Galería Casa 4" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 195.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>219 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>354 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 45 e/ 19 y 20 1229 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/309515_departamento-en-venta-city-bell-entrega-julio-2026')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/GfPVJxxp/Captura-de-pantalla-2026-03-27-a-la-s-12-42-14.png" alt="Departamento Centro" class="property-photo active">
+                            <img src="https://i.ibb.co/G4Rb9QCr/Captura-de-pantalla-2026-03-27-a-la-s-12-42-27.png" alt="Interior Depto 1" class="property-photo">
+                            <img src="https://i.ibb.co/LXKMc0WC/Captura-de-pantalla-2026-03-27-a-la-s-12-42-51.png" alt="Balcón Depto 1" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 129.500</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>72 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Cno Bral Belgrano e/ 465 y 466 , City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/210200_venta-departamento-de-2-dormitorios-city-bell-cno-gral-belgrano-e-465-y-466')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/5hRwbp1f/Captura-de-pantalla-2026-03-27-a-la-s-12-47-06.png" alt="Moderno Monoambiente" class="property-photo active">
+                            <img src="https://i.ibb.co/m5rBz1G9/Captura-de-pantalla-2026-03-27-a-la-s-12-47-13.png" alt="Interior Depto 2" class="property-photo">
+                            <img src="https://i.ibb.co/0yQf01Kw/Captura-de-pantalla-2026-03-27-a-la-s-12-47-48.png" alt="Baño Depto 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 186.600</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>141 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Camino Gral. Belgrano e/ 465 y 466 s/n , City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/210203_venta-departamento-de-2-dormitorios-city-bell-cno-gral-belgrano-e-465-y-466')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/rRJrnbvy/Captura-de-pantalla-2026-03-27-a-la-s-12-48-33.png" alt="Depto frente a Parque" class="property-photo active">
+                            <img src="https://i.ibb.co/21VRwMvm/Captura-de-pantalla-2026-03-27-a-la-s-12-48-43.png" alt="Interior Depto 3" class="property-photo">
+                            <img src="https://i.ibb.co/mCjVfSP7/Captura-de-pantalla-2026-03-27-a-la-s-12-49-05.png" alt="Vista Depto 3" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 210.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>97 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Camino Gral. Belgrano e/ 465 y 466 s/n , City Bell, La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/218274_departamento-a-la-venta-en-calle-69-e-4-y-5-superficie-cubierta-47-m2-torre-2')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/3mydf6g5/Captura-de-pantalla-2026-03-27-a-la-s-12-49-34.png" alt="Depto Categoría" class="property-photo active">
+                            <img src="https://i.ibb.co/b512CQXH/Captura-de-pantalla-2026-03-27-a-la-s-12-49-48.png" alt="Interior Depto 4" class="property-photo">
+                            <img src="https://i.ibb.co/sk4p88j/Captura-de-pantalla-2026-03-27-a-la-s-12-49-58.png" alt="Cocina Depto 4" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 62.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>47 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 69 e/ 4 y 5 s/n , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/113163_venta-depto-de-un-dormitorio-calle-69-e-4-y-5')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/x8CK785q/Captura-de-pantalla-2026-03-27-a-la-s-12-50-39.png" alt="Depto Luminoso" class="property-photo active">
+                            <img src="https://i.ibb.co/B5bBmyRF/Captura-de-pantalla-2026-03-27-a-la-s-12-50-44.png" alt="Interior Depto 5" class="property-photo">
+                            <img src="https://i.ibb.co/Z6ccqp8W/Captura-de-pantalla-2026-03-27-a-la-s-12-50-55.png" alt="Vista Ciudad" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 60.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>43 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 69 e/ 4 y 5 s/n , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/296150_departamento-en-venta-en-la-plata-de-un-dormitorio-calle-59-entre-12-y-13')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/HDwhW0NQ/Captura-de-pantalla-2026-03-27-a-la-s-12-51-18.png" alt="Depto en Gonnet" class="property-photo active">
+                            <img src="https://i.ibb.co/sp2qDD6G/Captura-de-pantalla-2026-03-27-a-la-s-12-51-39.png" alt="Interior Depto 6" class="property-photo">
+                            <img src="https://i.ibb.co/23KRJNQb/Captura-de-pantalla-2026-03-27-a-la-s-12-52-05.png" alt="Edificio Depto 6" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 72.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>51 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 59 e/ 12 y 13 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/294913_venta-departamento-a-estrenar-la-plata-calle-11-e-39-y-40')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/NgBt8b3s/Captura-de-pantalla-2026-03-27-a-la-s-12-52-40.png" alt="Complejo City Bell" class="property-photo active">
+                            <img src="https://i.ibb.co/svw9bfm6/Captura-de-pantalla-2026-03-27-a-la-s-12-52-58.png" alt="Interior Depto 7" class="property-photo">
+                            <img src="https://i.ibb.co/zVMtVRqJ/Captura-de-pantalla-2026-03-27-a-la-s-12-53-19.png" alt="Parque Complejo" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 100.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>52 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 11 e/ 39 y 40 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/280684_venta-departamento-la-plata-calle-13-y-34-2-dormitorios')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/LdcnW9K4/Captura-de-pantalla-2026-03-27-a-la-s-12-53-54.png" alt="Piso Categoría" class="property-photo active">
+                            <img src="https://i.ibb.co/ynFXmRcq/Captura-de-pantalla-2026-03-27-a-la-s-12-54-10.png" alt="Interior Depto 8" class="property-photo">
+                            <img src="https://i.ibb.co/mC0h0pcC/Captura-de-pantalla-2026-03-27-a-la-s-12-54-18.png" alt="Cocina Isla" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 129.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>61,2 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>114,2 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 13 y 34 S/N , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/219071_departamento-2-dormitorios-con-cochera-en-la-plata')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/TDj9zCYS/Captura-de-pantalla-2026-03-27-a-la-s-12-54-38.png" alt="Monoambiente Moderno" class="property-photo active">
+                            <img src="https://i.ibb.co/C5tXSF28/Captura-de-pantalla-2026-03-27-a-la-s-12-54-57.png" alt="Interior Depto 9" class="property-photo">
+                            <img src="https://i.ibb.co/1GtGbFjh/Captura-de-pantalla-2026-03-27-a-la-s-12-55-14.png" alt="Terraza Edificio" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 72.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>46 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 21 e/ 40 y 41 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/262513_alquiler-galpon-en-area-productiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/NnmVM3Mf/Captura-de-pantalla-2026-03-27-a-la-s-13-14-14.png" alt="Nave Industrial" class="property-photo active">
+                            <img src="https://i.ibb.co/FkzS9g6X/Captura-de-pantalla-2026-03-27-a-la-s-13-14-21.png" alt="Interior Galpon 1" class="property-photo">
+                            <img src="https://i.ibb.co/X0HP7Kv/Captura-de-pantalla-2026-03-27-a-la-s-13-14-34.png" alt="Acceso Camiones" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 3.200 Alquiler</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>640 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>1269 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 10499 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/324500_venta-galpon-en-area-productiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/NnmVM3Mf/Captura-de-pantalla-2026-03-27-a-la-s-13-14-14.png" alt="Galpón Lote Propio" class="property-photo active">
+                            <img src="https://i.ibb.co/FkzS9g6X/Captura-de-pantalla-2026-03-27-a-la-s-13-14-21.png" alt="Interior Galpon 2" class="property-photo">
+                            <img src="https://i.ibb.co/X0HP7Kv/Captura-de-pantalla-2026-03-27-a-la-s-13-14-34.png" alt="Entrada Galpon 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 350.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Terreno</label>
+                                    <value>1269 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>640 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 10499 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/313632_venta-galpon-en-area-procuctiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/SDvg90wH/Captura-de-pantalla-2026-03-27-a-la-s-13-12-26.png" alt="Galpón Logístico" class="property-photo active">
+                            <img src="https://i.ibb.co/KxkHpbz5/Captura-de-pantalla-2026-03-27-a-la-s-13-12-37.png" alt="Interior Galpon 3" class="property-photo">
+                            <img src="https://i.ibb.co/LD6NPtVw/Captura-de-pantalla-2026-03-27-a-la-s-13-12-58.png" alt="Oficinas Galpon" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>A consultar</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>2200 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>4800 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/280410_galpon-en-venta-area-productiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/QVnd3d7/Captura-de-pantalla-2026-03-27-a-la-s-13-11-37.png" alt="Nave Impecable" class="property-photo active">
+                            <img src="https://i.ibb.co/7tzpb1MR/Captura-de-pantalla-2026-03-27-a-la-s-13-11-46.png" alt="Interior Galpon 4" class="property-photo">
+                            <img src="https://i.ibb.co/7JM5bYSt/Captura-de-pantalla-2026-03-27-a-la-s-13-11-59.png" alt="Pisos Galpon" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 320.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>583 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>735 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/298600_venta-2-lotes-juntos-la-plata-av-51-18-y-19-apto-desarrollo')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/gbFSHZpV/Captura-de-pantalla-2026-03-27-a-la-s-13-21-29.png" alt="Lote City Bell" class="property-photo active">
+                            <img src="https://i.ibb.co/tw7PNb40/Captura-de-pantalla-2026-03-27-a-la-s-13-21-41.png" alt="Entorno Lote 1" class="property-photo">
+                            <img src="https://i.ibb.co/Zzp0s4mJ/Captura-de-pantalla-2026-03-27-a-la-s-13-21-56.png" alt="Vista Lote 1" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 400.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>945 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. cubierta</label>
+                                    <value>405 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 51 e/ 18 y 19 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/210154_el-quimilar-lote-de-427-5-m2')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/tT6jYgq2/Captura-de-pantalla-2026-03-27-a-la-s-13-23-40.png" alt="Lote en Barrio Cerrado" class="property-photo active">
+                            <img src="https://i.ibb.co/1JKshxt8/Captura-de-pantalla-2026-03-27-a-la-s-13-23-50.png" alt="Entorno Barrio Lote 2" class="property-photo">
+                            <img src="https://i.ibb.co/gFQmMCx5/Captura-de-pantalla-2026-03-27-a-la-s-13-23-56.png" alt="Vista Barrio Lote 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 89.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>428 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Medidas</label>
+                                    <value>13 m largo x 23 m fondo</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 11 e/ 456 y 457 111 , City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/262500_venta-terreno-de-3-000-m2-barrio-san-juan-pereyra-iraola')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/9jqsGhd/Captura-de-pantalla-2026-03-27-a-la-s-13-24-19.png" alt="Terreno Gonnet" class="property-photo active">
+                            <img src="https://i.ibb.co/LXP1hRyn/Captura-de-pantalla-2026-03-27-a-la-s-13-24-29.png" alt="Fondo Lote 3" class="property-photo">
+                            <img src="https://i.ibb.co/WpPyQBNV/Captura-de-pantalla-2026-03-27-a-la-s-13-24-37.png" alt="Vista Calle Lote 3" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 195.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>3000 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Seguridad</label>
+                                    <value>24 hs</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 774 e/ 704 y 706 , Berazategui</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/210123_venta-lotes-para-desarrollo-en-gonnet-calle-28-e-494-y-495')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/W49R5DN4/Captura-de-pantalla-2026-03-27-a-la-s-13-24-57.png" alt="Gran Terreno La Plata" class="property-photo active">
+                            <img src="https://i.ibb.co/Dfrm1nHb/Captura-de-pantalla-2026-03-27-a-la-s-13-25-05.png" alt="Frente Terreno Lote 4" class="property-photo">
+                            <img src="https://i.ibb.co/HQXPK4H/Captura-de-pantalla-2026-03-27-a-la-s-13-25-18.png" alt="Vista General Lote 4" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>A consultar por lote</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>Varia por lote</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Potencial</label>
+                                    <value>Desarrollo</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 28 e/ 494 y 495 s/n , Manuel B Gonnet</div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 Francisco di Rago | Asesor Inmobiliario</p>
     </footer>

@@ -1573,49 +1573,67 @@
         }
 
         // ==========================================
-        // FUNCIÓN: Deslizar fotos con el dedo (Swipe)
+        // LÓGICA DE DESLIZAMIENTO (SWIPE & DRAG)
         // ==========================================
         document.querySelectorAll('.property-card').forEach(card => {
             const photosContainer = card.querySelector('.property-photos');
-            let touchStartX = 0;
-            let touchEndX = 0;
+            let startX = 0;
+            let endX = 0;
+            let isDragging = false;
 
-            // Detecta dónde apoya el dedo el usuario
+            // --- PARA CELULARES (TÁCTIL) ---
             photosContainer.addEventListener('touchstart', e => {
-                touchStartX = e.changedTouches[0].screenX;
+                startX = e.touches[0].clientX;
+                isDragging = false;
             }, {passive: true});
 
-            // Detecta dónde levanta el dedo
-            photosContainer.addEventListener('touchend', e => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe(card, touchStartX, touchEndX);
+            photosContainer.addEventListener('touchmove', e => {
+                isDragging = true;
             }, {passive: true});
+
+            photosContainer.addEventListener('touchend', e => {
+                endX = e.changedTouches[0].clientX;
+                procesarDeslizamiento(card, startX, endX, isDragging);
+            }, {passive: true});
+
+            // --- PARA COMPUTADORAS (MOUSE) ---
+            photosContainer.addEventListener('mousedown', e => {
+                startX = e.clientX;
+                isDragging = false;
+            });
+
+            photosContainer.addEventListener('mousemove', e => {
+                // Solo consideramos que está arrastrando si movió el mouse manteniendo apretado
+                if (e.buttons === 1) { 
+                    isDragging = true;
+                }
+            });
+
+            photosContainer.addEventListener('mouseup', e => {
+                endX = e.clientX;
+                procesarDeslizamiento(card, startX, endX, isDragging);
+            });
+
+            // --- BLOQUEADOR DE CLICK ---
+            // Si detectamos que el usuario estaba arrastrando, frenamos el click para que no abra la pestaña
+            photosContainer.addEventListener('click', e => {
+                if (isDragging && Math.abs(startX - endX) > 40) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                }
+            }, true); // El 'true' hace que intercepte el click antes de que llegue a la tarjeta
         });
 
-        // Lógica para saber hacia qué lado se movió
-        function handleSwipe(card, startX, endX) {
-            const threshold = 40; // Distancia mínima en píxeles para que cuente como deslizamiento
-            const diff = startX - endX;
+        function procesarDeslizamiento(card, start, end, didDrag) {
+            const umbral = 40; // Distancia mínima en píxeles para considerar que fue un "deslizamiento"
+            const dif = start - end;
 
-            if (Math.abs(diff) > threshold) {
-                const photos = card.querySelectorAll('.property-photo');
-                const dots = card.querySelectorAll('.photo-dot');
-                let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
-                let newIndex;
-
-                if (diff > 0) {
-                    // Deslizó hacia la izquierda (siguiente foto)
-                    newIndex = (currentIndex + 1) % photos.length;
+            if (didDrag && Math.abs(dif) > umbral) {
+                if (dif > 0) {
+                    cambiarFotoCard(card, 1); // Derecha a Izquierda -> Siguiente foto
                 } else {
-                    // Deslizó hacia la derecha (foto anterior)
-                    newIndex = (currentIndex - 1 + photos.length) % photos.length;
+                    cambiarFotoCard(card, -1); // Izquierda a Derecha -> Foto anterior
                 }
-
-                // Oculta la actual y muestra la nueva
-                photos.forEach(p => p.classList.remove('active'));
-                dots.forEach(d => d.classList.remove('active'));
-                photos[newIndex].classList.add('active');
-                dots[newIndex].classList.add('active');
             }
         }
     </script>

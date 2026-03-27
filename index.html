@@ -1571,6 +1571,53 @@
                 }
             });
         }
+
+        // ==========================================
+        // FUNCIÓN: Deslizar fotos con el dedo (Swipe)
+        // ==========================================
+        document.querySelectorAll('.property-card').forEach(card => {
+            const photosContainer = card.querySelector('.property-photos');
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            // Detecta dónde apoya el dedo el usuario
+            photosContainer.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+
+            // Detecta dónde levanta el dedo
+            photosContainer.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe(card, touchStartX, touchEndX);
+            }, {passive: true});
+        });
+
+        // Lógica para saber hacia qué lado se movió
+        function handleSwipe(card, startX, endX) {
+            const threshold = 40; // Distancia mínima en píxeles para que cuente como deslizamiento
+            const diff = startX - endX;
+
+            if (Math.abs(diff) > threshold) {
+                const photos = card.querySelectorAll('.property-photo');
+                const dots = card.querySelectorAll('.photo-dot');
+                let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
+                let newIndex;
+
+                if (diff > 0) {
+                    // Deslizó hacia la izquierda (siguiente foto)
+                    newIndex = (currentIndex + 1) % photos.length;
+                } else {
+                    // Deslizó hacia la derecha (foto anterior)
+                    newIndex = (currentIndex - 1 + photos.length) % photos.length;
+                }
+
+                // Oculta la actual y muestra la nueva
+                photos.forEach(p => p.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+                photos[newIndex].classList.add('active');
+                dots[newIndex].classList.add('active');
+            }
+        }
     </script>
 </body>
 </html>

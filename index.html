@@ -1490,14 +1490,10 @@
     <script>
         // FUNCIÓN: Mostrar sección (Sobre mí o Propiedades)
         function showSection(section) {
-            // Ocultar todas las secciones
             document.getElementById('about-section').classList.remove('active');
             document.getElementById('properties-section').classList.remove('active');
-            
-            // Quitar active de todos los botones
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
             
-            // Mostrar la sección seleccionada
             if (section === 'about') {
                 document.getElementById('about-section').classList.add('active');
                 document.querySelectorAll('.nav-btn')[0].classList.add('active');
@@ -1510,31 +1506,13 @@
         // FUNCIÓN: Cambiar a siguiente foto
         function nextPhoto(e) {
             e.stopPropagation();
-            const card = e.target.closest('.property-card');
-            const photos = card.querySelectorAll('.property-photo');
-            const dots = card.querySelectorAll('.photo-dot');
-            let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
-            let nextIndex = (currentIndex + 1) % photos.length;
-            
-            photos.forEach(p => p.classList.remove('active'));
-            dots.forEach(d => d.classList.remove('active'));
-            photos[nextIndex].classList.add('active');
-            dots[nextIndex].classList.add('active');
+            cambiarFotoCard(e.target.closest('.property-card'), 1);
         }
 
         // FUNCIÓN: Cambiar a foto anterior
         function prevPhoto(e) {
             e.stopPropagation();
-            const card = e.target.closest('.property-card');
-            const photos = card.querySelectorAll('.property-photo');
-            const dots = card.querySelectorAll('.photo-dot');
-            let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
-            let prevIndex = (currentIndex - 1 + photos.length) % photos.length;
-            
-            photos.forEach(p => p.classList.remove('active'));
-            dots.forEach(d => d.classList.remove('active'));
-            photos[prevIndex].classList.add('active');
-            dots[prevIndex].classList.add('active');
+            cambiarFotoCard(e.target.closest('.property-card'), -1);
         }
 
         // FUNCIÓN: Ir a foto específica
@@ -1548,6 +1526,19 @@
             dots.forEach(d => d.classList.remove('active'));
             photos[index].classList.add('active');
             dots[index].classList.add('active');
+        }
+
+        // LÓGICA PARA CAMBIAR FOTOS (USADA POR BOTONES Y DESLIZAMIENTO)
+        function cambiarFotoCard(card, direccion) {
+            const photos = card.querySelectorAll('.property-photo');
+            const dots = card.querySelectorAll('.photo-dot');
+            let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
+            let newIndex = (currentIndex + direccion + photos.length) % photos.length;
+            
+            photos.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            photos[newIndex].classList.add('active');
+            dots[newIndex].classList.add('active');
         }
 
         // FUNCIÓN: Abrir propiedad en otra pestaña
@@ -1572,6 +1563,79 @@
             });
         }
 
+        // ==========================================
+        // LÓGICA DE DESLIZAMIENTO (SWIPE A PRUEBA DE FALLOS)
+        // ==========================================
+        document.querySelectorAll('.property-card').forEach(card => {
+            const photosContainer = card.querySelector('.property-photos');
+            let startX = 0;
+            let endX = 0;
+            let isDragging = false;
+
+            // Evita que la PC intente arrastrar la imagen (el "fantasma")
+            photosContainer.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', e => e.preventDefault());
+            });
+
+            // --- TOUCH (CELULARES) ---
+            photosContainer.addEventListener('touchstart', e => {
+                startX = e.touches[0].clientX;
+                isDragging = false;
+            }, {passive: true});
+
+            photosContainer.addEventListener('touchmove', e => {
+                isDragging = true;
+            }, {passive: true});
+
+            photosContainer.addEventListener('touchend', e => {
+                endX = e.changedTouches[0].clientX;
+                if (isDragging) {
+                    procesarDeslizamiento(card, startX, endX);
+                }
+            });
+
+            // --- MOUSE (PC) ---
+            photosContainer.addEventListener('mousedown', e => {
+                startX = e.clientX;
+                isDragging = false;
+            });
+
+            photosContainer.addEventListener('mousemove', e => {
+                if (e.buttons === 1) { // Si el clic izquierdo está presionado
+                    isDragging = true;
+                }
+            });
+
+            photosContainer.addEventListener('mouseup', e => {
+                endX = e.clientX;
+                if (isDragging) {
+                    procesarDeslizamiento(card, startX, endX);
+                }
+            });
+
+            // --- BLOQUEADOR DE CLIC FALSO ---
+            card.addEventListener('click', e => {
+                // Si se movió más de 20 píxeles, asumimos que fue un deslizamiento y no un toque
+                if (isDragging && Math.abs(startX - endX) > 20) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                isDragging = false; // Reiniciamos
+            }, true); 
+        });
+
+        function procesarDeslizamiento(card, start, end) {
+            const umbral = 40; // Píxeles mínimos para que cuente como deslizamiento intencional
+            const dif = start - end;
+
+            if (Math.abs(dif) > umbral) {
+                if (dif > 0) {
+                    cambiarFotoCard(card, 1); // Deslizó a la izquierda -> siguiente
+                } else {
+                    cambiarFotoCard(card, -1); // Deslizó a la derecha -> anterior
+                }
+            }
+        }
     </script>
 </body>
 </html>

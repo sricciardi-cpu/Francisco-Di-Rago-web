@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francisco di Rago | Asesor Inmobiliario</title>
+    <link rel="icon" href="https://i.ibb.co/sdv585BV/39ca0395-0693-4dd7-a6ac-647ffaab6cce.jpg" type="image/jpeg">
+    <script defer src="https://cdn.vercel-analytics.com/v1/script.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-dark: #1a1a1a;
+            --color-gray: #4a4a4a;
+            --color-light: #f5f5f5;
+            --color-accent: #d4a574;
+            --color-accent-dark: #b8915f;
+            --font-display: 'Georgia', serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: #000000;
+            color: white;
+            padding: 30px 30px;
+            border-bottom: 4px solid var(--color-accent);
+            animation: fadeInDown 0.8s ease-out;
+            display: flex;
+            justify-content: center;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            position: relative;
+        }
+
+        .header-logo {
+            height: 120px;
+            width: auto;
+            flex-shrink: 0;
+            filter: brightness(1.1);
+            position: absolute;
+            left: 0px;
+        }
+
+        .header-text {
+            text-align: center;
+            flex: 1;
+        }
+
+        header img {
+            max-height: 180px;
+            width: auto;
+            margin-bottom: 20px;
+            filter: brightness(1.1);
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: 2.5em;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: var(--color-accent);
+            font-weight: 300;
+        }
+
+        /* NAVEGACIÓN */
+        .main-nav {
+            background: white;
+            border-bottom: 2px solid var(--color-accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            border: none;
+            background: none;
+            color: var(--color-dark);
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-btn.active {
+            color: var(--color-accent);
+            border-bottom-color: var(--color-accent);
+        }
+
+        /* SECCIONES PRINCIPALES */
+        .main-section {
+            display: none;
+        }
+
+        .main-section.active {
+            display: block;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* PROFILE SECTION */
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+            align-items: start;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .profile-photo {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #999;
+            font-size: 0.95em;
+        }
+
+        .profile-photo.empty {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+        }
+
+        .profile-info h2 {
+            font-family: var(--font-display);
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+
+        .profile-info p {
+            font-size: 1em;
+            color: var(--color-gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .edad {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.3s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.5s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.7s; }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.8em;
+            color: var(--color-dark);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--color-accent);
+            display: inline-block;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--color-accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-card h3 {
+            color: var(--color-accent);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            font-family: var(--font-display);
+        }
+
+        .info-card p {
+            color: var(--color-gray);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        .history-text {
+            background: white;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--color-accent);
+            color: var(--color-gray);
+            line-height: 1.9;
+            font-size: 0.98em;
+            text-align: justify;
+        }
+
+        /* VALUE PROPOSITION */
+        .value-section {
+            background: #000000;
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+        }
+
+        .value-section .section-title {
+            color: white;
+            border-bottom-color: var(--color-accent);
+        }
+
+        .value-section .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: var(--color-accent);
+            color: white;
+        }
+
+        .value-section .info-card h3 {
+            color: var(--color-accent);
+        }
+
+        .value-section .info-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            background: var(--color-accent);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item a,
+        .contact-item p {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            word-break: break-all;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* PROPIEDADES */
+        .properties-header {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--color-accent);
+            background: white;
+            color: var(--color-accent);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-photos {
+            position: relative;
+            width: 100%;
+            height: 375px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .property-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+
+        .property-photo.active {
+            display: block;
+        }
+
+        .photo-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .photo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-dot.active {
+            background: var(--color-accent);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .photo-arrows {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            pointer-events: none;
+        }
+
+        .arrow-btn {
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .arrow-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .property-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .property-data {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .property-data-item {
+            text-align: center;
+        }
+
+        .property-data-item label {
+            display: block;
+            font-size: 0.85em;
+            color: var(--color-gray);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .property-data-item value {
+            display: block;
+            font-size: 1.1em;
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        .property-zone {
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--color-gray);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--color-gray);
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                justify-content: center;
+                position: relative;
+            }
+
+            .header-logo {
+                position: static;
+                height: 120px;
+            }
+
+            .header-text {
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="https://i.ibb.co/276dhdzb/39ca0395-0693-4dd7-a6ac-647ffaab6cce.jpg" alt="Century 21 Esposito" class="header-logo">
+            <div class="header-text">
+                <h1>Francisco di Rago</h1>
+                <p>Asesor Inmobiliario</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('about')">Sobre mí</button>
+            <button class="nav-btn" onclick="showSection('properties')">Propiedades</button>
+        </div>
+    </nav>
+
+    <div id="about-section" class="main-section active">
+        <div class="container">
+            <section class="profile-section">
+                <div class="profile-photo">
+                    <img src="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg" alt="Francisco di Rago">
+                </div>
+
+                <div class="profile-info">
+                    <h2>Sobre mí</h2>
+                    <div class="edad">48 años (4 de abril 1978)</div>
+                    
+                    <p>Soy Francisco di Rago, asesor inmobiliario especializado en propiedades y desarrollos en City Bell, Gonnet y La Plata.</p>
+                    
+                    <p>Me enfoco en brindar un servicio cercano, profesional y ordenado, acompañando a cada cliente con empatía, paciencia y compromiso durante todo el proceso de compra o venta.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Mi recorrido profesional</h2>
+                <div class="history-text">
+                    <p>Comencé mi camino en el rubro inmobiliario hace 8 años, con la convicción de que detrás de cada operación hay una historia personal importante. Con el tiempo fui consolidando una forma de trabajo basada en la prolijidad, la confianza y la atención personalizada, entendiendo que cada cliente necesita un acompañamiento distinto. Hoy me especializo en asesorar tanto a familias como a inversores, siempre buscando que cada operación sea clara, segura y satisfactoria.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Especialización</h2>
+                <div class="section-content">
+                    <div class="info-card">
+                        <h3>📍 Zonas de trabajo</h3>
+                        <p>La Plata, City Bell y Gonnet</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🏠 Tipos de propiedades</h3>
+                        <p>Casas, departamentos, lotes, galpones y desarrollos inmobiliarios</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Datos laborales</h2>
+                <div class="section-content">
+                    <div class="info-card">
+                        <h3>Rol</h3>
+                        <p>Asesor Inmobiliario</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Oficina</h3>
+                        <p>Century 21 Esposito</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Martillero responsable</h3>
+                        <p>Adolfo Esposito<br>Col. 7307</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section value-section">
+                <h2 class="section-title">¿Por qué trabajar conmigo?</h2>
+                <div class="section-content">
+                    <div class="info-card">
+                        <h3>Mi diferencia</h3>
+                        <p>Priorizo la empatía, la paciencia y la prolijidad en cada operación. No busco solo concretar una venta, sino representar los intereses de cada cliente como si fueran propios, brindando asesoramiento claro y responsable.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Compromiso real</h3>
+                        <p>Ofrezco cercanía, compromiso y seguimiento real durante todo el proceso. Entiendo que comprar o vender una propiedad es una decisión importante, por eso acompaño a cada cliente con dedicación y transparencia.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Atención personalizada</h3>
+                        <p>Cada cliente y cada propiedad son distintos. Trabajo de manera intuitiva, profesional y enfocada en encontrar soluciones concretas para que la experiencia sea lo más ordenada y tranquila posible.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section contact-section">
+                <h2 class="section-title">Contacto</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h4>📱 WhatsApp</h4>
+                        <a href="https://wa.me/5492215929767">221-5929767</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>✉️ Email</h4>
+                        <a href="mailto:fdirago@c21esposito.com.ar">fdirago@c21esposito.com.ar</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📸 Instagram</h4>
+                        <a href="https://instagram.com/franciscodiragoc21esposito" target="_blank">@franciscodiragoc21esposito</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Oficina</h4>
+                        <p>Calle 473 (Cantilo) Nro 724</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="properties-section" class="main-section">
+        <div class="container">
+            <section class="section">
+                <h2 class="section-title">Propiedades en venta</h2>
+                
+                <div class="properties-header">
+                    <button class="filter-btn active" onclick="filterProperties('todos')">Todas</button>
+                    <button class="filter-btn" onclick="filterProperties('casas')">Casas</button>
+                    <button class="filter-btn" onclick="filterProperties('departamentos')">Departamentos</button>
+                    <button class="filter-btn" onclick="filterProperties('galpones')">Galpones</button>
+                    <button class="filter-btn" onclick="filterProperties('lotes')">Lotes</button>
+                </div>
+
+                <div class="properties-grid">
+                    
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/296168_casa-tipo-duplex-en-venta-barrio-privado-el-cauce-city-bell')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/5g71PdM5/Captura-de-pantalla-2026-03-27-a-la-s-12-21-03.png" alt="Casa en City Bell" class="property-photo active">
+                            <img src="https://i.ibb.co/twrhQ5fM/Captura-de-pantalla-2026-03-27-a-la-s-12-21-13.png" alt="Interior Casa 1" class="property-photo">
+                            <img src="https://i.ibb.co/Y7SjgD0j/Captura-de-pantalla-2026-03-27-a-la-s-12-21-42.png" alt="Parque Casa 1" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 175.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>100 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>188 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Calle 173 y 478, City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/261099_venta-duplex-en-la-plata-complejo-cerrado-calle-58-e-29-y-30')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/k22GBnw1/Captura-de-pantalla-2026-03-27-a-la-s-12-19-26.png" alt="Casa en Gonnet" class="property-photo active">
+                            <img src="https://i.ibb.co/TD11pFzV/Captura-de-pantalla-2026-03-27-a-la-s-12-19-35.png" alt="Interior Casa 2" class="property-photo">
+                            <img src="https://i.ibb.co/QvZcvZVN/Captura-de-pantalla-2026-03-27-a-la-s-12-20-00.png" alt="Frente Casa 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 85.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>65 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Dormitorios</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 58 e/ 29 y 30 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/318196_casa-en-venta-calle-494-e-17-y-18-gonnet')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/qYjWdfPW/Captura-de-pantalla-2026-03-27-a-la-s-12-15-57.png" alt="Moderna Casa La Plata" class="property-photo active">
+                            <img src="https://i.ibb.co/9mLzdxyj/Captura-de-pantalla-2026-03-27-a-la-s-12-16-33.png" alt="Interior Casa 3" class="property-photo">
+                            <img src="https://i.ibb.co/xtN0k4DM/Captura-de-pantalla-2026-03-27-a-la-s-12-17-17.png" alt="Cocina Casa 3" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 230.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>164 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>sup. total</label>
+                                    <value>378 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 494 17 y 18 , Manuel B Gonnet</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="casas" onclick="openProperty('https://century21.com.ar/propiedad/280685_venta-casa-en-calle-45-e-19-y-20-la-plata')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/rBZThv3/Captura-de-pantalla-2026-03-27-a-la-s-12-14-13.png" alt="Casa Estilo Campo" class="property-photo active">
+                            <img src="https://i.ibb.co/6J76Lzyj/Captura-de-pantalla-2026-03-27-a-la-s-12-13-55.png" alt="Interior Casa 4" class="property-photo">
+                            <img src="https://i.ibb.co/Fb5qKs1V/Captura-de-pantalla-2026-03-27-a-la-s-12-13-24.png" alt="Galería Casa 4" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 195.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>219 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>354 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 45 e/ 19 y 20 1229 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/309515_departamento-en-venta-city-bell-entrega-julio-2026')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/GfPVJxxp/Captura-de-pantalla-2026-03-27-a-la-s-12-42-14.png" alt="Departamento Centro" class="property-photo active">
+                            <img src="https://i.ibb.co/G4Rb9QCr/Captura-de-pantalla-2026-03-27-a-la-s-12-42-27.png" alt="Interior Depto 1" class="property-photo">
+                            <img src="https://i.ibb.co/LXKMc0WC/Captura-de-pantalla-2026-03-27-a-la-s-12-42-51.png" alt="Balcón Depto 1" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 129.500</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>72 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Cno Bral Belgrano e/ 465 y 466 , City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/210200_venta-departamento-de-2-dormitorios-city-bell-cno-gral-belgrano-e-465-y-466')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/5hRwbp1f/Captura-de-pantalla-2026-03-27-a-la-s-12-47-06.png" alt="Moderno Monoambiente" class="property-photo active">
+                            <img src="https://i.ibb.co/m5rBz1G9/Captura-de-pantalla-2026-03-27-a-la-s-12-47-13.png" alt="Interior Depto 2" class="property-photo">
+                            <img src="https://i.ibb.co/0yQf01Kw/Captura-de-pantalla-2026-03-27-a-la-s-12-47-48.png" alt="Baño Depto 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 186.600</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>141 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Camino Gral. Belgrano e/ 465 y 466 s/n , City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/210203_venta-departamento-de-2-dormitorios-city-bell-cno-gral-belgrano-e-465-y-466')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/rRJrnbvy/Captura-de-pantalla-2026-03-27-a-la-s-12-48-33.png" alt="Depto frente a Parque" class="property-photo active">
+                            <img src="https://i.ibb.co/21VRwMvm/Captura-de-pantalla-2026-03-27-a-la-s-12-48-43.png" alt="Interior Depto 3" class="property-photo">
+                            <img src="https://i.ibb.co/mCjVfSP7/Captura-de-pantalla-2026-03-27-a-la-s-12-49-05.png" alt="Vista Depto 3" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 210.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>97 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 Camino Gral. Belgrano e/ 465 y 466 s/n , City Bell, La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/218274_departamento-a-la-venta-en-calle-69-e-4-y-5-superficie-cubierta-47-m2-torre-2')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/3mydf6g5/Captura-de-pantalla-2026-03-27-a-la-s-12-49-34.png" alt="Depto Categoría" class="property-photo active">
+                            <img src="https://i.ibb.co/b512CQXH/Captura-de-pantalla-2026-03-27-a-la-s-12-49-48.png" alt="Interior Depto 4" class="property-photo">
+                            <img src="https://i.ibb.co/sk4p88j/Captura-de-pantalla-2026-03-27-a-la-s-12-49-58.png" alt="Cocina Depto 4" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 62.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>47 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 69 e/ 4 y 5 s/n , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/113163_venta-depto-de-un-dormitorio-calle-69-e-4-y-5')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/x8CK785q/Captura-de-pantalla-2026-03-27-a-la-s-12-50-39.png" alt="Depto Luminoso" class="property-photo active">
+                            <img src="https://i.ibb.co/B5bBmyRF/Captura-de-pantalla-2026-03-27-a-la-s-12-50-44.png" alt="Interior Depto 5" class="property-photo">
+                            <img src="https://i.ibb.co/Z6ccqp8W/Captura-de-pantalla-2026-03-27-a-la-s-12-50-55.png" alt="Vista Ciudad" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 60.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>43 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 69 e/ 4 y 5 s/n , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/296150_departamento-en-venta-en-la-plata-de-un-dormitorio-calle-59-entre-12-y-13')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/HDwhW0NQ/Captura-de-pantalla-2026-03-27-a-la-s-12-51-18.png" alt="Depto en Gonnet" class="property-photo active">
+                            <img src="https://i.ibb.co/sp2qDD6G/Captura-de-pantalla-2026-03-27-a-la-s-12-51-39.png" alt="Interior Depto 6" class="property-photo">
+                            <img src="https://i.ibb.co/23KRJNQb/Captura-de-pantalla-2026-03-27-a-la-s-12-52-05.png" alt="Edificio Depto 6" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 72.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>51 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 59 e/ 12 y 13 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/294913_venta-departamento-a-estrenar-la-plata-calle-11-e-39-y-40')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/NgBt8b3s/Captura-de-pantalla-2026-03-27-a-la-s-12-52-40.png" alt="Complejo City Bell" class="property-photo active">
+                            <img src="https://i.ibb.co/svw9bfm6/Captura-de-pantalla-2026-03-27-a-la-s-12-52-58.png" alt="Interior Depto 7" class="property-photo">
+                            <img src="https://i.ibb.co/zVMtVRqJ/Captura-de-pantalla-2026-03-27-a-la-s-12-53-19.png" alt="Parque Complejo" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 100.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>52 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>2</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 11 e/ 39 y 40 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/280684_venta-departamento-la-plata-calle-13-y-34-2-dormitorios')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/LdcnW9K4/Captura-de-pantalla-2026-03-27-a-la-s-12-53-54.png" alt="Piso Categoría" class="property-photo active">
+                            <img src="https://i.ibb.co/ynFXmRcq/Captura-de-pantalla-2026-03-27-a-la-s-12-54-10.png" alt="Interior Depto 8" class="property-photo">
+                            <img src="https://i.ibb.co/mC0h0pcC/Captura-de-pantalla-2026-03-27-a-la-s-12-54-18.png" alt="Cocina Isla" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 129.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>61,2 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>114,2 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 13 y 34 S/N , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="departamentos" onclick="openProperty('https://century21.com.ar/propiedad/219071_departamento-2-dormitorios-con-cochera-en-la-plata')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/TDj9zCYS/Captura-de-pantalla-2026-03-27-a-la-s-12-54-38.png" alt="Monoambiente Moderno" class="property-photo active">
+                            <img src="https://i.ibb.co/C5tXSF28/Captura-de-pantalla-2026-03-27-a-la-s-12-54-57.png" alt="Interior Depto 9" class="property-photo">
+                            <img src="https://i.ibb.co/1GtGbFjh/Captura-de-pantalla-2026-03-27-a-la-s-12-55-14.png" alt="Terraza Edificio" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 72.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>46 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Ambientes</label>
+                                    <value>3</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 21 e/ 40 y 41 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/262513_alquiler-galpon-en-area-productiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/NnmVM3Mf/Captura-de-pantalla-2026-03-27-a-la-s-13-14-14.png" alt="Nave Industrial" class="property-photo active">
+                            <img src="https://i.ibb.co/FkzS9g6X/Captura-de-pantalla-2026-03-27-a-la-s-13-14-21.png" alt="Interior Galpon 1" class="property-photo">
+                            <img src="https://i.ibb.co/X0HP7Kv/Captura-de-pantalla-2026-03-27-a-la-s-13-14-34.png" alt="Acceso Camiones" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 3.200 Alquiler</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>640 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>1269 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 10499 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/324500_venta-galpon-en-area-productiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/NnmVM3Mf/Captura-de-pantalla-2026-03-27-a-la-s-13-14-14.png" alt="Galpón Lote Propio" class="property-photo active">
+                            <img src="https://i.ibb.co/FkzS9g6X/Captura-de-pantalla-2026-03-27-a-la-s-13-14-21.png" alt="Interior Galpon 2" class="property-photo">
+                            <img src="https://i.ibb.co/X0HP7Kv/Captura-de-pantalla-2026-03-27-a-la-s-13-14-34.png" alt="Entrada Galpon 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 350.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Terreno</label>
+                                    <value>1269 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>640 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 10499 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/313632_venta-galpon-en-area-procuctiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/SDvg90wH/Captura-de-pantalla-2026-03-27-a-la-s-13-12-26.png" alt="Galpón Logístico" class="property-photo active">
+                            <img src="https://i.ibb.co/KxkHpbz5/Captura-de-pantalla-2026-03-27-a-la-s-13-12-37.png" alt="Interior Galpon 3" class="property-photo">
+                            <img src="https://i.ibb.co/LD6NPtVw/Captura-de-pantalla-2026-03-27-a-la-s-13-12-58.png" alt="Oficinas Galpon" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>A consultar</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>2200 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>4800 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="galpones" onclick="openProperty('https://century21.com.ar/propiedad/280410_galpon-en-venta-area-productiva-la-plata-av-520-y-200')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/QVnd3d7/Captura-de-pantalla-2026-03-27-a-la-s-13-11-37.png" alt="Nave Impecable" class="property-photo active">
+                            <img src="https://i.ibb.co/7tzpb1MR/Captura-de-pantalla-2026-03-27-a-la-s-13-11-46.png" alt="Interior Galpon 4" class="property-photo">
+                            <img src="https://i.ibb.co/7JM5bYSt/Captura-de-pantalla-2026-03-27-a-la-s-13-11-59.png" alt="Pisos Galpon" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 320.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Cubierta</label>
+                                    <value>583 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. total</label>
+                                    <value>735 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 520 y 200 , Abasto</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/298600_venta-2-lotes-juntos-la-plata-av-51-18-y-19-apto-desarrollo')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/gbFSHZpV/Captura-de-pantalla-2026-03-27-a-la-s-13-21-29.png" alt="Lote City Bell" class="property-photo active">
+                            <img src="https://i.ibb.co/tw7PNb40/Captura-de-pantalla-2026-03-27-a-la-s-13-21-41.png" alt="Entorno Lote 1" class="property-photo">
+                            <img src="https://i.ibb.co/Zzp0s4mJ/Captura-de-pantalla-2026-03-27-a-la-s-13-21-56.png" alt="Vista Lote 1" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 400.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>945 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. cubierta</label>
+                                    <value>405 m²</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 51 e/ 18 y 19 , La Plata</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/210154_el-quimilar-lote-de-427-5-m2')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/tT6jYgq2/Captura-de-pantalla-2026-03-27-a-la-s-13-23-40.png" alt="Lote en Barrio Cerrado" class="property-photo active">
+                            <img src="https://i.ibb.co/1JKshxt8/Captura-de-pantalla-2026-03-27-a-la-s-13-23-50.png" alt="Entorno Barrio Lote 2" class="property-photo">
+                            <img src="https://i.ibb.co/gFQmMCx5/Captura-de-pantalla-2026-03-27-a-la-s-13-23-56.png" alt="Vista Barrio Lote 2" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 89.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>428 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Medidas</label>
+                                    <value>13 m largo x 23 m fondo</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 11 e/ 456 y 457 111 , City Bell</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/262500_venta-terreno-de-3-000-m2-barrio-san-juan-pereyra-iraola')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/9jqsGhd/Captura-de-pantalla-2026-03-27-a-la-s-13-24-19.png" alt="Terreno Gonnet" class="property-photo active">
+                            <img src="https://i.ibb.co/LXP1hRyn/Captura-de-pantalla-2026-03-27-a-la-s-13-24-29.png" alt="Fondo Lote 3" class="property-photo">
+                            <img src="https://i.ibb.co/WpPyQBNV/Captura-de-pantalla-2026-03-27-a-la-s-13-24-37.png" alt="Vista Calle Lote 3" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>USD 195.000</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>3000 m²</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Seguridad</label>
+                                    <value>24 hs</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 774 e/ 704 y 706 , Berazategui</div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-type="lotes" onclick="openProperty('https://century21.com.ar/propiedad/210123_venta-lotes-para-desarrollo-en-gonnet-calle-28-e-494-y-495')">
+                        <div class="property-photos">
+                            <img src="https://i.ibb.co/W49R5DN4/Captura-de-pantalla-2026-03-27-a-la-s-13-24-57.png" alt="Gran Terreno La Plata" class="property-photo active">
+                            <img src="https://i.ibb.co/Dfrm1nHb/Captura-de-pantalla-2026-03-27-a-la-s-13-25-05.png" alt="Frente Terreno Lote 4" class="property-photo">
+                            <img src="https://i.ibb.co/HQXPK4H/Captura-de-pantalla-2026-03-27-a-la-s-13-25-18.png" alt="Vista General Lote 4" class="property-photo">
+                            
+                            <div class="photo-arrows">
+                                <button class="arrow-btn prev" onclick="prevPhoto(event)">&#10094;</button>
+                                <button class="arrow-btn next" onclick="nextPhoto(event)">&#10095;</button>
+                            </div>
+                            
+                            <div class="photo-nav">
+                                <div class="photo-dot active" onclick="goToPhoto(event, 0)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 1)"></div>
+                                <div class="photo-dot" onclick="goToPhoto(event, 2)"></div>
+                            </div>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-data">
+                                <div class="property-data-item">
+                                    <label>Precio</label>
+                                    <value>A consultar por lote</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Sup. Total</label>
+                                    <value>Varia por lote</value>
+                                </div>
+                                <div class="property-data-item">
+                                    <label>Potencial</label>
+                                    <value>Desarrollo</value>
+                                </div>
+                            </div>
+                            <div class="property-zone">📍 28 e/ 494 y 495 s/n , Manuel B Gonnet</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Francisco di Rago | Asesor Inmobiliario</p>
+    </footer>
+
+    <script>
+        // FUNCIÓN: Mostrar sección (Sobre mí o Propiedades)
+        function showSection(section) {
+            document.getElementById('about-section').classList.remove('active');
+            document.getElementById('properties-section').classList.remove('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (section === 'about') {
+                document.getElementById('about-section').classList.add('active');
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            } else if (section === 'properties') {
+                document.getElementById('properties-section').classList.add('active');
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            }
+        }
+
+        // FUNCIÓN: Cambiar a siguiente foto
+        function nextPhoto(e) {
+            e.stopPropagation();
+            cambiarFotoCard(e.target.closest('.property-card'), 1);
+        }
+
+        // FUNCIÓN: Cambiar a foto anterior
+        function prevPhoto(e) {
+            e.stopPropagation();
+            cambiarFotoCard(e.target.closest('.property-card'), -1);
+        }
+
+        // FUNCIÓN: Ir a foto específica
+        function goToPhoto(e, index) {
+            e.stopPropagation();
+            const card = e.target.closest('.property-card');
+            const photos = card.querySelectorAll('.property-photo');
+            const dots = card.querySelectorAll('.photo-dot');
+            
+            photos.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            photos[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        // LÓGICA PARA CAMBIAR FOTOS (USADA POR BOTONES Y DESLIZAMIENTO)
+        function cambiarFotoCard(card, direccion) {
+            const photos = card.querySelectorAll('.property-photo');
+            const dots = card.querySelectorAll('.photo-dot');
+            let currentIndex = Array.from(photos).findIndex(p => p.classList.contains('active'));
+            let newIndex = (currentIndex + direccion + photos.length) % photos.length;
+            
+            photos.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            photos[newIndex].classList.add('active');
+            dots[newIndex].classList.add('active');
+        }
+
+        // FUNCIÓN: Abrir propiedad en otra pestaña
+        function openProperty(url) {
+            window.open(url, '_blank');
+        }
+
+        // FUNCIÓN: Filtrar propiedades
+        function filterProperties(type) {
+            const cards = document.querySelectorAll('.property-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (type === 'todos' || card.dataset.type === type) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ==========================================
+        // LÓGICA DE DESLIZAMIENTO (SWIPE A PRUEBA DE FALLOS)
+        // ==========================================
+        document.querySelectorAll('.property-card').forEach(card => {
+            const photosContainer = card.querySelector('.property-photos');
+            let startX = 0;
+            let endX = 0;
+            let isDragging = false;
+
+            // Evita que la PC intente arrastrar la imagen (el "fantasma")
+            photosContainer.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', e => e.preventDefault());
+            });
+
+            // --- TOUCH (CELULARES) ---
+            photosContainer.addEventListener('touchstart', e => {
+                startX = e.touches[0].clientX;
+                isDragging = false;
+            }, {passive: true});
+
+            photosContainer.addEventListener('touchmove', e => {
+                isDragging = true;
+            }, {passive: true});
+
+            photosContainer.addEventListener('touchend', e => {
+                endX = e.changedTouches[0].clientX;
+                if (isDragging) {
+                    procesarDeslizamiento(card, startX, endX);
+                }
+            });
+
+            // --- MOUSE (PC) ---
+            photosContainer.addEventListener('mousedown', e => {
+                startX = e.clientX;
+                isDragging = false;
+            });
+
+            photosContainer.addEventListener('mousemove', e => {
+                if (e.buttons === 1) { // Si el clic izquierdo está presionado
+                    isDragging = true;
+                }
+            });
+
+            photosContainer.addEventListener('mouseup', e => {
+                endX = e.clientX;
+                if (isDragging) {
+                    procesarDeslizamiento(card, startX, endX);
+                }
+            });
+
+            // --- BLOQUEADOR DE CLIC FALSO ---
+            card.addEventListener('click', e => {
+                // Si se movió más de 20 píxeles, asumimos que fue un deslizamiento y no un toque
+                if (isDragging && Math.abs(startX - endX) > 20) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                isDragging = false; // Reiniciamos
+            }, true); 
+        });
+
+        function procesarDeslizamiento(card, start, end) {
+            const umbral = 40; // Píxeles mínimos para que cuente como deslizamiento intencional
+            const dif = start - end;
+
+            if (Math.abs(dif) > umbral) {
+                if (dif > 0) {
+                    cambiarFotoCard(card, 1); // Deslizó a la izquierda -> siguiente
+                } else {
+                    cambiarFotoCard(card, -1); // Deslizó a la derecha -> anterior
+                }
+            }
+        }
+    </script>
+</body>
+</html>

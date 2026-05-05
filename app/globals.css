@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #090909;
+  --card: #111111;
+  --card-alt: #181818;
+  --accent: #7c6dfa;
+  --accent-light: #a78bfa;
+  --text: #ededed;
+  --muted: #888;
+  --border: #222;
+}
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #090909; }
+::-webkit-scrollbar-thumb { background: #252525; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #7c6dfa; }
+
+/* ── Selection ── */
+::selection {
+  background-color: rgba(124, 109, 250, 0.28);
+  color: #ededed;
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa 0%, #7c6dfa 50%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Subtle dot-grid background ── */
+.grid-bg {
+  background-image:
+    radial-gradient(circle, rgba(124,109,250,0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Noise texture (very subtle) ── */
+.noise {
+  position: fixed; inset: 0; z-index: 999;
+  pointer-events: none; opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Smooth section transitions ── */
+section { position: relative; }

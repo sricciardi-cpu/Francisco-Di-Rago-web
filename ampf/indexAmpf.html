@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMPF – Asociación Mutual de Protección Familiar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --red:       #C0392B;
+  --red-dark:  #922B21;
+  --red-light: #FADBD8;
+  --cream:     #FDF6F0;
+  --warm-gray: #6D5D58;
+  --dark:      #1A0A06;
+  --white:     #FFFFFF;
+  --border:    rgba(192,57,43,.15);
+  --shadow:    0 8px 32px rgba(26,10,6,.10);
+  --radius:    14px;
+  --ease:      cubic-bezier(.4,0,.2,1);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);line-height:1.65}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ===== TOPBAR ===== */
+.topbar{background:var(--red-dark);color:rgba(255,255,255,.85);font-size:.78rem;padding:.4rem 2rem;display:flex;justify-content:flex-end;gap:1.5rem;align-items:center}
+.topbar a{color:inherit;display:flex;align-items:center;gap:.35rem;transition:color .2s}
+.topbar a:hover{color:#fff}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.9rem 2rem;transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 24px rgba(26,10,6,.12)}
+.header-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{display:flex;align-items:center;gap:.65rem}
+.logo-icon{width:42px;height:42px;background:var(--red);border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1.2rem;flex-shrink:0}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800;color:var(--red);letter-spacing:-.01em}
+.logo-sub{font-size:.65rem;color:var(--warm-gray);font-weight:400;display:block;letter-spacing:.04em}
+
+nav{display:flex;align-items:center;gap:.25rem}
+.nav-link{padding:.55rem .9rem;border-radius:8px;font-size:.9rem;font-weight:500;color:var(--warm-gray);transition:background .2s,color .2s;white-space:nowrap}
+.nav-link:hover{background:var(--red-light);color:var(--red)}
+
+.btn-cta{background:var(--red);color:#fff;padding:.6rem 1.4rem;border-radius:9px;font-weight:600;font-size:.9rem;margin-left:.5rem;transition:background .2s,transform .15s}
+.btn-cta:hover{background:var(--red-dark);transform:translateY(-1px)}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.3rem;border-radius:6px}
+.hamburger span{width:22px;height:2px;background:var(--dark);border-radius:2px;transition:.3s}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,#7B241C 0%,#C0392B 50%,#D45247 100%);min-height:580px;display:grid;place-items:center;position:relative;overflow:hidden;padding:5rem 2rem}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{max-width:780px;text-align:center;position:relative;z-index:2;animation:fadeUp .9s var(--ease) both}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35rem 1rem;font-size:.8rem;color:rgba(255,255,255,.9);margin-bottom:1.5rem;backdrop-filter:blur(4px)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:1.2rem}
+.hero h1 em{font-style:normal;color:#FFB3AE}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,.85);max-width:580px;margin:0 auto 2.2rem}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-hero-white{background:#fff;color:var(--red);padding:.85rem 2rem;border-radius:10px;font-weight:700;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.btn-hero-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-hero-ghost{border:2px solid rgba(255,255,255,.45);color:#fff;padding:.85rem 2rem;border-radius:10px;font-weight:600;font-size:.95rem;transition:background .2s,border-color .2s}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.2)}
+.stat{text-align:center;color:#fff}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;display:block;line-height:1}
+.stat-label{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:.2rem;letter-spacing:.04em;text-transform:uppercase}
+
+/* ===== SECTION WRAPPER ===== */
+.section{padding:5rem 2rem}
+.section-inner{max-width:1180px;margin:0 auto}
+.section-tag{display:inline-block;background:var(--red-light);color:var(--red);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;border-radius:999px;margin-bottom:.9rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:.7rem}
+.section-lead{font-size:1.05rem;color:var(--warm-gray);max-width:580px}
+.section-header{margin-bottom:2.8rem}
+.section-header.center{text-align:center}
+.section-header.center .section-lead{margin:0 auto}
+
+/* ===== QUIÉNES SOMOS ===== */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-content p{color:var(--warm-gray);margin-bottom:1rem;font-size:.98rem}
+.about-content p strong{color:var(--dark)}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.value-item{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.value-icon{width:36px;height:36px;background:var(--red-light);border-radius:8px;display:grid;place-items:center;color:var(--red);font-size:.9rem;flex-shrink:0}
+.value-item h4{font-size:.9rem;font-weight:600;margin-bottom:.15rem}
+.value-item p{font-size:.82rem;color:var(--warm-gray)}
+.about-visual{background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);border-radius:20px;padding:2.5rem;color:#fff;display:flex;flex-direction:column;gap:1.5rem}
+.about-visual-stat{border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1.5rem}
+.about-visual-stat:last-child{border:none;padding:0}
+.about-visual-stat .num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:800;line-height:1}
+.about-visual-stat .label{font-size:.85rem;color:rgba(255,255,255,.75);margin-top:.25rem}
+
+/* ===== SERVICIOS ===== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.service-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.8rem 1.5rem;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s;display:flex;flex-direction:column;gap:.65rem}
+.service-card:hover{border-color:var(--red);box-shadow:0 12px 36px rgba(192,57,43,.12);transform:translateY(-5px)}
+.svc-icon{width:50px;height:50px;background:var(--red-light);border-radius:12px;display:grid;place-items:center;font-size:1.3rem;color:var(--red)}
+.service-card h3{font-size:1.05rem;font-weight:700}
+.service-card p{font-size:.87rem;color:var(--warm-gray);flex-grow:1}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.svc-tag{background:var(--red-light);color:var(--red);font-size:.73rem;font-weight:600;padding:.2rem .65rem;border-radius:999px}
+.svc-more{font-size:.83rem;color:var(--red);font-weight:600;display:flex;align-items:center;gap:.3rem;margin-top:.3rem}
+
+/* ===== PRÉSTAMOS ===== */
+.loans{background:var(--cream)}
+.loans-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.loan-box{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.8rem}
+.loan-box h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+.loan-box h3 i{color:var(--red)}
+.loan-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;border-bottom:1px solid #f3e8e6;font-size:.9rem}
+.loan-row:last-child{border:none}
+.loan-row strong{color:var(--dark)}
+.loan-row span{color:var(--warm-gray)}
+.loan-example{background:var(--red);color:#fff;border-radius:var(--radius);padding:1.8rem}
+.loan-example h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem;color:#fff}
+.example-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.88rem;color:rgba(255,255,255,.85)}
+.example-row:last-child{border:none}
+.example-row strong{color:#fff}
+.loan-note{font-size:.78rem;color:rgba(255,255,255,.65);margin-top:1rem;line-height:1.5}
+
+/* ===== PERSONAS MAYORES ===== */
+.elders{background:linear-gradient(135deg,#1A0A06 0%,#3D1008 100%);color:#fff}
+.elders .section-title{color:#fff}
+.elders .section-lead{color:rgba(255,255,255,.75)}
+.elders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.elder-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:1.6rem}
+.elder-card i{font-size:1.8rem;color:#FFB3AE;margin-bottom:.9rem;display:block}
+.elder-card h4{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.elder-card p{font-size:.85rem;color:rgba(255,255,255,.7)}
+
+/* ===== NOVEDADES ===== */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.news-card{border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .25s,transform .25s;background:#fff}
+.news-card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.news-img{height:160px;display:grid;place-items:center;font-size:2.5rem;color:var(--red)}
+.news-img.c1{background:linear-gradient(135deg,#FADBD8,#F1948A)}
+.news-img.c2{background:linear-gradient(135deg,#FDEBD0,#F0B27A)}
+.news-img.c3{background:linear-gradient(135deg,#D5F5E3,#82E0AA)}
+.news-body{padding:1.4rem}
+.news-date{font-size:.75rem;color:var(--warm-gray);margin-bottom:.5rem}
+.news-card h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.news-card p{font-size:.85rem;color:var(--warm-gray)}
+.news-read{display:inline-flex;align-items:center;gap:.3rem;color:var(--red);font-size:.83rem;font-weight:600;margin-top:.9rem}
+
+/* ===== CÓMO ASOCIARSE ===== */
+.join{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;counter-reset:step}
+.step{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.8rem 1.4rem;position:relative;counter-increment:step}
+.step::before{content:counter(step,'0'counter(step));position:absolute;top:1.2rem;right:1.4rem;font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--red-light)}
+.step i{font-size:1.5rem;color:var(--red);margin-bottom:.9rem;display:block}
+.step h4{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.step p{font-size:.83rem;color:var(--warm-gray)}
+.join-cta{text-align:center;margin-top:2.5rem}
+.btn-join{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;padding:1rem 2.4rem;border-radius:11px;font-weight:700;font-size:1rem;transition:background .2s,transform .15s}
+.btn-join:hover{background:var(--red-dark);transform:translateY(-2px)}
+
+/* ===== CONTACTO ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;background:var(--cream);border-radius:12px}
+.c-icon{width:42px;height:42px;background:var(--red);border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1rem;flex-shrink:0}
+.contact-item h4{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.contact-item p,.contact-item a{font-size:.88rem;color:var(--warm-gray)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group label{font-size:.85rem;font-weight:600;color:var(--dark)}
+.form-group input,.form-group textarea,.form-group select{border:1.5px solid var(--border);border-radius:9px;padding:.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--dark);transition:border-color .2s;outline:none;background:#fff}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--red)}
+.form-group textarea{resize:vertical;min-height:110px}
+.btn-send{background:var(--red);color:#fff;border:none;padding:.85rem 2rem;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;width:100%;transition:background .2s;font-family:'DM Sans',sans-serif}
+.btn-send:hover{background:var(--red-dark)}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(26,10,6,.55);backdrop-filter:blur(5px);z-index:9000;display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;padding:2.2rem;position:relative;transform:translateY(24px);transition:transform .3s var(--ease);max-height:85vh;overflow-y:auto}
+.overlay.show .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:1.1rem;right:1.3rem;font-size:1.6rem;color:var(--warm-gray);cursor:pointer;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--red)}
+.modal-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;padding-bottom:1.2rem;border-bottom:1.5px solid var(--red-light)}
+.modal-head-icon{width:48px;height:48px;background:var(--red-light);border-radius:12px;display:grid;place-items:center;font-size:1.3rem;color:var(--red);flex-shrink:0}
+.modal-head h3{font-family:'Playfair Display',serif;font-size:1.5rem}
+.modal-body{font-size:.93rem;color:var(--warm-gray);line-height:1.75}
+.modal-body p{margin-bottom:.75rem}
+.modal-body ul{padding-left:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.modal-body li strong{color:var(--dark)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--dark);color:rgba(255,255,255,.75);padding:4rem 2rem 2rem}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo-text{color:#fff}
+.footer-brand .logo-sub{color:rgba(255,255,255,.5)}
+.footer-brand p{font-size:.87rem;color:rgba(255,255,255,.6);margin-top:1rem;max-width:280px}
+.footer-col h5{color:#fff;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col a{font-size:.87rem;color:rgba(255,255,255,.6);transition:color .2s}
+.footer-col a:hover{color:#fff}
+.social-row{display:flex;gap:.7rem;margin-top:1.2rem}
+.social-btn{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;display:grid;place-items:center;color:rgba(255,255,255,.7);font-size:.9rem;transition:background .2s,color .2s}
+.social-btn:hover{background:var(--red);color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.4)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== MOBILE NAV ===== */
+@media(max-width:860px){
+  nav .nav-link{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{position:fixed;inset:0;top:60px;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;display:none}
+  .mobile-nav.open{display:flex}
+  .mobile-nav a{font-size:1.3rem;font-weight:600;color:var(--dark);padding:.7rem 2rem}
+  .mobile-nav .btn-cta{margin:0;font-size:1.1rem;padding:.9rem 2.5rem}
+}
+@media(max-width:900px){
+  .about-grid,.loans-grid,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .elders-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .hero-stats{gap:1.5rem}
+  .steps{grid-template-columns:1fr}
+  .elders-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .topbar{justify-content:center;gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="tel:+5491141249910"><i class="fas fa-phone-alt"></i> +54 9 11 4124-9910</a>
+  <a href="mailto:info@ampf.org.ar"><i class="fas fa-envelope"></i> info@ampf.org.ar</a>
+  <a href="https://www.ampf.org.ar" target="_blank"><i class="fas fa-globe"></i> ampf.org.ar</a>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#inicio" class="logo">
+      <div class="logo-icon"><i class="fas fa-hands-holding-child"></i></div>
+      <div>
+        <span class="logo-text">AMPF</span>
+        <span class="logo-sub">Mutual de Protección Familiar</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#nosotros" class="nav-link">Quiénes somos</a>
+      <a href="#servicios" class="nav-link">Servicios</a>
+      <a href="#prestamos" class="nav-link">Préstamos</a>
+      <a href="#novedades" class="nav-link">Novedades</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+      <a href="#asociarse" class="btn-cta">Asociarse</a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#nosotros" class="nav-link">Quiénes somos</a>
+  <a href="#servicios" class="nav-link">Servicios</a>
+  <a href="#prestamos" class="nav-link">Préstamos</a>
+  <a href="#novedades" class="nav-link">Novedades</a>
+  <a href="#contacto" class="nav-link">Contacto</a>
+  <a href="#asociarse" class="btn-cta">Asociarse</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-badge"><i class="fas fa-shield-heart"></i> Organización solidaria sin fines de lucro</div>
+    <h1>Protegemos a tu familia,<br><em>construimos bienestar</em></h1>
+    <p>Accedé a servicios integrales de salud, educación, turismo y asesoramiento a cambio de una mínima cuota social.</p>
+    <div class="hero-actions">
+      <a href="#servicios" class="btn-hero-white">Ver todos los servicios</a>
+      <a href="#asociarse" class="btn-hero-ghost">Asociarse ahora</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">+80.000</span><span class="stat-label">Asociados activos</span></div>
+      <div class="stat"><span class="stat-num">+100</span><span class="stat-label">Años de historia</span></div>
+      <div class="stat"><span class="stat-num">20</span><span class="stat-label">Países en ODEMA</span></div>
+      <div class="stat"><span class="stat-num">300+</span><span class="stat-label">Cuidadores formados</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section class="section about" id="nosotros">
+  <div class="section-inner">
+    <div class="about-grid reveal">
+      <div class="about-content">
+        <span class="section-tag">Quiénes somos</span>
+        <h2 class="section-title">Una entidad solidaria al servicio de la comunidad</h2>
+        <p>La <strong>Asociación Mutual de Protección Familiar (AMPF)</strong> es una entidad de la economía social y solidaria que brinda una amplia variedad de servicios a más de 80.000 asociados, a través de sus delegaciones en todo el país.</p>
+        <p>Fundada a principios del siglo XX, la AMPF se consolidó como un pilar de la comunidad gracias al aporte mensual de sus asociados y la <strong>gestión solidaria de sus recursos</strong>.</p>
+        <p>En 2004, la AMPF impulsó la creación de la <strong>Organización de Entidades Mutuales de las Américas (ODEMA)</strong>, que hoy representa a entidades de 20 países.</p>
+        <div class="about-values">
+          <div class="value-item"><div class="value-icon"><i class="fas fa-handshake"></i></div><div><h4>Solidaridad</h4><p>Apoyo mutuo entre todos nuestros asociados</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="fas fa-scale-balanced"></i></div><div><h4>Justicia</h4><p>Igualdad de oportunidades para todos</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="fas fa-leaf"></i></div><div><h4>Autonomía</h4><p>Neutralidad política, gremial y religiosa</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="fas fa-star"></i></div><div><h4>Excelencia</h4><p>Mejora continua en nuestros servicios</p></div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-stat">
+          <div class="num">+80.000</div>
+          <div class="label">Asociados en todo el país</div>
+        </div>
+        <div class="about-visual-stat">
+          <div class="num">20 países</div>
+          <div class="label">Representados en ODEMA, fundada por la AMPF en 2004</div>
+        </div>
+        <div class="about-visual-stat">
+          <div class="num">300+</div>
+          <div class="label">Cuidadores profesionales formados desde 2011 junto al Ministerio de Desarrollo Social</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <span class="section-tag">Beneficios</span>
+      <h2 class="section-title">Servicios pensados para toda la familia</h2>
+      <p class="section-lead">Tocá cualquier servicio para ver los detalles completos</p>
+    </div>
+    <div class="services-grid reveal">
+
+      <div class="service-card" onclick="openModal('salud')">
+        <div class="svc-icon"><i class="fas fa-stethoscope"></i></div>
+        <h3>Salud</h3>
+        <p>Atención médica integral con acceso a consultas, diagnóstico y descuentos en farmacias.</p>
+        <div class="svc-tags"><span class="svc-tag">Telemedicina 24hs</span><span class="svc-tag">Farmacia</span></div>
+        <span class="svc-more">Ver detalle <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card" onclick="openModal('educacion')">
+        <div class="svc-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Sociales y Educación</h3>
+        <p>Becas, subsidios y acompañamiento en cada etapa del desarrollo familiar.</p>
+        <div class="svc-tags"><span class="svc-tag">Becas</span><span class="svc-tag">Subsidios</span></div>
+        <span class="svc-more">Ver detalle <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card" onclick="openModal('turismo')">
+        <div class="svc-icon"><i class="fas fa-umbrella-beach"></i></div>
+        <h3>Turismo</h3>
+        <p>Vacaciones accesibles con alojamientos, viajes en bus y paquetes internacionales.</p>
+        <div class="svc-tags"><span class="svc-tag">Verano 2026</span><span class="svc-tag">Internacional</span></div>
+        <span class="svc-more">Ver detalle <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card" onclick="openModal('asesoramiento')">
+        <div class="svc-icon"><i class="fas fa-balance-scale"></i></div>
+        <h3>Asesoramiento</h3>
+        <p>Consultoría profesional legal, previsional y orientación ante diversas problemáticas.</p>
+        <div class="svc-tags"><span class="svc-tag">Legal</span><span class="svc-tag">Previsional</span></div>
+        <span class="svc-more">Ver detalle <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card" onclick="openModal('economicos')">
+        <div class="svc-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+        <h3>Económicos</h3>
+        <p>Préstamos personales, proveeduría en cuotas y programas de ahorro familiar.</p>
+        <div class="svc-tags"><span class="svc-tag">Préstamos</span><span class="svc-tag">Ahorro</span></div>
+        <span class="svc-more">Ver detalle <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card" onclick="openModal('app')">
+        <div class="svc-icon"><i class="fas fa-mobile-screen"></i></div>
+        <h3>App AMPF</h3>
+        <p>Gestioná tus servicios online desde cualquier dispositivo, sin descargar nada.</p>
+        <div class="svc-tags"><span class="svc-tag">Turnos online</span><span class="svc-tag">Digital</span></div>
+        <span class="svc-more">Ver detalle <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRÉSTAMOS -->
+<section class="section loans" id="prestamos">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Económico</span>
+      <h2 class="section-title">Préstamos para asociados</h2>
+      <p class="section-lead">Ayuda económica disponible en todas nuestras delegaciones de Argentina</p>
+    </div>
+    <div class="loans-grid reveal">
+      <div class="loan-box">
+        <h3><i class="fas fa-file-invoice-dollar"></i> Condiciones del préstamo</h3>
+        <div class="loan-row"><strong>Monto mínimo</strong><span>$1.000</span></div>
+        <div class="loan-row"><strong>Monto máximo</strong><span>$500.000</span></div>
+        <div class="loan-row"><strong>Cuotas mínimas</strong><span>3 cuotas</span></div>
+        <div class="loan-row"><strong>Cuotas máximas</strong><span>24 cuotas</span></div>
+        <div class="loan-row"><strong>TNA mínima</strong><span>66,07%</span></div>
+        <div class="loan-row"><strong>TNA máxima</strong><span>247,35%</span></div>
+        <div class="loan-row"><strong>CFT mínima</strong><span>90,29%</span></div>
+        <div class="loan-row"><strong>CFT máxima</strong><span>999,90%</span></div>
+        <div class="loan-row"><strong>Gastos de otorgamiento</strong><span>0% a 6%</span></div>
+        <div class="loan-row"><strong>Débito automático</strong><span>Recibo de sueldo o cuenta bancaria</span></div>
+      </div>
+      <div>
+        <div class="loan-example">
+          <h3><i class="fas fa-calculator"></i> Ejemplo ilustrativo</h3>
+          <div class="example-row"><span>Monto solicitado</span><strong>$10.000</strong></div>
+          <div class="example-row"><span>TNA aplicada</span><strong>66,07%</strong></div>
+          <div class="example-row"><span>CFT</span><strong>90,29%</strong></div>
+          <div class="example-row"><span>Importe neto</span><strong>$10.000</strong></div>
+          <div class="example-row"><span>Cuotas</span><strong>12 mensuales</strong></div>
+          <div class="example-row"><span>Valor por cuota</span><strong>$1.115,78</strong></div>
+          <p class="loan-note">* El otorgamiento está sujeto a calificación crediticia. Disponible en todas las delegaciones de Argentina. CUIT 30-67856284-6 — Tte. Gral. Perón 1383, CABA.</p>
+        </div>
+        <div class="loan-box" style="margin-top:1.25rem">
+          <h3><i class="fas fa-store"></i> Más beneficios económicos</h3>
+          <div class="loan-row"><strong>Proveeduría</strong><span>Electrodomésticos en cuotas</span></div>
+          <div class="loan-row"><strong>Ahorro Mutual</strong><span>Programas de ahorro familiar</span></div>
+          <div class="loan-row"><strong>Padrino Solidario</strong><span>Beneficios por traer nuevos socios</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS MAYORES -->
+<section class="section elders">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <span class="section-tag" style="background:rgba(255,255,255,.1);color:#FFB3AE">Área especial</span>
+      <h2 class="section-title">Personas Mayores</h2>
+      <p class="section-lead">Un área específica para fomentar el envejecimiento activo, saludable y digno</p>
+    </div>
+    <div class="elders-grid reveal">
+      <div class="elder-card">
+        <i class="fas fa-user-nurse"></i>
+        <h4>Cuidadores profesionales</h4>
+        <p>Desde 2011, junto al Ministerio de Desarrollo Social, formamos a más de 300 cuidadores en especialidades como Alzheimer y Cuidados Paliativos.</p>
+      </div>
+      <div class="elder-card">
+        <i class="fas fa-heart-pulse"></i>
+        <h4>Terapia ocupacional</h4>
+        <p>Programas de acompañamiento para un envejecimiento activo, saludable y con plena participación comunitaria.</p>
+      </div>
+      <div class="elder-card">
+        <i class="fas fa-people-group"></i>
+        <h4>Integración social</h4>
+        <p>Talleres, actividades y espacios de encuentro diseñados para que los adultos mayores sean protagonistas de su vida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOVEDADES -->
+<section class="section" id="novedades">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <span class="section-tag">Novedades</span>
+      <h2 class="section-title">Últimas noticias de la comunidad</h2>
+    </div>
+    <div class="news-grid reveal">
+      <div class="news-card" onclick="openModal('becas2026')">
+        <div class="news-img c1"><i class="fas fa-graduation-cap"></i></div>
+        <div class="news-body">
+          <p class="news-date"><i class="far fa-calendar"></i> 2026</p>
+          <h3>Apertura de Becas 2026</h3>
+          <p>Ayuda económica de 10 meses para asociados en niveles secundario, terciario y universitario.</p>
+          <span class="news-read">Leer más <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="news-card" onclick="openModal('cuidados')">
+        <div class="news-img c2"><i class="fas fa-users"></i></div>
+        <div class="news-body">
+          <p class="news-date"><i class="far fa-calendar"></i> Reciente</p>
+          <h3>Expo Cuidados Mayores</h3>
+          <p>La AMPF participó de la primera Expo del Foro de Innovación presentando sus programas de acompañamiento.</p>
+          <span class="news-read">Leer más <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="news-card" onclick="openModal('padrino')">
+        <div class="news-img c3"><i class="fas fa-gift"></i></div>
+        <div class="news-body">
+          <p class="news-date"><i class="far fa-calendar"></i> Activo</p>
+          <h3>Programa Padrino Solidario</h3>
+          <p>La Mutual premia a sus asociados por acercar nuevos socios a la organización.</p>
+          <span class="news-read">Leer más <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO ASOCIARSE -->
+<section class="section join" id="asociarse">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <span class="section-tag">Asociarse</span>
+      <h2 class="section-title">¿Cómo me asocio?</h2>
+      <p class="section-lead">Jubilados, pensionados y personas de la comunidad con o sin trabajo pueden asociarse a la AMPF</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <i class="fas fa-map-pin"></i>
+        <h4>Encontrá tu delegación</h4>
+        <p>Buscá la delegación más cercana en todo el territorio nacional o contactanos por teléfono.</p>
+      </div>
+      <div class="step">
+        <i class="fas fa-clipboard-list"></i>
+        <h4>Completá el formulario</h4>
+        <p>Completá tus datos personales y los de tu grupo familiar para iniciar el proceso de alta.</p>
+      </div>
+      <div class="step">
+        <i class="fas fa-coins"></i>
+        <h4>Abonás la cuota social</h4>
+        <p>La cuota es mínima y da acceso a todos los servicios y beneficios de la AMPF.</p>
+      </div>
+      <div class="step">
+        <i class="fas fa-circle-check"></i>
+        <h4>¡Listo! Ya sos socio</h4>
+        <p>Empezá a disfrutar todos los beneficios junto a tu familia desde el primer día.</p>
+      </div>
+    </div>
+    <div class="join-cta">
+      <a href="#contacto" class="btn-join"><i class="fas fa-user-plus"></i> Contactarnos para asociarme</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section" id="contacto" style="background:var(--cream)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Contacto</span>
+      <h2 class="section-title">¿Necesitás ayuda?</h2>
+      <p class="section-lead">Escribinos o visitá cualquiera de nuestras delegaciones en el país</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="c-icon"><i class="fas fa-location-dot"></i></div>
+          <div><h4>Sede central</h4><p>Tte. Gral. Perón 1379/83, CABA, Argentina</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon"><i class="fas fa-phone"></i></div>
+          <div><h4>Teléfono</h4><a href="tel:+5491141249910">+54 9 11 4124-9910</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon"><i class="fas fa-envelope"></i></div>
+          <div><h4>Correo electrónico</h4><a href="mailto:info@ampf.org.ar">info@ampf.org.ar</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon"><i class="fas fa-clock"></i></div>
+          <div><h4>Horario de atención</h4><p>Lunes a viernes de 9 a 17 hs.</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon"><i class="fas fa-globe"></i></div>
+          <div><h4>Sitio web oficial</h4><a href="https://www.ampf.org.ar" target="_blank">www.ampf.org.ar</a></div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Tu nombre completo</label>
+          <input type="text" placeholder="Ej: Juan García" required>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tuemail@correo.com" required>
+        </div>
+        <div class="form-group">
+          <label>Teléfono (opcional)</label>
+          <input type="tel" placeholder="+54 11 xxxx-xxxx">
+        </div>
+        <div class="form-group">
+          <label>¿En qué te podemos ayudar?</label>
+          <select>
+            <option>Quiero asociarme</option>
+            <option>Consulta sobre servicios</option>
+            <option>Información sobre préstamos</option>
+            <option>Becas y subsidios</option>
+            <option>Otro motivo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Contanos tu consulta..."></textarea>
+        </div>
+        <button type="submit" class="btn-send">Enviar mensaje <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><i class="fas fa-hands-holding-child"></i></div>
+          <div><span class="logo-text">AMPF</span><span class="logo-sub">Mutual de Protección Familiar</span></div>
+        </div>
+        <p>Entidad de la economía social y solidaria al servicio de más de 80.000 familias en Argentina y 20 países del mundo.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/AMPFDigital/" target="_blank" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/ampf.mutual/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@AMPFMutual" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#servicios" onclick="openModal('salud')">Salud</a></li>
+          <li><a href="#servicios" onclick="openModal('educacion')">Educación</a></li>
+          <li><a href="#servicios" onclick="openModal('turismo')">Turismo</a></li>
+          <li><a href="#servicios" onclick="openModal('asesoramiento')">Asesoramiento</a></li>
+          <li><a href="#prestamos">Préstamos</a></li>
+          <li><a href="#servicios" onclick="openModal('app')">App AMPF</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Institución</h5>
+        <ul>
+          <li><a href="#nosotros">Quiénes somos</a></li>
+          <li><a href="#asociarse">Cómo asociarse</a></li>
+          <li><a href="#novedades">Novedades</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="https://www.ampf.org.ar" target="_blank">Sitio oficial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AMPF — Asociación Mutual de Protección Familiar. CUIT 30-67856284-6</span>
+      <span>Tte. Gral. Perón 1383, CABA, Argentina</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <div class="modal-head">
+      <div class="modal-head-icon"><i id="mIcon" class="fas fa-info-circle"></i></div>
+      <h3 id="mTitle"></h3>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+// Modal data
+const modals = {
+  salud:{icon:'fa-stethoscope',title:'Servicios de Salud',body:`
+    <p>En AMPF nos preocupamos por tu bienestar integral. Nuestros beneficios de salud incluyen:</p>
+    <ul>
+      <li><strong>Telemedicina 24hs:</strong> Consultas con médicos clínicos y pediatras a través de videollamada, las 24 horas del día.</li>
+      <li><strong>Centro de Diagnóstico:</strong> Instalaciones preparadas para diagnóstico seguro y eficiente.</li>
+      <li><strong>Descuentos en Farmacias:</strong> Red de farmacias adheridas en todo el país con descuentos exclusivos para asociados.</li>
+      <li><strong>Trabajo Social:</strong> Acompañamiento y orientación ante problemáticas familiares y de salud.</li>
+    </ul>`},
+  educacion:{icon:'fa-graduation-cap',title:'Sociales y Educación',body:`
+    <p>Acompañamos a tu familia en su crecimiento y desarrollo:</p>
+    <ul>
+      <li><strong>Subsidio por Escolaridad:</strong> Ayuda económica anual al inicio del ciclo lectivo primario para las cargas del titular.</li>
+      <li><strong>Becas:</strong> Para niveles secundario, terciario y universitario, otorgadas mediante concurso.</li>
+      <li><strong>Biblioteca y Repositorio:</strong> Material de estudio y recursos educativos disponibles para asociados.</li>
+      <li><strong>Personas Mayores:</strong> Talleres, actividades de integración y espacio de participación para adultos mayores.</li>
+      <li><strong>Contención familiar:</strong> Espacio de escucha, orientación y acompañamiento ante diversas problemáticas.</li>
+    </ul>`},
+  turismo:{icon:'fa-umbrella-beach',title:'Turismo',body:`
+    <p>Disfrutá tus merecidas vacaciones a precios accesibles:</p>
+    <ul>
+      <li><strong>Alojamientos Verano 2026:</strong> Ya se encuentran disponibles las reservas en destinos de playa y sierras.</li>
+      <li><strong>Viajes en Bus:</strong> Paquetes a la Costa Atlántica y las Sierras de Córdoba con salidas programadas.</li>
+      <li><strong>Internacionales y Cruceros:</strong> Convenios exclusivos para viajes al exterior a precios especiales para socios.</li>
+    </ul>`},
+  asesoramiento:{icon:'fa-balance-scale',title:'Asesoramiento Legal y Previsional',body:`
+    <p>Te brindamos seguridad y respaldo profesional en aspectos clave:</p>
+    <ul>
+      <li><strong>Asesoría Legal:</strong> Primera consulta gratuita en temas de familia, sucesiones, civil y derecho laboral.</li>
+      <li><strong>Gestiones Previsionales:</strong> Te acompañamos en los trámites de jubilación, pensiones y prestaciones del ANSES.</li>
+      <li><strong>Orientación Social:</strong> Servicio social que articula con instituciones públicas y privadas para resolver necesidades.</li>
+    </ul>`},
+  economicos:{icon:'fa-hand-holding-dollar',title:'Servicios Económicos',body:`
+    <p>Soluciones financieras para cuidar tu bolsillo y el de tu familia:</p>
+    <ul>
+      <li><strong>Préstamos Personales:</strong> Desde $1.000 hasta $500.000 en hasta 24 cuotas fijas, con débito en recibo de sueldo o cuenta bancaria.</li>
+      <li><strong>Proveeduría:</strong> Compra de electrodomésticos y artículos del hogar en cuotas sin interés.</li>
+      <li><strong>Ahorro Mutual:</strong> Programas para fomentar el ahorro familiar a largo plazo.</li>
+      <li><strong>Padrino Solidario:</strong> Beneficios y premios por acercar nuevos socios a la organización.</li>
+    </ul>`},
+  app:{icon:'fa-mobile-screen',title:'App AMPF',body:`
+    <p>La AMPF desarrolló una aplicación web que permite a todos sus asociados gestionar sus servicios de manera digital, sin necesidad de descargar ninguna aplicación.</p>
+    <ul>
+      <li><strong>Gestión de turnos:</strong> Pedí turnos de salud, trabajo social y asesoría previsional de forma online.</li>
+      <li><strong>Notificaciones:</strong> Recibí avisos y novedades de los servicios disponibles.</li>
+      <li><strong>Préstamos:</strong> Visualizá el detalle de tus ayudas económicas vigentes.</li>
+      <li><strong>Desde cualquier dispositivo:</strong> Funciona en celulares, tablets y computadoras sin instalar nada.</li>
+    </ul>
+    <p style="margin-top:1rem">Accedé desde <strong>ampf.org.ar</strong> con tu número de socio.</p>`},
+  becas2026:{icon:'fa-graduation-cap',title:'Becas 2026',body:`
+    <p>Las becas se otorgan a través de un concurso y consisten en un monto de ayuda económica mensual durante <strong>10 meses del año lectivo</strong>.</p>
+    <ul>
+      <li><strong>Niveles:</strong> Secundario, terciario y universitario.</li>
+      <li><strong>Requisito:</strong> Ser socio titular o carga de familia de un titular activo.</li>
+      <li><strong>Apertura de inscripción:</strong> Consultá las fechas exactas en tu delegación más cercana o en la sede central.</li>
+      <li><strong>Más información:</strong> Comunicarte al +54 9 11 4124-9910 o a info@ampf.org.ar</li>
+    </ul>`},
+  cuidados:{icon:'fa-users',title:'Expo Cuidados Mayores',body:`
+    <p>La Asociación Mutual de Protección Familiar participó de la primera <strong>Expo Cuidados Mayores del Foro de Innovación</strong>, compartiendo sus programas y su compromiso con el bienestar de los adultos mayores.</p>
+    <p>Se presentaron los programas de <strong>Terapia Ocupacional</strong> y acompañamiento para personas mayores, reforzando el compromiso de la AMPF con un envejecimiento activo, saludable y digno.</p>
+    <p>Desde 2011, junto al Ministerio de Desarrollo Social de la Nación, la mutual ha formado a más de 300 cuidadores profesionales con actualizaciones en Alzheimer y Cuidados Paliativos.</p>`},
+  padrino:{icon:'fa-gift',title:'Programa Padrino Solidario',body:`
+    <p><strong>Padrino Solidario</strong> es un programa de beneficios por el cual la Mutual premia a sus asociados por acercar nuevos socios a la organización.</p>
+    <ul>
+      <li><strong>¿Cómo funciona?</strong> Cada socio que recomiendes y se asocie te genera un beneficio.</li>
+      <li><strong>¿Quiénes pueden participar?</strong> Todos los asociados activos de la AMPF.</li>
+      <li><strong>Consultá los premios vigentes</strong> en tu delegación más cercana o llamando al +54 9 11 4124-9910.</li>
+    </ul>`}
+};
+
+function openModal(key){
+  const d = modals[key];
+  if(!d) return;
+  document.getElementById('mIcon').className = `fas ${d.icon}`;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mBody').innerHTML = d.body;
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// Header scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',window.scrollY>20);
+});
+
+// Mobile nav
+const ham = document.getElementById('hamburger');
+const mNav = document.getElementById('mobileNav');
+ham.addEventListener('click',()=>{
+  mNav.classList.toggle('open');
+});
+mNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mNav.classList.remove('open')));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'), i*80);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+revealEls.forEach(el=>obs.observe(el));
+
+// Form mock submit
+function handleForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-send');
+  btn.textContent = '✓ Mensaje enviado correctamente';
+  btn.style.background = '#28a745';
+  setTimeout(()=>{
+    btn.innerHTML = 'Enviar mensaje <i class="fas fa-paper-plane"></i>';
+    btn.style.background='';
+    e.target.reset();
+  },3000);
+}
+</script>
+</body>
+</html>

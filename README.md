@@ -23,7 +23,7 @@ cross-origin. Por eso el sitio lo consume a través de dos funciones serverless:
 
 | Ruta | Qué devuelve | Caché |
 |---|---|---|
-| `GET /api/propiedades` | Listado normalizado de todas sus propiedades activas, con hasta 10 fotos por aviso (399×299) | 10 min + 24 h `stale-while-revalidate` |
+| `GET /api/propiedades` | Listado normalizado de todas sus propiedades activas, con hasta 10 fotos por aviso (399×299), más `destacadas` (4 casas con foto en 1200×900 para el hero) | 10 min + 24 h `stale-while-revalidate` |
 | `GET /api/propiedad?id=363034` | Ficha completa: fotos en 1200×900, descripción real y amenities. Se pide sólo al abrir la galería | 1 h + 24 h `stale-while-revalidate` |
 
 Las fotos salen del CDN de CENTURY 21 (`cdn.21online.lat`), que permite hotlinking.
@@ -40,10 +40,31 @@ El front intenta en orden:
 Así el sitio nunca queda con el catálogo vacío, incluso si se publica en un hosting
 sin funciones serverless (GitHub Pages, Netlify estático, etc.).
 
+## Diseño
+
+Paleta y tipografías tomadas del sitio oficial de la marca:
+
+| Token | Valor | Uso |
+|---|---|---|
+| Relentless Gold | `#BEAF87` | acentos, botones, reglas |
+| Oro profundo | `#847252` | oro sobre fondo claro (contraste AA) |
+| Negro C21 | `#212529` | fondos oscuros, texto |
+| Grises | `#3C3A3C` · `#808285` · `#E6E7E8` | cuerpo, bordes |
+
+Tipografía: **Barlow Semi Condensed** para titulares (es una de las fuentes de
+marca de CENTURY 21 y está en Google Fonts con licencia OFL) y **Barlow** para
+texto corrido. Las otras dos fuentes de la marca, Typold y Oakes, son
+propietarias y no se pueden usar acá.
+
+Animaciones: pase de fotos con Ken Burns en el hero, paralaje del titular,
+revelado por scroll, contadores y zoom en las tarjetas. Todo se desactiva con
+`prefers-reduced-motion`.
+
 ## Archivos
 
 ```
 index.html                 sitio completo (HTML + CSS + JS, sin build)
+img/                       logo (PNG con transparencia) y retrato
 api/_c21.js                cliente y normalizador del feed de CENTURY 21
 api/propiedades.js         GET /api/propiedades
 api/propiedad.js           GET /api/propiedad?id=

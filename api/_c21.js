@@ -169,6 +169,45 @@ function ubicacion(p) {
 }
 
 /**
+ * Elige las propiedades del hero y les busca la foto en 1200x900 (el listado
+ * sólo trae miniaturas de 399x299, que a pantalla completa se ven borrosas).
+ * Prioriza casas en venta, exclusivas y con muchas fotos.
+ */
+async function elegirDestacadas(propiedades, cantidad = 4) {
+  const candidatas = propiedades
+    .filter((p) => p.operacion === 'venta' && p.totalFotos >= 5)
+    .sort((a, b) => {
+      const peso = (p) =>
+        (p.grupo === 'casas' ? 100 : p.grupo === 'departamentos' ? 50 : 0) +
+        (p.exclusiva ? 20 : 0) +
+        Math.min(p.totalFotos, 30);
+      return peso(b) - peso(a);
+    })
+    .slice(0, cantidad);
+
+  const fichas = await Promise.all(
+    candidatas.map((p) => detallePropiedad(p.id).catch(() => null))
+  );
+
+  return candidatas
+    .map((p, i) => {
+      const ficha = fichas[i];
+      const foto = ficha && ficha.fotos.length ? ficha.fotos[0].grande : p.fotoPrincipal;
+      if (!foto) return null;
+      return {
+        id: p.id,
+        titulo: p.titulo,
+        ubicacion: p.ubicacion,
+        precioLabel: p.precioLabel,
+        tipoLabel: p.tipoLabel,
+        url: p.url,
+        foto,
+      };
+    })
+    .filter(Boolean);
+}
+
+/**
  * Trae TODAS las propiedades activas del asesor (pagina sola si hiciera falta).
  */
 async function listarPropiedades() {
@@ -216,9 +255,12 @@ async function listarPropiedades() {
     delete p._arsSecundario;
   });
 
+  const destacadas = await elegirDestacadas(propiedades);
+
   return {
     actualizado: new Date().toISOString(),
     cotizacionUsada: cotizacion ? Math.round(cotizacion) : null,
+    destacadas,
     fuente: `${BASE}/v/resultados/${ASESOR_FILTRO}`,
     asesor: { id: ASESOR_ID, nombre: 'Francisco di Rago', oficina: 'CENTURY 21 Espósito' },
     total: propiedades.length,

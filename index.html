@@ -8,26 +8,34 @@
     <meta name="description" content="Francisco di Rago, asesor inmobiliario de CENTURY 21 Espósito. Casas, departamentos, lotes y galpones en venta y alquiler en City Bell, Gonnet y La Plata.">
     <meta name="author" content="Francisco di Rago">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#1a1a1a">
+    <meta name="theme-color" content="#212529">
     <link rel="canonical" href="https://franciscodirago.com.ar/">
 
     <meta property="og:type" content="profile">
     <meta property="og:locale" content="es_AR">
     <meta property="og:title" content="Francisco di Rago | Asesor Inmobiliario">
     <meta property="og:description" content="Casas, departamentos, lotes y galpones en venta y alquiler en City Bell, Gonnet y La Plata. CENTURY 21 Espósito.">
-    <meta property="og:image" content="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg">
+    <meta property="og:image" content="https://franciscodirago.com.ar/img/francisco-di-rago.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Francisco di Rago | Asesor Inmobiliario">
     <meta name="twitter:description" content="Propiedades en venta y alquiler en City Bell, Gonnet y La Plata.">
-    <meta name="twitter:image" content="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg">
+    <meta name="twitter:image" content="https://franciscodirago.com.ar/img/francisco-di-rago.jpg">
 
-    <link rel="icon" href="https://i.ibb.co/sdv585BV/39ca0395-0693-4dd7-a6ac-647ffaab6cce.jpg" type="image/jpeg">
+    <link rel="icon" href="img/logo-c21-esposito.png" type="image/jpeg">
+
+    <!-- Barlow Semi Condensed es una de las tipografías de marca de CENTURY 21 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Las fotos de las propiedades vienen del CDN de CENTURY 21 -->
     <link rel="preconnect" href="https://cdn.21online.lat" crossorigin>
-    <link rel="dns-prefetch" href="https://cdn.21online.lat">
 
-    <script defer src="https://cdn.vercel-analytics.com/v1/script.js"></script>
+    <!-- Vercel Web Analytics. Vercel sirve este archivo cuando la opción está
+         activada en el proyecto (Settings → Analytics). Si no lo está, el 404
+         es inofensivo. El dominio cdn.vercel-analytics.com que había antes no
+         existe: no medía nada y daba error de DNS en cada visita. -->
+    <script defer src="/_vercel/insights/script.js"></script>
 
     <script type="application/ld+json">
     {
@@ -35,7 +43,7 @@
       "@type": "RealEstateAgent",
       "name": "Francisco di Rago",
       "jobTitle": "Asesor Inmobiliario",
-      "image": "https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg",
+      "image": "https://franciscodirago.com.ar/img/francisco-di-rago.jpg",
       "email": "fdirago@c21esposito.com.ar",
       "telephone": "+5492215929767",
       "worksFor": { "@type": "Organization", "name": "CENTURY 21 Espósito" },
@@ -51,961 +59,1081 @@
     }
     </script>
 
+    <script>
+        // Sólo activamos el revelado por scroll si el navegador puede dispararlo.
+        if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+    </script>
+
     <style>
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* ============================================================
+           SISTEMA DE MARCA CENTURY 21
+           Paleta y tipografías tomadas del sitio oficial century21.com.ar
+           ============================================================ */
+        :root {
+            --gold: #BEAF87;          /* Relentless Gold */
+            --gold-deep: #847252;     /* oro sobre fondo claro */
+            --gold-soft: #E8E0CE;
+            --black: #212529;
+            --charcoal: #3C3A3C;
+            --grey: #808285;
+            --grey-line: #E6E7E8;
+            --paper: #F7F6F3;
+            --white: #FFFFFF;
+
+            --display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+            --body: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+
+            --pad: clamp(20px, 5vw, 80px);
+            --max: 1320px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        :root {
-            --color-dark: #1a1a1a;
-            --color-gray: #4a4a4a;
-            --color-light: #f5f5f5;
-            --color-accent: #d4a574;
-            --color-accent-dark: #b8915f;
-            --font-display: 'Georgia', serif;
-            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            --radius: 8px;
-            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.14);
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        [hidden] { display: none !important; }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: var(--font-body);
-            background-color: var(--color-light);
-            color: var(--color-dark);
-            line-height: 1.6;
+            font-family: var(--body);
+            background: var(--paper);
+            color: var(--black);
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        img {
-            max-width: 100%;
-        }
+        img { max-width: 100%; display: block; }
 
-        /* .arrow-btn usa display:flex, que gana por especificidad al estilo
-           del user agent para [hidden]. Sin esto, ocultarlas no surte efecto. */
-        [hidden] {
-            display: none !important;
-        }
+        a { color: inherit; }
 
-        /* Foco visible y consistente para navegación por teclado */
+        ::selection { background: var(--gold); color: var(--black); }
+
         :focus-visible {
-            outline: 3px solid var(--color-accent);
-            outline-offset: 2px;
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .shell {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding-left: var(--pad);
+            padding-right: var(--pad);
         }
 
         .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            background: var(--color-accent);
-            color: #000;
-            padding: 12px 20px;
-            z-index: 999;
+            position: absolute; left: -9999px; top: 0; z-index: 999;
+            background: var(--gold); color: var(--black);
+            padding: 14px 24px; font-weight: 600;
+        }
+        .skip-link:focus { left: 0; }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+        }
+
+        /* ---------- TIPOGRAFÍA ---------- */
+        h1, h2, h3, .display {
+            font-family: var(--display);
+            font-weight: 500;
+            line-height: 1.02;
+            letter-spacing: -0.01em;
+        }
+
+        .eyebrow {
+            font-family: var(--display);
+            font-size: clamp(11px, 1vw, 13px);
             font-weight: 600;
-        }
-
-        .skip-link:focus {
-            left: 0;
-        }
-
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            white-space: nowrap;
-        }
-
-        /* HEADER */
-        header {
-            background: #000000;
-            color: white;
-            padding: 30px;
-            border-bottom: 4px solid var(--color-accent);
-            animation: fadeInDown 0.8s ease-out;
-            display: flex;
-            justify-content: center;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            width: 100%;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold-deep);
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 60px;
-            position: relative;
+            gap: 14px;
         }
 
-        .header-logo {
-            height: 120px;
-            width: auto;
-            flex-shrink: 0;
-            filter: brightness(1.1);
-            position: absolute;
-            left: 0;
+        .eyebrow::before {
+            content: "";
+            width: clamp(28px, 4vw, 56px);
+            height: 1px;
+            background: var(--gold);
+            flex: none;
         }
 
-        .header-text {
-            text-align: center;
-            flex: 1;
+        .eyebrow.on-dark { color: var(--gold); }
+
+        .section-num {
+            font-family: var(--display);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--gold);
         }
 
-        header h1 {
-            font-family: var(--font-display);
-            font-size: 2.5em;
-            font-weight: 400;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            font-size: 1.1em;
-            color: var(--color-accent);
-            font-weight: 300;
-        }
-
-        /* NAVEGACIÓN */
-        .main-nav {
-            background: white;
-            border-bottom: 2px solid var(--color-accent);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            padding: 0 20px;
-        }
-
-        .nav-btn {
-            padding: 15px 30px;
-            border: none;
-            background: none;
-            color: var(--color-dark);
-            font-size: 1em;
-            font-family: inherit;
-            font-weight: 500;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: color 0.3s ease, border-color 0.3s ease;
-        }
-
-        .nav-btn:hover {
-            color: var(--color-accent);
-        }
-
-        .nav-btn[aria-selected="true"] {
-            color: var(--color-accent);
-            border-bottom-color: var(--color-accent);
-        }
-
-        /* SECCIONES PRINCIPALES */
-        .main-section {
-            display: none;
-        }
-
-        .main-section.active {
-            display: block;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        /* PERFIL */
-        .profile-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            margin-bottom: 60px;
-            align-items: start;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        .profile-photo {
-            position: relative;
-            aspect-ratio: 3 / 4;
-            overflow: hidden;
-            border-radius: var(--radius);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
-            border: 1px solid #ccc;
-        }
-
-        .profile-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .profile-info h2 {
-            font-family: var(--font-display);
-            font-size: 2em;
-            margin-bottom: 20px;
-            color: var(--color-dark);
-        }
-
-        .profile-info p {
-            font-size: 1em;
-            color: var(--color-gray);
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .edad {
-            display: inline-block;
-            background-color: var(--color-accent);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-weight: 500;
-            margin-bottom: 30px;
-            font-size: 0.9em;
-        }
-
-        .profile-cta {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-
+        /* ---------- BOTONES ---------- */
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            border-radius: 6px;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--display);
             font-weight: 600;
-            font-size: 0.95em;
-            font-family: inherit;
+            font-size: 14px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 15px 30px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: var(--black);
             text-decoration: none;
             cursor: pointer;
-            border: 2px solid var(--color-accent);
-            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
         }
 
-        .btn-primary {
-            background: var(--color-accent);
-            color: #fff;
+        /* Relleno que sube desde abajo al pasar el mouse */
+        .btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--black);
+            transform: translateY(101%);
+            transition: transform 0.45s var(--ease);
+            z-index: 0;
         }
 
-        .btn-primary:hover {
-            background: var(--color-accent-dark);
-            border-color: var(--color-accent-dark);
-            transform: translateY(-2px);
-        }
+        .btn > * , .btn { z-index: 1; }
+        .btn span { position: relative; z-index: 1; }
 
-        .btn-ghost {
+        .btn:hover { color: var(--gold); }
+        .btn:hover::after { transform: translateY(0); }
+
+        .btn-outline {
             background: transparent;
-            color: var(--color-accent-dark);
+            border-color: currentColor;
+            color: var(--black);
+        }
+        .btn-outline::after { background: var(--black); }
+        .btn-outline:hover { color: var(--white); border-color: var(--black); }
+
+        .btn-outline.on-dark { color: var(--white); }
+        .btn-outline.on-dark::after { background: var(--gold); }
+        .btn-outline.on-dark:hover { color: var(--black); border-color: var(--gold); }
+
+        .btn-sm { padding: 11px 20px; font-size: 12.5px; letter-spacing: 0.1em; }
+
+        /* ---------- NAVEGACIÓN ---------- */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            transition: background 0.45s var(--ease), box-shadow 0.45s var(--ease);
         }
 
-        .btn-ghost:hover {
-            background: var(--color-accent);
-            color: #fff;
-            transform: translateY(-2px);
+        .nav::before {
+            content: "";
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+            opacity: 1;
+            transition: opacity 0.4s var(--ease);
+            pointer-events: none;
         }
 
-        /* SECCIONES DE CONTENIDO */
-        .section {
-            margin-bottom: 50px;
-            animation: fadeInUp 0.8s ease-out both;
+        .nav.scrolled {
+            background: var(--black);
+            box-shadow: 0 1px 0 rgba(190, 175, 135, 0.35);
         }
+        .nav.scrolled::before { opacity: 0; }
 
-        .section-title {
-            font-family: var(--font-display);
-            font-size: 1.8em;
-            color: var(--color-dark);
-            margin-bottom: 25px;
-            padding-bottom: 12px;
-            border-bottom: 3px solid var(--color-accent);
-            display: inline-block;
-        }
-
-        .section-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .info-card {
-            background: white;
-            padding: 25px;
-            border-radius: 6px;
-            box-shadow: var(--shadow-sm);
-            border-left: 4px solid var(--color-accent);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .info-card h3 {
-            color: var(--color-accent);
-            font-size: 1.1em;
-            margin-bottom: 12px;
-            font-family: var(--font-display);
-        }
-
-        .info-card p {
-            color: var(--color-gray);
-            font-size: 0.95em;
-            line-height: 1.7;
-        }
-
-        .history-text {
-            background: white;
-            padding: 30px;
-            border-radius: 6px;
-            box-shadow: var(--shadow-sm);
-            border-left: 4px solid var(--color-accent);
-            color: var(--color-gray);
-            line-height: 1.9;
-            font-size: 0.98em;
-        }
-
-        .value-section {
-            background: #000000;
-            color: white;
-            padding: 40px;
-            border-radius: var(--radius);
-            margin-bottom: 50px;
-        }
-
-        .value-section .section-title {
-            color: white;
-            border-bottom-color: var(--color-accent);
-        }
-
-        .value-section .info-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-left-color: var(--color-accent);
-            color: white;
-        }
-
-        .value-section .info-card h3 {
-            color: var(--color-accent);
-        }
-
-        .value-section .info-card p {
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        /* CONTACTO */
-        .contact-section {
-            background: var(--color-accent);
-            color: white;
-            padding: 40px;
-            border-radius: var(--radius);
-            text-align: center;
-        }
-
-        .contact-section .section-title {
-            color: white;
-            border-bottom-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-
-        .contact-item {
-            background: rgba(255, 255, 255, 0.12);
-            padding: 20px;
-            border-radius: 6px;
-        }
-
-        .contact-item h4 {
-            font-size: 0.95em;
-            margin-bottom: 10px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
-        .contact-item a,
-        .contact-item p {
-            color: white;
-            text-decoration: none;
-            font-size: 1.05em;
-            overflow-wrap: anywhere;
-            transition: opacity 0.3s ease;
-        }
-
-        .contact-item a:hover {
-            opacity: 0.85;
-            text-decoration: underline;
-        }
-
-        /* ===== CATÁLOGO DE PROPIEDADES ===== */
-        .catalog-head {
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 var(--pad);
+            height: 88px;
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             gap: 20px;
+            position: relative;
+            transition: height 0.45s var(--ease);
+        }
+
+        .nav.scrolled .nav-inner { height: 66px; }
+
+        .nav-logo img {
+            height: 52px;
+            width: auto;
+            transition: height 0.45s var(--ease);
+        }
+        .nav.scrolled .nav-logo img { height: 40px; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(18px, 2.4vw, 38px);
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--display);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            padding: 6px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 100%; height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.45s var(--ease);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a[aria-current="true"]::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-cta { margin-left: 8px; }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.35);
+            width: 44px; height: 44px;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            position: absolute;
+            left: 50%; margin-left: -9px;
+            width: 18px; height: 1.5px;
+            background: var(--white);
+            transition: transform 0.35s var(--ease), opacity 0.2s;
+        }
+        .nav-toggle span { top: 50%; }
+        .nav-toggle span::before { content: ""; left: 0; margin: 0; top: -6px; }
+        .nav-toggle span::after { content: ""; left: 0; margin: 0; top: 6px; }
+
+        .nav.open .nav-toggle span { background: transparent; }
+        .nav.open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+        .nav.open .nav-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background: var(--black);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .hero-media { position: absolute; inset: 0; z-index: 0; }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1.6s var(--ease);
+        }
+
+        /* Ken Burns: la foto activa se acerca lentamente */
+        .hero-slide.on {
+            opacity: 1;
+            animation: kenburns 14s ease-out forwards;
+        }
+
+        @keyframes kenburns {
+            from { transform: scale(1.02) translate3d(0, 0, 0); }
+            to   { transform: scale(1.16) translate3d(-1.5%, -1.5%, 0); }
+        }
+
+        .hero-scrim {
+            position: absolute; inset: 0; z-index: 1;
+            background:
+                linear-gradient(to right, rgba(15,16,18,0.88) 0%, rgba(15,16,18,0.55) 45%, rgba(15,16,18,0.25) 100%),
+                linear-gradient(to top, rgba(15,16,18,0.95) 0%, rgba(15,16,18,0.1) 45%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: var(--max);
+            width: 100%;
+            margin: 0 auto;
+            padding: 150px var(--pad) 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: clamp(46px, 8.5vw, 122px);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: -0.015em;
+            margin: 22px 0 0;
+            max-width: 14ch;
+        }
+
+        .hero h1 .gold { color: var(--gold); }
+
+        .hero .lede {
+            color: rgba(255,255,255,0.82);
+            font-size: clamp(16px, 1.35vw, 19px);
+            font-weight: 300;
+            max-width: 48ch;
+            margin-top: 26px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
             flex-wrap: wrap;
-            margin-bottom: 8px;
+            margin-top: 38px;
         }
 
+        /* Barra de datos al pie del hero */
+        .hero-bar {
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(255,255,255,0.16);
+            backdrop-filter: blur(3px);
+            background: rgba(15,16,18,0.35);
+        }
+
+        .hero-bar-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 26px var(--pad);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat strong {
+            display: block;
+            font-family: var(--display);
+            font-size: clamp(30px, 3.6vw, 46px);
+            font-weight: 500;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 7px;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.62);
+        }
+
+        .hero-caption {
+            position: absolute;
+            right: var(--pad);
+            bottom: 130px;
+            z-index: 2;
+            text-align: right;
+            color: rgba(255,255,255,0.85);
+            font-size: 12.5px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-family: var(--display);
+            border-right: 1px solid var(--gold);
+            padding-right: 14px;
+            max-width: 40vw;
+            transition: opacity 0.6s var(--ease);
+        }
+
+        .hero-caption b { color: var(--gold); font-weight: 600; }
+
+        /* ---------- SECCIONES ---------- */
+        section { position: relative; }
+
+        .band {
+            padding: clamp(72px, 9vw, 140px) 0;
+        }
+
+        .band-dark {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .band-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: clamp(36px, 4.5vw, 66px);
+        }
+
+        .band-head h2 {
+            font-size: clamp(34px, 4.6vw, 68px);
+            text-transform: uppercase;
+            margin-top: 16px;
+        }
+
+        .band-dark .band-head h2 { color: var(--white); }
+
+        /* ---------- SOBRE MÍ (editorial asimétrico) ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+            gap: clamp(34px, 5vw, 90px);
+            align-items: start;
+        }
+
+        .about-photo {
+            position: relative;
+            align-self: stretch;
+        }
+
+        .about-photo img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Marco dorado desplazado: detalle editorial, no plantilla */
+        .about-photo::before {
+            content: "";
+            position: absolute;
+            left: -18px; top: 22px;
+            width: 100%; height: 100%;
+            border: 1px solid var(--gold);
+            z-index: 0;
+        }
+
+        .about-photo figcaption {
+            position: absolute;
+            z-index: 2;
+            left: 0; bottom: 0;
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 22px;
+            font-family: var(--display);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        .about-photo figcaption b { color: var(--gold); display: block; font-size: 15px; letter-spacing: 0.1em; }
+
+        .about-text h2 {
+            font-size: clamp(32px, 4.2vw, 60px);
+            text-transform: uppercase;
+            margin: 16px 0 26px;
+        }
+
+        .about-text p {
+            color: var(--charcoal);
+            font-size: clamp(15.5px, 1.15vw, 17.5px);
+            font-weight: 300;
+            margin-bottom: 20px;
+            max-width: 62ch;
+        }
+
+        .about-text p.first::first-letter {
+            font-family: var(--display);
+            font-size: 3.6em;
+            font-weight: 600;
+            float: left;
+            line-height: 0.82;
+            margin: 6px 12px 0 0;
+            color: var(--gold-deep);
+        }
+
+        /* 2×2 fijo: con auto-fit quedaban celdas vacías mostrando el gris del
+           fondo, que se leía como un error de maquetación. */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--grey-line);
+            border: 1px solid var(--grey-line);
+            margin: 34px 0 32px;
+        }
+
+        @media (max-width: 460px) {
+            .facts { grid-template-columns: 1fr; }
+        }
+
+        .fact {
+            background: var(--paper);
+            padding: 20px 22px;
+        }
+
+        .fact dt {
+            font-family: var(--display);
+            font-size: 11.5px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-bottom: 6px;
+        }
+
+        .fact dd {
+            font-family: var(--display);
+            font-size: 19px;
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        /* ---------- CATÁLOGO ---------- */
         .catalog-meta {
-            font-size: 0.9em;
-            color: var(--color-gray);
-        }
-
-        .catalog-meta strong {
-            color: var(--color-dark);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-family: var(--display);
+            color: var(--grey);
         }
 
         .live-dot {
             display: inline-block;
-            width: 8px;
-            height: 8px;
+            width: 7px; height: 7px;
             border-radius: 50%;
-            background: #2eaa5b;
-            margin-right: 6px;
+            background: #3faa6b;
+            margin-right: 8px;
             vertical-align: middle;
+            box-shadow: 0 0 0 0 rgba(63,170,107,0.6);
+            animation: pulse 2.6s infinite;
         }
 
-        .toolbar {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 12px;
-            margin: 24px 0 18px;
+        @keyframes pulse {
+            0%   { box-shadow: 0 0 0 0 rgba(63,170,107,0.55); }
+            70%  { box-shadow: 0 0 0 8px rgba(63,170,107,0); }
+            100% { box-shadow: 0 0 0 0 rgba(63,170,107,0); }
         }
 
-        .search-wrap {
-            position: relative;
-        }
-
-        .search-wrap::before {
-            content: "🔎";
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 0.95em;
-            pointer-events: none;
-        }
-
-        .toolbar input,
-        .toolbar select {
-            width: 100%;
-            padding: 12px 14px;
-            border: 2px solid #e0d9cd;
-            border-radius: 6px;
-            font-size: 0.95em;
-            font-family: inherit;
-            background: white;
-            color: var(--color-dark);
-        }
-
-        .toolbar input {
-            padding-left: 40px;
-        }
-
-        .toolbar input:focus,
-        .toolbar select:focus {
-            border-color: var(--color-accent);
-        }
-
-        .filter-group {
+        .controls {
+            border-top: 1px solid var(--grey-line);
+            border-bottom: 1px solid var(--grey-line);
+            padding: 18px 0;
+            margin-bottom: 46px;
             display: flex;
-            gap: 10px;
+            gap: 18px;
+            align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            justify-content: space-between;
         }
 
-        .filter-btn {
-            padding: 10px 20px;
-            border: 2px solid var(--color-accent);
-            background: white;
-            color: var(--color-accent-dark);
-            border-radius: 6px;
-            cursor: pointer;
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .chip {
+            font-family: var(--display);
+            font-size: 13px;
             font-weight: 500;
-            font-family: inherit;
-            transition: background 0.25s ease, color 0.25s ease;
-            font-size: 0.9em;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 9px 17px;
+            border: 1px solid var(--grey-line);
+            background: transparent;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: border-color 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease);
         }
 
-        .filter-btn:hover {
-            background: #f6ecdf;
+        .chip:hover { border-color: var(--gold); }
+
+        .chip[aria-pressed="true"] {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--white);
         }
 
-        .filter-btn[aria-pressed="true"] {
-            background: var(--color-accent);
-            color: white;
+        .chip .n { color: var(--gold); margin-left: 5px; }
+
+        .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+        .tools input, .tools select {
+            font-family: var(--body);
+            font-size: 14.5px;
+            padding: 10px 14px;
+            border: 1px solid var(--grey-line);
+            background: var(--white);
+            color: var(--black);
+            min-width: 180px;
         }
 
-        .filter-btn .count {
-            opacity: 0.75;
-            font-size: 0.85em;
-            margin-left: 4px;
-        }
+        .tools input:focus, .tools select:focus { border-color: var(--gold); outline: none; }
 
-        .properties-grid {
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: clamp(20px, 2.6vw, 38px);
         }
 
-        .property-card {
-            background: white;
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
+        .card {
+            background: var(--white);
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .property-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .property-photos {
             position: relative;
-            width: 100%;
+            transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 50px -22px rgba(33, 37, 41, 0.45);
+        }
+
+        .card-media {
+            position: relative;
             aspect-ratio: 4 / 3;
             overflow: hidden;
-            background: #ebe7e1;
+            background: var(--grey-line);
             touch-action: pan-y;
         }
 
-        .property-photos img {
+        .card-media img {
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.5s var(--ease), transform 0.9s var(--ease);
             -webkit-user-drag: none;
             user-select: none;
         }
 
-        .property-photos img.active {
-            opacity: 1;
+        .card-media img.active { opacity: 1; }
+        .card:hover .card-media img.active { transform: scale(1.05); }
+
+        .media-open {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            border: 0; background: transparent;
+            cursor: zoom-in; padding: 0;
         }
 
-        .photo-open {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            background: transparent;
-            cursor: zoom-in;
-            padding: 0;
-        }
-
-        .badges {
-            position: absolute;
-            top: 12px;
-            left: 12px;
+        .tags {
+            position: absolute; top: 0; left: 0;
+            z-index: 3;
             display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            z-index: 3;
             pointer-events: none;
         }
 
-        .badge {
-            background: rgba(0, 0, 0, 0.72);
-            color: #fff;
-            font-size: 0.72em;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+        .tag {
+            font-family: var(--display);
+            font-size: 11px;
             font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 4px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            background: var(--black);
+            color: var(--white);
         }
 
-        .badge.gold {
-            background: var(--color-accent);
-            color: #241a0d;
-        }
+        .tag.gold { background: var(--gold); color: var(--black); }
 
-        .photo-count {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(0, 0, 0, 0.6);
-            color: #fff;
-            font-size: 0.75em;
-            padding: 5px 9px;
-            border-radius: 4px;
+        .shots {
+            position: absolute; top: 12px; right: 12px;
             z-index: 3;
+            font-family: var(--display);
+            font-size: 11.5px;
+            letter-spacing: 0.1em;
+            background: rgba(33,37,41,0.72);
+            color: var(--white);
+            padding: 5px 10px;
             pointer-events: none;
         }
 
-        .arrow-btn {
+        .arrow {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.45);
-            color: white;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 38px; height: 38px;
+            border: 0;
+            background: rgba(33,37,41,0.55);
+            color: var(--white);
             cursor: pointer;
-            font-size: 1.1em;
+            z-index: 4;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.25s ease;
-            z-index: 4;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity 0.35s var(--ease), background 0.3s var(--ease);
         }
 
-        .arrow-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
+        .card:hover .arrow, .arrow:focus-visible { opacity: 1; }
+        .arrow:hover { background: var(--gold); color: var(--black); }
+        .arrow.prev { left: 0; }
+        .arrow.next { right: 0; }
 
-        .arrow-btn.prev { left: 10px; }
-        .arrow-btn.next { right: 10px; }
-
-        .photo-nav {
+        .dots {
             position: absolute;
-            bottom: 10px;
-            left: 50%;
+            bottom: 12px; left: 50%;
             transform: translateX(-50%);
-            display: flex;
-            gap: 6px;
+            display: flex; gap: 5px;
             z-index: 4;
         }
 
-        .photo-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            border: 0;
-            padding: 0;
-            background: rgba(255, 255, 255, 0.55);
+        .dot {
+            width: 18px; height: 2px;
+            border: 0; padding: 0;
+            background: rgba(255,255,255,0.45);
             cursor: pointer;
-            transition: width 0.25s ease, background 0.25s ease;
+            transition: background 0.3s var(--ease);
         }
+        .dot[aria-current="true"] { background: var(--gold); }
 
-        .photo-dot[aria-current="true"] {
-            background: var(--color-accent);
-            width: 22px;
-            border-radius: 4px;
-        }
-
-        .property-info {
-            padding: 18px 20px 20px;
-            flex: 1;
+        .card-body {
+            padding: 22px 24px 24px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
+            flex: 1;
+            border-top: 2px solid var(--gold);
         }
 
-        .property-price {
-            font-family: var(--font-display);
-            font-size: 1.45em;
-            color: var(--color-dark);
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .property-price small {
-            display: block;
-            font-family: var(--font-body);
-            font-size: 0.5em;
-            font-weight: 500;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            color: var(--color-accent-dark);
-            margin-top: 2px;
-        }
-
-        .property-title {
-            font-size: 0.98em;
+        .card-price {
+            font-family: var(--display);
+            font-size: 30px;
             font-weight: 600;
-            color: var(--color-dark);
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+
+        .card-kind {
+            font-family: var(--display);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-deep);
+            margin-top: 7px;
+            display: block;
+        }
+
+        .card-title {
+            font-family: var(--body);
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.45;
+            color: var(--charcoal);
             display: -webkit-box;
             -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
             line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
-        .property-specs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.85em;
-            color: var(--color-gray);
+        .specs {
+            display: flex; flex-wrap: wrap;
+            gap: 6px 14px;
+            font-family: var(--display);
+            font-size: 13.5px;
+            letter-spacing: 0.05em;
+            color: var(--grey);
+            text-transform: uppercase;
         }
 
-        .spec {
-            background: #f4efe8;
-            border-radius: 4px;
-            padding: 4px 9px;
-            white-space: nowrap;
+        /* Separador al final de cada ítem (no al principio del siguiente): si
+           la línea corta, la barra suelta queda al borde derecho y no descolgada
+           al inicio del renglón. */
+        .specs span { display: inline-flex; align-items: center; }
+        .specs span:not(:last-child)::after {
+            content: "";
+            width: 1px; height: 11px;
+            background: var(--grey-line);
+            margin-left: 14px;
         }
 
-        .property-zone {
-            font-size: 0.88em;
-            color: var(--color-gray);
-            padding-top: 12px;
-            border-top: 1px solid #eee;
+        .card-zone {
+            font-size: 14px;
+            color: var(--grey);
+            padding-top: 14px;
+            border-top: 1px solid var(--grey-line);
             margin-top: auto;
         }
 
-        .property-actions {
-            display: flex;
-            gap: 8px;
-        }
+        .card-actions { display: flex; gap: 8px; }
+        .card-actions .btn { flex: 1; }
 
-        .property-actions .btn {
-            flex: 1;
-            justify-content: center;
-            padding: 10px 12px;
-            font-size: 0.85em;
+        /* Estados */
+        .sk {
+            background: var(--white);
         }
-
-        /* Estados: carga / vacío / error */
-        .skeleton-card {
-            background: white;
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .skeleton-card .sk-photo {
-            aspect-ratio: 4 / 3;
-        }
-
-        .sk-bar {
-            height: 14px;
-            border-radius: 4px;
-            margin: 12px 20px;
-        }
-
-        .sk-photo,
-        .sk-bar {
-            background: linear-gradient(90deg, #eceae7 25%, #f6f4f1 50%, #eceae7 75%);
+        .sk-media { aspect-ratio: 4 / 3; }
+        .sk-line { height: 13px; margin: 14px 24px; }
+        .sk-media, .sk-line {
+            background: linear-gradient(90deg, #eceae7 25%, #f7f5f2 50%, #eceae7 75%);
             background-size: 200% 100%;
-            animation: shimmer 1.4s infinite;
+            animation: shimmer 1.5s infinite;
         }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-        .state-box {
+        .empty {
             grid-column: 1 / -1;
-            background: white;
-            border-radius: var(--radius);
-            padding: 40px 24px;
+            background: var(--white);
+            padding: 70px 30px;
             text-align: center;
-            box-shadow: var(--shadow-sm);
-            color: var(--color-gray);
+            border-top: 2px solid var(--gold);
+        }
+        .empty h3 { font-size: 28px; text-transform: uppercase; margin-bottom: 10px; }
+        .empty p { color: var(--grey); margin-bottom: 22px; }
+
+        /* ---------- DIFERENCIALES ---------- */
+        .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.12);
         }
 
-        .state-box h3 {
-            font-family: var(--font-display);
-            color: var(--color-dark);
-            margin-bottom: 10px;
+        .value {
+            background: var(--black);
+            padding: clamp(28px, 3.4vw, 46px);
+            transition: background 0.5s var(--ease);
         }
 
-        .state-box .btn {
-            margin-top: 16px;
+        .value:hover { background: #191c1f; }
+
+        .value .num {
+            font-family: var(--display);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--gold);
         }
 
-        /* LIGHTBOX / FICHA */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 10, 10, 0.94);
+        .value h3 {
+            font-size: clamp(22px, 2.1vw, 30px);
+            text-transform: uppercase;
+            color: var(--white);
+            margin: 18px 0 14px;
+        }
+
+        .value p {
+            color: rgba(255,255,255,0.68);
+            font-weight: 300;
+            font-size: 15.5px;
+        }
+
+        /* ---------- CONTACTO ---------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(34px, 5vw, 80px);
+            align-items: center;
+        }
+
+        .contact-list { list-style: none; }
+
+        .contact-list li { border-top: 1px solid var(--grey-line); }
+        .contact-list li:last-child { border-bottom: 1px solid var(--grey-line); }
+
+        .contact-list a, .contact-list .row {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            padding: 20px 4px;
+            text-decoration: none;
+            color: var(--black);
+            transition: padding-left 0.4s var(--ease), color 0.3s var(--ease);
+        }
+
+        .contact-list a:hover { padding-left: 14px; color: var(--gold-deep); }
+
+        .contact-list dt, .contact-list .k {
+            font-family: var(--display);
+            font-size: 11.5px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            width: 96px;
+            flex: none;
+        }
+
+        .contact-list .v {
+            font-family: var(--display);
+            font-size: clamp(18px, 1.7vw, 24px);
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card {
+            background: var(--black);
+            color: var(--white);
+            padding: clamp(30px, 4vw, 56px);
+        }
+
+        .contact-card h3 {
+            font-size: clamp(26px, 2.8vw, 40px);
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .contact-card p {
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        /* ---------- LIGHTBOX ---------- */
+        .lb {
+            position: fixed; inset: 0;
+            background: rgba(12,13,15,0.96);
             z-index: 1000;
             display: none;
-            padding: 20px;
             overflow-y: auto;
+            padding: 22px;
         }
-
-        .lightbox.open {
-            display: block;
-        }
+        .lb.open { display: block; }
 
         .lb-inner {
-            max-width: 1000px;
+            max-width: 1080px;
             margin: 0 auto;
-            background: #fff;
-            border-radius: var(--radius);
-            overflow: hidden;
+            background: var(--white);
         }
 
-        /* Altura fija (no aspect-ratio: con max-height encogería también el ancho
-           y dejaría una franja blanca a la derecha). La foto se contiene dentro. */
         .lb-stage {
             position: relative;
-            background: #111;
+            background: #0f1012;
             width: 100%;
-            height: clamp(260px, 62vh, 640px);
+            height: clamp(260px, 62vh, 660px);
         }
 
-        .lb-stage img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
+        .lb-stage img { width: 100%; height: 100%; object-fit: contain; }
+
+        .lb-stage .arrow { opacity: 1; }
 
         .lb-close {
             position: fixed;
-            top: 16px;
-            right: 16px;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.92);
-            color: #111;
-            font-size: 1.5em;
-            line-height: 1;
+            top: 18px; right: 18px;
+            width: 46px; height: 46px;
+            border: 1px solid var(--gold);
+            background: var(--black);
+            color: var(--gold);
+            font-size: 20px;
             cursor: pointer;
             z-index: 1002;
+            transition: background 0.3s var(--ease), color 0.3s var(--ease);
         }
+        .lb-close:hover { background: var(--gold); color: var(--black); }
 
-        .lb-counter {
+        .lb-count {
             position: absolute;
-            bottom: 12px;
-            left: 50%;
+            bottom: 14px; left: 50%;
             transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.65);
-            color: #fff;
-            font-size: 0.82em;
-            padding: 5px 12px;
-            border-radius: 20px;
-            z-index: 4;
+            background: rgba(12,13,15,0.7);
+            color: var(--white);
+            font-family: var(--display);
+            font-size: 12.5px;
+            letter-spacing: 0.14em;
+            padding: 6px 14px;
+            z-index: 5;
         }
 
-        .lb-body {
-            padding: 24px;
-        }
-
-        .lb-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.5em;
-            margin-bottom: 6px;
-        }
-
+        .lb-body { padding: clamp(24px, 3vw, 40px); }
+        .lb-body h3 { font-size: clamp(26px, 3vw, 40px); text-transform: uppercase; }
         .lb-price {
-            color: var(--color-accent-dark);
-            font-weight: 700;
-            font-size: 1.2em;
-            margin-bottom: 14px;
+            font-family: var(--display);
+            font-size: clamp(22px, 2.2vw, 30px);
+            font-weight: 600;
+            color: var(--gold-deep);
+            margin: 8px 0 6px;
         }
-
         .lb-desc {
-            color: var(--color-gray);
             white-space: pre-line;
-            line-height: 1.8;
-            font-size: 0.95em;
-            margin: 16px 0;
+            color: var(--charcoal);
+            font-weight: 300;
+            margin: 22px 0;
+            max-width: 74ch;
         }
-
-        .lb-amenities {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 16px 0;
+        .lb-amen { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+        .lb-amen span {
+            font-family: var(--display);
+            font-size: 12.5px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            border: 1px solid var(--grey-line);
+            padding: 6px 12px;
         }
-
-        .lb-amenities span {
-            background: #f4efe8;
-            color: var(--color-gray);
-            font-size: 0.82em;
-            padding: 5px 11px;
-            border-radius: 20px;
-        }
-
         .lb-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
+            display: flex; gap: 12px; flex-wrap: wrap;
+            border-top: 1px solid var(--grey-line);
+            padding-top: 26px;
         }
 
-        /* WHATSAPP FLOTANTE */
-        .wa-float {
+        /* ---------- WHATSAPP ---------- */
+        .wa {
             position: fixed;
-            right: 20px;
-            bottom: 20px;
-            width: 58px;
-            height: 58px;
+            right: 22px; bottom: 22px;
+            width: 56px; height: 56px;
             border-radius: 50%;
-            background: #25d366;
-            color: #fff;
+            background: #25D366;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+            z-index: 150;
+            transition: transform 0.4s var(--ease);
+        }
+        .wa:hover { transform: scale(1.1); }
+        .wa svg { width: 29px; height: 29px; fill: #fff; }
+
+        /* ---------- FOOTER ---------- */
+        .foot {
+            background: var(--black);
+            color: rgba(255,255,255,0.55);
+            padding: 56px 0 100px;
+            font-size: 14px;
+        }
+
+        .foot-inner {
             display: flex;
+            justify-content: space-between;
+            gap: 26px;
+            flex-wrap: wrap;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-            z-index: 90;
-            transition: transform 0.25s ease;
         }
 
-        .wa-float:hover {
-            transform: scale(1.08);
-        }
+        .foot a { color: var(--gold); text-decoration: none; }
+        .foot a:hover { text-decoration: underline; }
 
-        .wa-float svg {
-            width: 30px;
-            height: 30px;
-            fill: #fff;
-        }
+        .foot-legal { font-size: 12.5px; max-width: 60ch; line-height: 1.7; }
 
-        footer {
-            text-align: center;
-            padding: 30px 20px 90px;
-            color: var(--color-gray);
-            border-top: 1px solid #ddd;
-            font-size: 0.9em;
+        /* ---------- REVELADO AL SCROLL ----------
+           Sólo se oculta si hay JS con IntersectionObserver (clase `js`). Sin
+           esa guarda, un error de JS o el navegador sin scripts dejarían toda
+           la página invisible. */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+            transition-delay: var(--d, 0s);
         }
-
-        footer a {
-            color: var(--color-accent-dark);
-        }
-
-        /* ANIMACIONES */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes shimmer {
-            from { background-position: 200% 0; }
-            to { background-position: -200% 0; }
-        }
+        .js .reveal.in { opacity: 1; transform: none; }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -1014,223 +1142,327 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.001ms !important;
             }
+            .js .reveal { opacity: 1; transform: none; }
+            .hero-slide.on { animation: none; transform: scale(1.02); }
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .profile-section { grid-template-columns: 1fr; gap: 30px; }
-            .header-content { flex-direction: column; gap: 18px; }
-            .header-logo { position: static; height: 100px; }
-            header h1 { font-size: 1.8em; }
-            .section-title { font-size: 1.4em; }
-            .section-content { grid-template-columns: 1fr; }
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .about-photo { max-width: 460px; }
             .contact-grid { grid-template-columns: 1fr; }
-            .properties-grid { grid-template-columns: 1fr; }
-            .toolbar { grid-template-columns: 1fr; }
-            .value-section, .contact-section { padding: 28px 20px; }
-            .nav-container { overflow-x: auto; }
-            .nav-btn { padding: 15px 20px; white-space: nowrap; }
-            .lightbox { padding: 0; }
-            .lb-inner { border-radius: 0; }
-            .lb-stage { height: clamp(220px, 48vh, 420px); }
+            .hero-bar-inner { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        }
+
+        @media (max-width: 860px) {
+            .nav-toggle { display: block; }
+            .nav-cta { display: none; }
+
+            .nav-links {
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--black);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 0 var(--pad);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s var(--ease);
+                border-top: 1px solid rgba(190,175,135,0.25);
+            }
+            .nav.open .nav-links { max-height: 340px; }
+            .nav-links li { width: 100%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+            .nav-links li:last-child { border-bottom: 0; }
+            .nav-links a { display: block; padding: 17px 0; width: 100%; }
+
+            .hero-caption { display: none; }
+            .hero-inner { padding-top: 130px; }
+            .grid { grid-template-columns: 1fr; }
+            .controls { justify-content: flex-start; }
+            /* En una sola fila los tres controles quedaban truncados
+               ("Buscar po…", "Más recient…"). El buscador va a lo ancho y los
+               dos selectores se reparten la fila de abajo. */
+            .tools {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                width: 100%;
+            }
+            .tools input { grid-column: 1 / -1; }
+            .tools input, .tools select { min-width: 0; width: 100%; }
+            .arrow { opacity: 1; }
+            .lb { padding: 0; }
+            .lb-stage { height: clamp(220px, 46vh, 420px); }
+            .lb-close { top: 10px; right: 10px; }
+        }
+
+        @media (max-width: 540px) {
+            /* El padding derecho deja libre la zona del botón flotante de
+               WhatsApp, que si no se superpone al texto de la última métrica. */
+            .hero-bar-inner {
+                grid-template-columns: 1fr 1fr;
+                padding-top: 20px;
+                padding-bottom: 20px;
+                padding-right: 88px;
+            }
+            .stat:nth-child(n+3) { display: none; }
+            .stat span { font-size: 11px; letter-spacing: 0.1em; }
+            .about-photo::before { left: -10px; top: 12px; }
+            .card-actions { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#propiedades">Saltar al catálogo</a>
 
-    <header>
-        <div class="header-content">
-            <img src="https://i.ibb.co/276dhdzb/39ca0395-0693-4dd7-a6ac-647ffaab6cce.jpg"
-                 alt="Logo CENTURY 21 Espósito" class="header-logo" width="120" height="120">
-            <div class="header-text">
-                <h1>Francisco di Rago</h1>
-                <p>Asesor Inmobiliario &middot; CENTURY 21 Espósito</p>
-            </div>
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="#inicio" aria-label="Francisco di Rago, inicio">
+                <img src="img/logo-c21-esposito.png"
+                     alt="CENTURY 21 Espósito" width="459" height="199">
+            </a>
+
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#propiedades">Propiedades</a></li>
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a class="btn btn-sm nav-cta" href="https://wa.me/5492215929767?text=Hola%20Francisco%2C%20te%20escribo%20desde%20tu%20web."
+               target="_blank" rel="noopener"><span>Consultar</span></a>
+
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+            </button>
         </div>
     </header>
 
-    <nav class="main-nav" aria-label="Secciones">
-        <div class="nav-container" role="tablist">
-            <button class="nav-btn" id="tab-about" role="tab"
-                    aria-selected="true" aria-controls="about-section" data-section="about">Sobre mí</button>
-            <button class="nav-btn" id="tab-properties" role="tab"
-                    aria-selected="false" aria-controls="properties-section" data-section="properties">Propiedades</button>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+        <div class="hero-media" id="hero-media" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+            <p class="eyebrow on-dark">CENTURY 21 Espósito &middot; La Plata</p>
+            <h1>Tu próxima<br><span class="gold">propiedad</span><br>en City Bell</h1>
+            <p class="lede">
+                Casas, departamentos, lotes y galpones en City Bell, Gonnet y La Plata.
+                Asesoramiento cercano y ordenado, de la primera visita a la escritura.
+            </p>
+            <div class="hero-cta">
+                <a class="btn" href="#propiedades"><span>Ver propiedades</span></a>
+                <a class="btn btn-outline on-dark" href="https://wa.me/5492215929767?text=Hola%20Francisco%2C%20te%20escribo%20desde%20tu%20web."
+                   target="_blank" rel="noopener"><span>Hablemos</span></a>
+            </div>
         </div>
-    </nav>
 
-    <main id="contenido">
-    <div id="about-section" class="main-section active" role="tabpanel" aria-labelledby="tab-about">
-        <div class="container">
-            <section class="profile-section">
-                <div class="profile-photo">
-                    <img src="https://i.ibb.co/21dmnmd5/c00cb221-3de9-4163-abc0-8091ceb6f2a2.jpg"
-                         alt="Retrato de Francisco di Rago" width="600" height="800">
-                </div>
+        <p class="hero-caption" id="hero-caption" aria-hidden="true"></p>
 
-                <div class="profile-info">
-                    <h2>Sobre mí</h2>
-                    <div class="edad">48 años (4 de abril 1978)</div>
-
-                    <p>Soy Francisco di Rago, asesor inmobiliario especializado en propiedades y desarrollos en City Bell, Gonnet y La Plata.</p>
-
-                    <p>Me enfoco en brindar un servicio cercano, profesional y ordenado, acompañando a cada cliente con empatía, paciencia y compromiso durante todo el proceso de compra o venta.</p>
-
-                    <div class="profile-cta">
-                        <a class="btn btn-primary" href="https://wa.me/5492215929767?text=Hola%20Francisco%2C%20te%20escribo%20desde%20tu%20web.">Escribime por WhatsApp</a>
-                        <button class="btn btn-ghost" type="button" data-goto="properties">Ver propiedades</button>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Mi recorrido profesional</h2>
-                <div class="history-text">
-                    <p>Comencé mi camino en el rubro inmobiliario hace 8 años, con la convicción de que detrás de cada operación hay una historia personal importante. Con el tiempo fui consolidando una forma de trabajo basada en la prolijidad, la confianza y la atención personalizada, entendiendo que cada cliente necesita un acompañamiento distinto. Hoy me especializo en asesorar tanto a familias como a inversores, siempre buscando que cada operación sea clara, segura y satisfactoria.</p>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Especialización</h2>
-                <div class="section-content">
-                    <div class="info-card">
-                        <h3>📍 Zonas de trabajo</h3>
-                        <p>La Plata, City Bell y Gonnet</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>🏠 Tipos de propiedades</h3>
-                        <p>Casas, departamentos, lotes, galpones y desarrollos inmobiliarios</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Datos laborales</h2>
-                <div class="section-content">
-                    <div class="info-card">
-                        <h3>Rol</h3>
-                        <p>Asesor Inmobiliario</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Oficina</h3>
-                        <p>CENTURY 21 Espósito</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Martillero responsable</h3>
-                        <p>Adolfo Esposito<br>Col. 7307</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section value-section">
-                <h2 class="section-title">¿Por qué trabajar conmigo?</h2>
-                <div class="section-content">
-                    <div class="info-card">
-                        <h3>Mi diferencia</h3>
-                        <p>Priorizo la empatía, la paciencia y la prolijidad en cada operación. No busco solo concretar una venta, sino representar los intereses de cada cliente como si fueran propios, brindando asesoramiento claro y responsable.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Compromiso real</h3>
-                        <p>Ofrezco cercanía, compromiso y seguimiento real durante todo el proceso. Entiendo que comprar o vender una propiedad es una decisión importante, por eso acompaño a cada cliente con dedicación y transparencia.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Atención personalizada</h3>
-                        <p>Cada cliente y cada propiedad son distintos. Trabajo de manera intuitiva, profesional y enfocada en encontrar soluciones concretas para que la experiencia sea lo más ordenada y tranquila posible.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section contact-section">
-                <h2 class="section-title">Contacto</h2>
-                <div class="contact-grid">
-                    <div class="contact-item">
-                        <h4>📱 WhatsApp</h4>
-                        <a href="https://wa.me/5492215929767">221-5929767</a>
-                    </div>
-                    <div class="contact-item">
-                        <h4>✉️ Email</h4>
-                        <a href="mailto:fdirago@c21esposito.com.ar">fdirago@c21esposito.com.ar</a>
-                    </div>
-                    <div class="contact-item">
-                        <h4>📸 Instagram</h4>
-                        <a href="https://instagram.com/franciscodiragoc21esposito" target="_blank" rel="noopener">@franciscodiragoc21esposito</a>
-                    </div>
-                    <div class="contact-item">
-                        <h4>📍 Oficina</h4>
-                        <p>Calle 473 (Cantilo) Nro 724, City Bell</p>
-                    </div>
-                </div>
-            </section>
+        <div class="hero-bar">
+            <div class="hero-bar-inner">
+                <div class="stat"><strong data-count="29" id="stat-total">0</strong><span>Propiedades publicadas</span></div>
+                <div class="stat"><strong data-count="8">0</strong><span>Años asesorando</span></div>
+                <div class="stat"><strong>3</strong><span>City Bell · Gonnet · La Plata</span></div>
+                <div class="stat"><strong>C21</strong><span>Respaldo internacional</span></div>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div id="properties-section" class="main-section" role="tabpanel" aria-labelledby="tab-properties">
-        <div class="container">
-            <section class="section">
-                <div class="catalog-head">
-                    <h2 class="section-title">Propiedades</h2>
-                    <p class="catalog-meta" id="catalog-meta">
-                        <span class="live-dot" aria-hidden="true"></span>Cargando catálogo…
-                    </p>
+    <!-- ============ PROPIEDADES ============ -->
+    <section class="band" id="propiedades">
+        <div class="shell">
+            <div class="band-head reveal">
+                <div>
+                    <p class="eyebrow">01 &middot; Catálogo</p>
+                    <h2>Propiedades<br>disponibles</h2>
                 </div>
+                <p class="catalog-meta" id="catalog-meta">
+                    <span class="live-dot" aria-hidden="true"></span>Cargando catálogo…
+                </p>
+            </div>
 
-                <div class="filter-group" id="filter-tipo" role="group" aria-label="Filtrar por tipo de propiedad"></div>
-                <div class="filter-group" id="filter-operacion" role="group" aria-label="Filtrar por operación"></div>
-
-                <div class="toolbar">
-                    <div class="search-wrap">
-                        <label class="visually-hidden" for="buscador">Buscar propiedad</label>
-                        <input type="search" id="buscador" placeholder="Buscar por zona, calle o título…" autocomplete="off">
-                    </div>
-                    <div>
-                        <label class="visually-hidden" for="orden">Ordenar</label>
-                        <select id="orden">
-                            <option value="recientes">Más recientes</option>
-                            <option value="precio-desc">Mayor precio</option>
-                            <option value="precio-asc">Menor precio</option>
-                            <option value="superficie">Mayor superficie</option>
-                        </select>
-                    </div>
+            <div class="controls reveal">
+                <div class="chips" id="chips-tipo" role="group" aria-label="Filtrar por tipo"></div>
+                <div class="tools">
+                    <label class="sr-only" for="q">Buscar propiedad</label>
+                    <input type="search" id="q" placeholder="Buscar por zona o calle…" autocomplete="off">
+                    <label class="sr-only" for="op">Operación</label>
+                    <select id="op">
+                        <option value="todas">Venta y alquiler</option>
+                        <option value="venta">En venta</option>
+                        <option value="alquiler">En alquiler</option>
+                    </select>
+                    <label class="sr-only" for="sort">Ordenar</label>
+                    <select id="sort">
+                        <option value="recientes">Más recientes</option>
+                        <option value="precio-desc">Mayor precio</option>
+                        <option value="precio-asc">Menor precio</option>
+                        <option value="superficie">Mayor superficie</option>
+                    </select>
                 </div>
+            </div>
 
-                <div class="properties-grid" id="properties-grid" aria-live="polite" aria-busy="true"></div>
-            </section>
+            <div class="grid" id="grid" aria-live="polite" aria-busy="true"></div>
         </div>
-    </div>
-    </main>
+    </section>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="band" id="sobre-mi" style="background:var(--white)">
+        <div class="shell">
+            <div class="about-grid">
+                <figure class="about-photo reveal">
+                    <img src="img/francisco-di-rago.jpg"
+                         alt="Retrato de Francisco di Rago" width="600" height="800" loading="lazy">
+                    <figcaption>
+                        <b>Francisco di Rago</b>
+                        Asesor Inmobiliario
+                    </figcaption>
+                </figure>
+
+                <div class="about-text reveal" style="--d:.12s">
+                    <p class="eyebrow">02 &middot; Quién te acompaña</p>
+                    <h2>Ocho años<br>del lado<br>del cliente</h2>
+
+                    <p class="first">Soy Francisco di Rago, asesor inmobiliario especializado en propiedades y desarrollos en City Bell, Gonnet y La Plata. Me enfoco en brindar un servicio cercano, profesional y ordenado, acompañando a cada cliente con empatía, paciencia y compromiso durante todo el proceso de compra o venta.</p>
+
+                    <p>Comencé mi camino en el rubro hace ocho años, con la convicción de que detrás de cada operación hay una historia personal importante. Con el tiempo fui consolidando una forma de trabajo basada en la prolijidad, la confianza y la atención personalizada, entendiendo que cada cliente necesita un acompañamiento distinto. Hoy asesoro tanto a familias como a inversores, siempre buscando que cada operación sea clara, segura y satisfactoria.</p>
+
+                    <dl class="facts">
+                        <div class="fact"><dt>Oficina</dt><dd>CENTURY 21 Espósito</dd></div>
+                        <div class="fact"><dt>Zonas</dt><dd>City Bell · Gonnet · La Plata</dd></div>
+                        <div class="fact"><dt>Especialidad</dt><dd>Casas, lotes y galpones</dd></div>
+                        <div class="fact"><dt>Martillero</dt><dd>Adolfo Espósito · Col. 7307</dd></div>
+                    </dl>
+
+                    <a class="btn btn-outline" href="#contacto"><span>Coordinar una visita</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DIFERENCIALES ============ -->
+    <section class="band band-dark">
+        <div class="shell">
+            <div class="band-head reveal">
+                <div>
+                    <p class="eyebrow on-dark">03 &middot; Cómo trabajo</p>
+                    <h2>Por qué<br>trabajar conmigo</h2>
+                </div>
+            </div>
+
+            <div class="values">
+                <article class="value reveal">
+                    <p class="num">01</p>
+                    <h3>Mi diferencia</h3>
+                    <p>Priorizo la empatía, la paciencia y la prolijidad en cada operación. No busco solo concretar una venta, sino representar los intereses de cada cliente como si fueran propios, con asesoramiento claro y responsable.</p>
+                </article>
+                <article class="value reveal" style="--d:.1s">
+                    <p class="num">02</p>
+                    <h3>Compromiso real</h3>
+                    <p>Cercanía y seguimiento durante todo el proceso. Entiendo que comprar o vender una propiedad es una decisión importante, por eso acompaño a cada cliente con dedicación y transparencia.</p>
+                </article>
+                <article class="value reveal" style="--d:.2s">
+                    <p class="num">03</p>
+                    <h3>Atención personalizada</h3>
+                    <p>Cada cliente y cada propiedad son distintos. Trabajo de manera intuitiva y profesional, enfocado en soluciones concretas para que la experiencia sea lo más ordenada y tranquila posible.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="band" id="contacto" style="background:var(--white)">
+        <div class="shell">
+            <div class="band-head reveal">
+                <div>
+                    <p class="eyebrow">04 &middot; Contacto</p>
+                    <h2>Hablemos de<br>tu próxima<br>operación</h2>
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <ul class="contact-list reveal">
+                    <li>
+                        <a href="https://wa.me/5492215929767" target="_blank" rel="noopener">
+                            <span class="k">WhatsApp</span><span class="v">221 592-9767</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:fdirago@c21esposito.com.ar">
+                            <span class="k">Email</span><span class="v">fdirago@c21esposito.com.ar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://instagram.com/franciscodiragoc21esposito" target="_blank" rel="noopener">
+                            <span class="k">Instagram</span><span class="v">@franciscodiragoc21esposito</span>
+                        </a>
+                    </li>
+                    <li>
+                        <div class="row">
+                            <span class="k">Oficina</span><span class="v">Calle 473 (Cantilo) 724, City Bell</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="contact-card reveal" style="--d:.12s">
+                    <h3>¿Vendés<br>o comprás?</h3>
+                    <p>Contame qué estás buscando y coordinamos una visita o una tasación sin cargo. Respondo personalmente.</p>
+                    <a class="btn" href="https://wa.me/5492215929767?text=Hola%20Francisco%2C%20te%20escribo%20desde%20tu%20web."
+                       target="_blank" rel="noopener"><span>Escribime por WhatsApp</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title">
         <button class="lb-close" id="lb-close" type="button" aria-label="Cerrar galería">&times;</button>
         <div class="lb-inner">
             <div class="lb-stage">
                 <img id="lb-img" src="" alt="">
-                <button class="arrow-btn prev" id="lb-prev" type="button" aria-label="Foto anterior">&#10094;</button>
-                <button class="arrow-btn next" id="lb-next" type="button" aria-label="Foto siguiente">&#10095;</button>
-                <span class="lb-counter" id="lb-counter"></span>
+                <button class="arrow prev" id="lb-prev" type="button" aria-label="Foto anterior">&#10094;</button>
+                <button class="arrow next" id="lb-next" type="button" aria-label="Foto siguiente">&#10095;</button>
+                <span class="lb-count" id="lb-count"></span>
             </div>
             <div class="lb-body">
                 <h3 id="lb-title"></h3>
                 <p class="lb-price" id="lb-price"></p>
                 <p class="catalog-meta" id="lb-zone"></p>
-                <div class="property-specs" id="lb-specs"></div>
+                <div class="specs" id="lb-specs" style="margin-top:14px"></div>
                 <p class="lb-desc" id="lb-desc"></p>
-                <div class="lb-amenities" id="lb-amenities"></div>
+                <div class="lb-amen" id="lb-amen"></div>
                 <div class="lb-actions">
-                    <a class="btn btn-primary" id="lb-wa" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-                    <a class="btn btn-ghost" id="lb-c21" href="#" target="_blank" rel="noopener">Ver ficha en CENTURY 21</a>
+                    <a class="btn" id="lb-wa" href="#" target="_blank" rel="noopener"><span>Consultar por WhatsApp</span></a>
+                    <a class="btn btn-outline" id="lb-c21" href="#" target="_blank" rel="noopener"><span>Ficha en CENTURY 21</span></a>
                 </div>
             </div>
         </div>
     </div>
 
-    <a class="wa-float" href="https://wa.me/5492215929767?text=Hola%20Francisco%2C%20te%20escribo%20desde%20tu%20web."
+    <a class="wa" href="https://wa.me/5492215929767?text=Hola%20Francisco%2C%20te%20escribo%20desde%20tu%20web."
        target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.4-.2-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.6-1.6-.9-2.2-.2-.5-.5-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
     </a>
 
-    <footer>
-        <p>&copy; <span id="year">2026</span> Francisco di Rago &middot; Asesor Inmobiliario &middot; CENTURY 21 Espósito</p>
-        <p style="margin-top:6px;font-size:0.9em;">Catálogo sincronizado con <a href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local" target="_blank" rel="noopener">century21.com.ar</a></p>
+    <footer class="foot">
+        <div class="shell foot-inner">
+            <div>
+                <p style="color:var(--gold);font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin-bottom:8px;">Francisco di Rago</p>
+                <p>&copy; <span id="year">2026</span> &middot; CENTURY 21 Espósito</p>
+            </div>
+            <p class="foot-legal">
+                Catálogo sincronizado con
+                <a href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local" target="_blank" rel="noopener">century21.com.ar</a>.
+                Cada oficina es de propiedad y operación independiente.
+                La marca y el logotipo CENTURY 21 son propiedad de CENTURY 21 Real Estate LLC.
+            </p>
+        </div>
     </footer>
 
     <script>
@@ -1240,19 +1472,15 @@
         var WA = '5492215929767';
         var API_LISTA = '/api/propiedades';
         var FALLBACK = 'data/propiedades.json';
+        var menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        var estado = {
-            propiedades: [],
-            visibles: [],
-            tipo: 'todas',
-            operacion: 'todas',
-            texto: '',
-            orden: 'recientes',
-            actualizado: null
+        var st = {
+            propiedades: [], tipo: 'todas', operacion: 'todas',
+            texto: '', orden: 'recientes', actualizado: null
         };
 
-        var $ = function (sel) { return document.querySelector(sel); };
-        var grid = $('#properties-grid');
+        var $ = function (s) { return document.querySelector(s); };
+        var grid = $('#grid');
 
         function esc(s) {
             return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1261,76 +1489,175 @@
         }
 
         function waLink(p) {
-            var txt = 'Hola Francisco, me interesa la propiedad "' + p.titulo +
-                      '" (ID ' + p.id + '). ' + p.url;
-            return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
+            return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
+                'Hola Francisco, me interesa la propiedad "' + p.titulo + '" (ID ' + p.id + '). ' + p.url
+            );
         }
 
-        /* ---------- NAVEGACIÓN ENTRE SECCIONES ---------- */
+        /* ================= NAV ================= */
+        var nav = $('#nav');
+        var alternar = $('#nav-toggle');
 
-        function mostrarSeccion(nombre, empujarHash) {
-            var esProps = nombre === 'properties';
-            $('#about-section').classList.toggle('active', !esProps);
-            $('#properties-section').classList.toggle('active', esProps);
-            $('#tab-about').setAttribute('aria-selected', String(!esProps));
-            $('#tab-properties').setAttribute('aria-selected', String(esProps));
-            if (empujarHash) {
-                history.replaceState(null, '', esProps ? '#propiedades' : '#sobre-mi');
-            }
-            if (esProps && !estado.propiedades.length) cargar();
-        }
+        addEventListener('scroll', function () {
+            nav.classList.toggle('scrolled', scrollY > 40);
+        }, { passive: true });
 
-        document.querySelectorAll('[data-section]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                mostrarSeccion(btn.dataset.section, true);
-            });
+        alternar.addEventListener('click', function () {
+            var abierto = nav.classList.toggle('open');
+            alternar.setAttribute('aria-expanded', String(abierto));
+            alternar.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
         });
 
-        document.querySelectorAll('[data-goto]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                mostrarSeccion(btn.dataset.goto, true);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
+        $('#nav-links').addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') {
+                nav.classList.remove('open');
+                alternar.setAttribute('aria-expanded', 'false');
+            }
         });
 
-        /* ---------- CARGA DE DATOS ---------- */
-
-        function esqueletos(n) {
-            var html = '';
-            for (var i = 0; i < n; i++) {
-                html += '<div class="skeleton-card"><div class="sk-photo"></div>' +
-                        '<div class="sk-bar" style="width:45%"></div>' +
-                        '<div class="sk-bar" style="width:80%"></div>' +
-                        '<div class="sk-bar" style="width:60%;margin-bottom:20px"></div></div>';
-            }
-            grid.innerHTML = html;
-        }
-
-        function cargar() {
-            esqueletos(6);
-            grid.setAttribute('aria-busy', 'true');
-
-            // 1) API viva (Vercel). 2) Snapshot local si la API no está.
-            traer(API_LISTA)
-                .catch(function () { return traer(FALLBACK); })
-                .then(function (data) {
-                    estado.propiedades = data.propiedades || [];
-                    estado.actualizado = data.actualizado || null;
-                    construirFiltros();
-                    aplicar();
-                })
-                .catch(function () {
-                    grid.setAttribute('aria-busy', 'false');
-                    grid.innerHTML =
-                        '<div class="state-box"><h3>No pudimos cargar el catálogo</h3>' +
-                        '<p>Podés ver todas las propiedades directamente en el sitio de CENTURY 21.</p>' +
-                        '<a class="btn btn-primary" target="_blank" rel="noopener" ' +
-                        'href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local">' +
-                        'Ver en CENTURY 21</a></div>';
-                    $('#catalog-meta').textContent = 'Catálogo no disponible en este momento';
+        // Marca en el menú la sección que se está viendo
+        var secciones = ['inicio', 'propiedades', 'sobre-mi', 'contacto'];
+        var espiaSecciones = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                document.querySelectorAll('.nav-links a').forEach(function (a) {
+                    a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id));
                 });
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        secciones.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) espiaSecciones.observe(el);
+        });
+
+        /* ============ REVELADO AL SCROLL ============ */
+        var espiaReveal = new IntersectionObserver(function (entradas, obs) {
+            entradas.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                en.target.classList.add('in');
+                obs.unobserve(en.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+        function observarReveal(raiz) {
+            (raiz || document).querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+                espiaReveal.observe(el);
+            });
+        }
+        observarReveal();
+
+        // Si por lo que sea el observador no llegara a disparar, mostramos todo.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+                var r = el.getBoundingClientRect();
+                if (r.top < innerHeight) el.classList.add('in');
+            });
+        }, 2500);
+
+        /* ============ CONTADORES ============ */
+        function animarNumero(el, hasta) {
+            // Sin animación si el usuario la desactivó o si la pestaña está en
+            // segundo plano: ahí requestAnimationFrame no corre y el contador
+            // se quedaría clavado en 0, que es peor que no animar.
+            if (menosMovimiento || document.visibilityState !== 'visible') {
+                el.textContent = hasta;
+                return;
+            }
+
+            var t0 = null, dur = 1400, listo = false;
+            function paso(t) {
+                if (!t0) t0 = t;
+                var k = Math.min((t - t0) / dur, 1);
+                el.textContent = Math.round(hasta * (1 - Math.pow(1 - k, 3)));
+                if (k < 1) requestAnimationFrame(paso);
+                else listo = true;
+            }
+            requestAnimationFrame(paso);
+
+            // Red de seguridad por si los frames se cortan a mitad de camino.
+            setTimeout(function () { if (!listo) el.textContent = hasta; }, dur + 400);
         }
 
+        var espiaStats = new IntersectionObserver(function (entradas, obs) {
+            entradas.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                animarNumero(en.target, Number(en.target.dataset.count));
+                obs.unobserve(en.target);
+            });
+        }, { threshold: 0.6 });
+
+        document.querySelectorAll('[data-count]').forEach(function (el) { espiaStats.observe(el); });
+
+        /* ============ HERO: pase de fotos ============ */
+        var heroMedia = $('#hero-media');
+        var heroCaption = $('#hero-caption');
+        var slides = [];
+        var slideIdx = 0;
+        var slideTimer = null;
+
+        function montarHero(destacadas) {
+            if (!destacadas || !destacadas.length) return;
+
+            destacadas.forEach(function (d, i) {
+                var s = document.createElement('div');
+                s.className = 'hero-slide';
+                s.dataset.titulo = d.titulo;
+                s.dataset.zona = d.ubicacion || '';
+                s.dataset.precio = d.precioLabel || '';
+                // Precargamos para que el cambio no muestre un hueco.
+                var pre = new Image();
+                pre.onload = function () {
+                    s.style.backgroundImage = 'url("' + d.foto + '")';
+                    if (i === 0) mostrarSlide(0);
+                };
+                pre.src = d.foto;
+                heroMedia.appendChild(s);
+                slides.push(s);
+            });
+
+            if (slides.length > 1 && !menosMovimiento) {
+                slideTimer = setInterval(function () {
+                    mostrarSlide((slideIdx + 1) % slides.length);
+                }, 7000);
+            }
+        }
+
+        function mostrarSlide(i) {
+            slideIdx = i;
+            slides.forEach(function (s, k) {
+                s.classList.remove('on');
+                if (k === i) {
+                    // Reinicia la animación de Ken Burns en cada pase.
+                    void s.offsetWidth;
+                    s.classList.add('on');
+                }
+            });
+            var d = slides[i].dataset;
+            if (d.titulo) {
+                heroCaption.innerHTML = esc(d.zona) + '<br><b>' + esc(d.precio) + '</b>';
+            }
+        }
+
+        // Paralaje suave del contenido del hero
+        var heroInner = document.querySelector('.hero-inner');
+        if (!menosMovimiento) {
+            var pendiente = false;
+            addEventListener('scroll', function () {
+                if (pendiente) return;
+                pendiente = true;
+                requestAnimationFrame(function () {
+                    pendiente = false;
+                    var y = Math.min(scrollY, innerHeight);
+                    if (y <= innerHeight) {
+                        heroInner.style.transform = 'translateY(' + (y * 0.22) + 'px)';
+                        heroInner.style.opacity = String(Math.max(0, 1 - y / (innerHeight * 0.75)));
+                    }
+                });
+            }, { passive: true });
+        }
+
+        /* ============ CARGA DEL CATÁLOGO ============ */
         function traer(url) {
             return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
                 if (!r.ok) throw new Error(r.status);
@@ -1338,49 +1665,68 @@
             });
         }
 
-        /* ---------- FILTROS ---------- */
+        function esqueletos(n) {
+            var h = '';
+            for (var i = 0; i < n; i++) {
+                h += '<div class="sk"><div class="sk-media"></div>' +
+                     '<div class="sk-line" style="width:42%"></div>' +
+                     '<div class="sk-line" style="width:78%"></div>' +
+                     '<div class="sk-line" style="width:56%;margin-bottom:24px"></div></div>';
+            }
+            grid.innerHTML = h;
+        }
 
+        esqueletos(6);
+
+        traer(API_LISTA)
+            .catch(function () { return traer(FALLBACK); })
+            .then(function (data) {
+                st.propiedades = data.propiedades || [];
+                st.actualizado = data.actualizado || null;
+                var elTotal = $('#stat-total');
+                elTotal.dataset.count = String(st.propiedades.length);
+                if (elTotal.textContent !== '0') animarNumero(elTotal, st.propiedades.length);
+                montarHero(data.destacadas);
+                construirChips();
+                aplicar();
+            })
+            .catch(function () {
+                grid.setAttribute('aria-busy', 'false');
+                grid.innerHTML =
+                    '<div class="empty"><h3>Catálogo no disponible</h3>' +
+                    '<p>Podés ver todas las propiedades en el sitio de CENTURY 21.</p>' +
+                    '<a class="btn" target="_blank" rel="noopener" ' +
+                    'href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local">' +
+                    '<span>Ver en CENTURY 21</span></a></div>';
+                $('#catalog-meta').textContent = 'Catálogo no disponible';
+            });
+
+        /* ============ FILTROS ============ */
         var TIPOS = [
             { id: 'todas', label: 'Todas' },
             { id: 'casas', label: 'Casas' },
-            { id: 'departamentos', label: 'Departamentos' },
+            { id: 'departamentos', label: 'Deptos' },
             { id: 'lotes', label: 'Lotes' },
             { id: 'galpones', label: 'Galpones' },
             { id: 'otros', label: 'Otros' }
         ];
 
-        var OPERACIONES = [
-            { id: 'todas', label: 'Venta y alquiler' },
-            { id: 'venta', label: 'En venta' },
-            { id: 'alquiler', label: 'En alquiler' }
-        ];
-
-        function cuenta(campo, valor) {
-            if (valor === 'todas') return estado.propiedades.length;
-            return estado.propiedades.filter(function (p) { return p[campo] === valor; }).length;
-        }
-
-        function construirFiltros() {
-            pintarGrupo('#filter-tipo', TIPOS, 'grupo', 'tipo');
-            pintarGrupo('#filter-operacion', OPERACIONES, 'operacion', 'operacion');
-        }
-
-        function pintarGrupo(sel, opciones, campo, clave) {
-            var cont = $(sel);
+        function construirChips() {
+            var cont = $('#chips-tipo');
             cont.innerHTML = '';
-            opciones.forEach(function (o) {
-                var n = cuenta(campo, o.id);
-                if (!n) return; // no mostramos filtros vacíos
+            TIPOS.forEach(function (o) {
+                var n = o.id === 'todas'
+                    ? st.propiedades.length
+                    : st.propiedades.filter(function (p) { return p.grupo === o.id; }).length;
+                if (!n) return;
                 var b = document.createElement('button');
                 b.type = 'button';
-                b.className = 'filter-btn';
-                b.setAttribute('aria-pressed', String(estado[clave] === o.id));
-                b.innerHTML = esc(o.label) + '<span class="count">(' + n + ')</span>';
+                b.className = 'chip';
+                b.setAttribute('aria-pressed', String(st.tipo === o.id));
+                b.innerHTML = esc(o.label) + '<span class="n">' + n + '</span>';
                 b.addEventListener('click', function () {
-                    estado[clave] = o.id;
-                    cont.querySelectorAll('.filter-btn').forEach(function (x) {
-                        x.setAttribute('aria-pressed', 'false');
-                    });
+                    st.tipo = o.id;
+                    cont.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
                     b.setAttribute('aria-pressed', 'true');
                     aplicar();
                 });
@@ -1388,89 +1734,73 @@
             });
         }
 
-        $('#buscador').addEventListener('input', function (e) {
-            estado.texto = e.target.value.toLowerCase().trim();
+        $('#q').addEventListener('input', function (e) {
+            st.texto = e.target.value.toLowerCase().trim();
             aplicar();
         });
-
-        $('#orden').addEventListener('change', function (e) {
-            estado.orden = e.target.value;
-            aplicar();
-        });
+        $('#op').addEventListener('change', function (e) { st.operacion = e.target.value; aplicar(); });
+        $('#sort').addEventListener('change', function (e) { st.orden = e.target.value; aplicar(); });
 
         function aplicar() {
-            var lista = estado.propiedades.filter(function (p) {
-                if (estado.tipo !== 'todas' && p.grupo !== estado.tipo) return false;
-                if (estado.operacion !== 'todas' && p.operacion !== estado.operacion) return false;
-                if (estado.texto) {
+            var lista = st.propiedades.filter(function (p) {
+                if (st.tipo !== 'todas' && p.grupo !== st.tipo) return false;
+                if (st.operacion !== 'todas' && p.operacion !== st.operacion) return false;
+                if (st.texto) {
                     var blob = (p.titulo + ' ' + p.ubicacion + ' ' + p.tipoLabel + ' ' + p.provincia).toLowerCase();
-                    if (blob.indexOf(estado.texto) === -1) return false;
+                    if (blob.indexOf(st.texto) === -1) return false;
                 }
                 return true;
             });
 
             lista.sort(function (a, b) {
-                switch (estado.orden) {
-                    case 'precio-desc':
-                        return (b.precioOrden || -1) - (a.precioOrden || -1);
-                    case 'precio-asc':
-                        return (a.precioOrden || Infinity) - (b.precioOrden || Infinity);
-                    case 'superficie':
-                        return (b.m2Total || b.m2Cubierta || 0) - (a.m2Total || a.m2Cubierta || 0);
-                    default:
-                        return String(b.fechaModificacion || '').localeCompare(String(a.fechaModificacion || ''));
+                switch (st.orden) {
+                    case 'precio-desc': return (b.precioOrden || -1) - (a.precioOrden || -1);
+                    case 'precio-asc': return (a.precioOrden || Infinity) - (b.precioOrden || Infinity);
+                    case 'superficie': return (b.m2Total || b.m2Cubierta || 0) - (a.m2Total || a.m2Cubierta || 0);
+                    default: return String(b.fechaModificacion || '').localeCompare(String(a.fechaModificacion || ''));
                 }
             });
 
-            estado.visibles = lista;
             render(lista);
-            actualizarMeta(lista.length);
-        }
 
-        function actualizarMeta(n) {
-            var total = estado.propiedades.length;
-            var txt = n === total
+            var total = st.propiedades.length;
+            var txt = lista.length === total
                 ? total + ' propiedades publicadas'
-                : n + ' de ' + total + ' propiedades';
-            if (estado.actualizado) {
-                var d = new Date(estado.actualizado);
-                if (!isNaN(d)) {
-                    txt += ' · actualizado ' + d.toLocaleDateString('es-AR', {
-                        day: '2-digit', month: '2-digit', year: 'numeric'
-                    });
-                }
+                : lista.length + ' de ' + total + ' propiedades';
+            if (st.actualizado) {
+                var d = new Date(st.actualizado);
+                if (!isNaN(d)) txt += ' · act. ' + d.toLocaleDateString('es-AR');
             }
             $('#catalog-meta').innerHTML = '<span class="live-dot" aria-hidden="true"></span>' + esc(txt);
         }
 
-        /* ---------- RENDER DE TARJETAS ---------- */
-
+        /* ============ TARJETAS ============ */
         function specs(p) {
             var out = [];
-            if (p.m2Cubierta) out.push(p.m2Cubierta.toLocaleString('es-AR') + ' m² cub.');
-            if (p.m2Total && p.m2Total !== p.m2Cubierta) out.push(p.m2Total.toLocaleString('es-AR') + ' m² tot.');
-            if (p.dormitorios) out.push(p.dormitorios + (p.dormitorios === 1 ? ' dorm.' : ' dorm.'));
+            if (p.m2Cubierta) out.push(p.m2Cubierta.toLocaleString('es-AR') + ' m² cub');
+            if (p.m2Total && p.m2Total !== p.m2Cubierta) out.push(p.m2Total.toLocaleString('es-AR') + ' m² tot');
+            if (p.dormitorios) out.push(p.dormitorios + ' dorm');
             if (p.banos) out.push(p.banos + (p.banos === 1 ? ' baño' : ' baños'));
             if (p.cocheras) out.push(p.cocheras + (p.cocheras === 1 ? ' cochera' : ' cocheras'));
             return out;
         }
+
+        var SIN_FOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#E6E7E8"/></svg>'
+        );
 
         function render(lista) {
             grid.setAttribute('aria-busy', 'false');
 
             if (!lista.length) {
                 grid.innerHTML =
-                    '<div class="state-box"><h3>Sin resultados</h3>' +
+                    '<div class="empty"><h3>Sin resultados</h3>' +
                     '<p>Probá quitando algún filtro o buscando otra zona.</p>' +
-                    '<button class="btn btn-ghost" type="button" id="reset-filtros">Ver todas</button></div>';
-                var r = $('#reset-filtros');
-                if (r) r.addEventListener('click', function () {
-                    estado.tipo = 'todas';
-                    estado.operacion = 'todas';
-                    estado.texto = '';
-                    $('#buscador').value = '';
-                    construirFiltros();
-                    aplicar();
+                    '<button class="btn btn-outline" type="button" id="reset"><span>Ver todas</span></button></div>';
+                $('#reset').addEventListener('click', function () {
+                    st.tipo = 'todas'; st.operacion = 'todas'; st.texto = '';
+                    $('#q').value = ''; $('#op').value = 'todas';
+                    construirChips(); aplicar();
                 });
                 return;
             }
@@ -1479,58 +1809,52 @@
 
             lista.forEach(function (p, idx) {
                 var card = document.createElement('article');
-                card.className = 'property-card';
-                card.dataset.id = p.id;
+                card.className = 'card reveal';
+                card.style.setProperty('--d', Math.min(idx, 5) * 0.06 + 's');
 
                 var fotos = (p.fotos && p.fotos.length) ? p.fotos : [];
                 var alt = esc(p.tipoLabel + ' en ' + p.ubicacion);
 
-                // Sólo se pinta la primera foto. Las demás se materializan en el
-                // primer gesto del carrusel: con 29 tarjetas × 10 fotos serían
-                // ~290 descargas en la carga inicial.
-                var imgs = fotos.length
+                // Sólo la primera foto: con 29 tarjetas × 10 fotos serían ~290
+                // descargas iniciales. El resto se crea al usar el carrusel.
+                var img = fotos.length
                     ? '<img src="' + esc(fotos[0]) + '" alt="' + alt + '" class="active"' +
-                      ' loading="' + (idx < 2 ? 'eager' : 'lazy') + '" decoding="async"' +
-                      ' width="400" height="300">'
-                    : '<img src="data:image/svg+xml;utf8,' +
-                      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#ebe7e1"/></svg>') +
-                      '" alt="Sin foto disponible" class="active" width="400" height="300">';
+                      ' loading="' + (idx < 3 ? 'eager' : 'lazy') + '" decoding="async" width="400" height="300">'
+                    : '<img src="' + SIN_FOTO + '" alt="Sin foto disponible" class="active" width="400" height="300">';
 
-                var badges = '<span class="badge">' + esc(p.operacionLabel) + '</span>';
-                if (p.exclusiva) badges += '<span class="badge gold">Exclusiva</span>';
+                var tags = '<span class="tag">' + esc(p.operacionLabel) + '</span>';
+                if (p.exclusiva) tags += '<span class="tag gold">Exclusiva</span>';
+
+                var flechas = fotos.length > 1
+                    ? '<button class="arrow prev" type="button" data-dir="-1" aria-label="Foto anterior">&#10094;</button>' +
+                      '<button class="arrow next" type="button" data-dir="1" aria-label="Foto siguiente">&#10095;</button>'
+                    : '';
 
                 var dots = fotos.length > 1
-                    ? '<div class="photo-nav">' + fotos.map(function (_, i) {
-                        return '<button class="photo-dot" type="button" data-i="' + i + '"' +
-                               ' aria-current="' + (i === 0) + '"' +
-                               ' aria-label="Foto ' + (i + 1) + '"></button>';
+                    ? '<div class="dots">' + fotos.map(function (_, i) {
+                        return '<button class="dot" type="button" data-i="' + i + '" aria-current="' +
+                               (i === 0) + '" aria-label="Foto ' + (i + 1) + '"></button>';
                       }).join('') + '</div>'
                     : '';
 
-                var flechas = fotos.length > 1
-                    ? '<button class="arrow-btn prev" type="button" data-dir="-1" aria-label="Foto anterior">&#10094;</button>' +
-                      '<button class="arrow-btn next" type="button" data-dir="1" aria-label="Foto siguiente">&#10095;</button>'
-                    : '';
-
                 card.innerHTML =
-                    '<div class="property-photos" data-idx="0">' +
-                        imgs +
-                        '<button class="photo-open" type="button" aria-label="Abrir galería de ' + esc(p.titulo) + '"></button>' +
-                        '<div class="badges">' + badges + '</div>' +
-                        (p.totalFotos > 1 ? '<span class="photo-count">📷 ' + p.totalFotos + '</span>' : '') +
+                    '<div class="card-media" data-idx="0">' + img +
+                        '<button class="media-open" type="button" aria-label="Abrir galería de ' + esc(p.titulo) + '"></button>' +
+                        '<div class="tags">' + tags + '</div>' +
+                        (p.totalFotos > 1 ? '<span class="shots">' + p.totalFotos + ' fotos</span>' : '') +
                         flechas + dots +
                     '</div>' +
-                    '<div class="property-info">' +
-                        '<div class="property-price">' + esc(p.precioLabel) +
-                            '<small>' + esc(p.tipoLabel) + '</small></div>' +
-                        '<h3 class="property-title">' + esc(p.titulo) + '</h3>' +
-                        '<div class="property-specs">' +
-                            specs(p).map(function (s) { return '<span class="spec">' + esc(s) + '</span>'; }).join('') +
-                        '</div>' +
-                        '<p class="property-zone">📍 ' + esc(p.ubicacion || p.provincia) + '</p>' +
-                        '<div class="property-actions">' +
-                            '<button class="btn btn-ghost" type="button" data-ver="1">Ver fotos</button>' +
-                            '<a class="btn btn-primary" href="' + esc(waLink(p)) + '" target="_blank" rel="noopener">Consultar</a>' +
+                    '<div class="card-body">' +
+                        '<div><span class="card-price">' + esc(p.precioLabel) + '</span>' +
+                            '<span class="card-kind">' + esc(p.tipoLabel) + '</span></div>' +
+                        '<h3 class="card-title">' + esc(p.titulo) + '</h3>' +
+                        '<div class="specs">' + specs(p).map(function (s) {
+                            return '<span>' + esc(s) + '</span>';
+                        }).join('') + '</div>' +
+                        '<p class="card-zone">' + esc(p.ubicacion || p.provincia) + '</p>' +
+                        '<div class="card-actions">' +
+                            '<button class="btn btn-outline btn-sm" type="button" data-ver="1"><span>Ver fotos</span></button>' +
+                            '<a class="btn btn-sm" href="' + esc(waLink(p)) + '" target="_blank" rel="noopener"><span>Consultar</span></a>' +
                         '</div>' +
                     '</div>';
 
@@ -1540,31 +1864,29 @@
 
             grid.innerHTML = '';
             grid.appendChild(frag);
+            observarReveal(grid);
         }
 
-        /* ---------- CARRUSEL DE LA TARJETA ---------- */
-
+        /* ============ CARRUSEL ============ */
         function conectarCarrusel(card, p) {
-            var cont = card.querySelector('.property-photos');
-            var dots = cont.querySelectorAll('.photo-dot');
+            var cont = card.querySelector('.card-media');
+            var dots = cont.querySelectorAll('.dot');
             var urls = (p.fotos && p.fotos.length) ? p.fotos : [];
             var completo = false;
 
-            // Crea las fotos 2..n la primera vez que se usa el carrusel.
             function materializar() {
                 if (completo || urls.length < 2) return;
                 completo = true;
                 var primera = cont.querySelector('img');
-                var antes = cont.querySelector('.photo-open');
+                var antes = cont.querySelector('.media-open');
                 urls.slice(1).forEach(function (src) {
-                    var img = new Image();
-                    img.src = src;
-                    img.alt = primera ? primera.alt : '';
-                    img.loading = 'lazy';
-                    img.decoding = 'async';
-                    img.width = 400;
-                    img.height = 300;
-                    cont.insertBefore(img, antes);
+                    var im = new Image();
+                    im.src = src;
+                    im.alt = primera ? primera.alt : '';
+                    im.loading = 'lazy';
+                    im.decoding = 'async';
+                    im.width = 400; im.height = 300;
+                    cont.insertBefore(im, antes);
                 });
             }
 
@@ -1579,11 +1901,9 @@
                 cont.dataset.idx = String(nuevo);
             }
 
-            // Si el visitante se detiene en la tarjeta, precargamos el resto para
-            // que la primera flecha responda al instante.
             cont.addEventListener('mouseenter', materializar, { once: true });
 
-            cont.querySelectorAll('.arrow-btn').forEach(function (b) {
+            cont.querySelectorAll('.arrow').forEach(function (b) {
                 b.addEventListener('click', function (e) {
                     e.stopPropagation();
                     ir(Number(cont.dataset.idx) + Number(b.dataset.dir));
@@ -1597,12 +1917,9 @@
                 });
             });
 
-            // Swipe táctil: sólo cuenta si el gesto es más horizontal que vertical.
             var x0 = 0, y0 = 0, activo = false;
             cont.addEventListener('touchstart', function (e) {
-                x0 = e.touches[0].clientX;
-                y0 = e.touches[0].clientY;
-                activo = true;
+                x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; activo = true;
             }, { passive: true });
 
             cont.addEventListener('touchend', function (e) {
@@ -1615,30 +1932,23 @@
                 }
             });
 
-            cont.querySelector('.photo-open').addEventListener('click', function () {
-                abrirFicha(p);
-            });
-            card.querySelector('[data-ver]').addEventListener('click', function () {
-                abrirFicha(p);
-            });
+            cont.querySelector('.media-open').addEventListener('click', function () { abrirFicha(p); });
+            card.querySelector('[data-ver]').addEventListener('click', function () { abrirFicha(p); });
         }
 
-        /* ---------- LIGHTBOX / FICHA COMPLETA ---------- */
-
-        var lb = $('#lightbox');
-        var lbFotos = [];
-        var lbIdx = 0;
-        var ultimoFoco = null;
+        /* ============ LIGHTBOX ============ */
+        var lb = $('#lb');
+        var lbFotos = [], lbIdx = 0, ultimoFoco = null;
 
         function pintarFoto() {
             if (!lbFotos.length) return;
             var f = lbFotos[lbIdx];
             $('#lb-img').src = f.grande || f;
             $('#lb-img').alt = f.alt || '';
-            $('#lb-counter').textContent = (lbIdx + 1) + ' / ' + lbFotos.length;
-            var hayVarias = lbFotos.length > 1;
-            $('#lb-prev').hidden = !hayVarias;
-            $('#lb-next').hidden = !hayVarias;
+            $('#lb-count').textContent = (lbIdx + 1) + ' / ' + lbFotos.length;
+            var varias = lbFotos.length > 1;
+            $('#lb-prev').hidden = !varias;
+            $('#lb-next').hidden = !varias;
         }
 
         function moverFoto(d) {
@@ -1650,17 +1960,16 @@
         function abrirFicha(p) {
             ultimoFoco = document.activeElement;
             lbIdx = 0;
-            // Arrancamos con las fotos que ya tenemos y las reemplazamos por las
-            // de alta resolución cuando llega la ficha completa.
             lbFotos = (p.fotos || []).map(function (s) { return { grande: s, alt: p.titulo }; });
 
             $('#lb-title').textContent = p.titulo;
             $('#lb-price').textContent = p.precioLabel + ' · ' + p.operacionLabel;
-            $('#lb-zone').textContent = '📍 ' + (p.ubicacion || p.provincia);
-            $('#lb-specs').innerHTML = specs(p)
-                .map(function (s) { return '<span class="spec">' + esc(s) + '</span>'; }).join('');
+            $('#lb-zone').textContent = p.ubicacion || p.provincia;
+            $('#lb-specs').innerHTML = specs(p).map(function (s) {
+                return '<span>' + esc(s) + '</span>';
+            }).join('');
             $('#lb-desc').textContent = 'Cargando descripción…';
-            $('#lb-amenities').innerHTML = '';
+            $('#lb-amen').innerHTML = '';
             $('#lb-wa').href = waLink(p);
             $('#lb-c21').href = p.url;
 
@@ -1677,13 +1986,11 @@
                         pintarFoto();
                     }
                     $('#lb-desc').textContent = d.descripcion || '';
-                    $('#lb-amenities').innerHTML = (d.amenities || []).slice(0, 18)
-                        .map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('');
+                    $('#lb-amen').innerHTML = (d.amenities || []).slice(0, 16).map(function (a) {
+                        return '<span>' + esc(a) + '</span>';
+                    }).join('');
                 })
-                .catch(function () {
-                    // Sin API seguimos mostrando las fotos del listado.
-                    $('#lb-desc').textContent = '';
-                });
+                .catch(function () { $('#lb-desc').textContent = ''; });
         }
 
         function cerrarFicha() {
@@ -1696,9 +2003,7 @@
         $('#lb-close').addEventListener('click', cerrarFicha);
         $('#lb-prev').addEventListener('click', function () { moverFoto(-1); });
         $('#lb-next').addEventListener('click', function () { moverFoto(1); });
-        lb.addEventListener('click', function (e) {
-            if (e.target === lb) cerrarFicha();
-        });
+        lb.addEventListener('click', function (e) { if (e.target === lb) cerrarFicha(); });
 
         document.addEventListener('keydown', function (e) {
             if (!lb.classList.contains('open')) return;
@@ -1707,12 +2012,7 @@
             else if (e.key === 'ArrowLeft') moverFoto(-1);
         });
 
-        /* ---------- ARRANQUE ---------- */
-
         $('#year').textContent = new Date().getFullYear();
-
-        var hash = location.hash.replace('#', '');
-        mostrarSeccion(hash === 'propiedades' ? 'properties' : 'about', false);
     })();
     </script>
 </body>

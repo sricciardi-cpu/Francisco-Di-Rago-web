@@ -1,6 +1,44 @@
 {
-  "actualizado": "2026-08-01T00:28:29.891Z",
-  "cotizacionUsada": 1430,
+  "actualizado": "2026-08-05T15:02:08.470Z",
+  "cotizacionUsada": 1500,
+  "destacadas": [
+    {
+      "id": "355303",
+      "titulo": "Casa en Venta en City Bell, calle 479 e/ 10 y 11",
+      "ubicacion": "479 e/ 10 y 11, City Bell, La Plata",
+      "precioLabel": "USD 170.000",
+      "tipoLabel": "Casa",
+      "url": "https://century21.com.ar/propiedad/355303_casa-en-venta-en-city-bell-calle-479-e-10-y-11/asesor_400-francisco-di-rago_local",
+      "foto": "https://cdn.21online.lat/argentina/cache/awsTest1/rc/gV4JW3om/uploads/11/propiedades/355303/6a353b27e46db.jpg"
+    },
+    {
+      "id": "347419",
+      "titulo": "VENTA CASA PATRIMONIAL ,LA PLATA - AV 51 18 Y 19 .",
+      "ubicacion": "51 e/ 18 y 19, La Plata",
+      "precioLabel": "USD 260.000",
+      "tipoLabel": "Casa",
+      "url": "https://century21.com.ar/propiedad/347419_venta-casa-patrimonial-la-plata-av-51-18-y-19/asesor_400-francisco-di-rago_local",
+      "foto": "https://cdn.21online.lat/argentina/cache/awsTest1/rc/90z8whKN/uploads/11/propiedades/347419/thumb966a106ab85efce.jpg"
+    },
+    {
+      "id": "318196",
+      "titulo": "CASA EN VENTA – Calle 494 e/ 17 y 18 - Gonnet",
+      "ubicacion": "494 17 y 18, Manuel B Gonnet, La Plata",
+      "precioLabel": "USD 220.000",
+      "tipoLabel": "Casa",
+      "url": "https://century21.com.ar/propiedad/318196_casa-en-venta-calle-494-e-17-y-18-gonnet/asesor_400-francisco-di-rago_local",
+      "foto": "https://cdn.21online.lat/argentina/cache/awsTest1/rc/ggkiVV1M/uploads/11/propiedades/318196/6997323edfe2c.jpg"
+    },
+    {
+      "id": "338734",
+      "titulo": "CASA EN VENTA DE POZO – BARRIO RIBERA | DTTO - CITY BELL",
+      "ubicacion": "160 e/ 455 y 467, City Bell, La Plata",
+      "precioLabel": "USD 350.000",
+      "tipoLabel": "Casa",
+      "url": "https://century21.com.ar/propiedad/338734_casa-en-venta-de-pozo-barrio-ribera-dtto-city-bell/asesor_400-francisco-di-rago_local",
+      "foto": "https://cdn.21online.lat/argentina/cache/awsTest1/rc/9xw7yqso/uploads/11/propiedades/338734/69ef52e055dc3.jpg"
+    }
+  ],
   "fuente": "https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local",
   "asesor": {
     "id": 400,
@@ -52,7 +90,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-07-27",
       "fechaModificacion": "2026-07-27",
-      "actualizadoLabel": "Actualizado hace 4 días",
+      "actualizadoLabel": "Actualizado hace 8 días",
       "ubicacion": "Cno. Gral. Belgrano y 466, City Bell, La Plata"
     },
     {
@@ -98,7 +136,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-07-16",
       "fechaModificacion": "2026-07-28",
-      "actualizadoLabel": "Actualizado hace 3 días",
+      "actualizadoLabel": "Actualizado hace 8 días",
       "ubicacion": "Diag. 78 e/ 8 y 9, La Plata"
     },
     {
@@ -144,7 +182,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-06-26",
       "fechaModificacion": "2026-06-26",
-      "actualizadoLabel": "Actualizado hace 35 días",
+      "actualizadoLabel": "Actualizado hace 39 días",
       "ubicacion": "520 y 197, Abasto, La Plata"
     },
     {
@@ -190,7 +228,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-06-19",
       "fechaModificacion": "2026-06-19",
-      "actualizadoLabel": "Actualizado hace 42 días",
+      "actualizadoLabel": "Actualizado hace 46 días",
       "ubicacion": "479 e/ 10 y 11, City Bell, La Plata"
     },
     {
@@ -234,7 +272,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-06-18",
       "fechaModificacion": "2026-07-31",
-      "actualizadoLabel": "Hoy",
+      "actualizadoLabel": "Actualizado hace 5 días",
       "ubicacion": "774 e/ 704 y 706, Berazategui"
     },
     {
@@ -280,7 +318,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-06-17",
       "fechaModificacion": "2026-06-17",
-      "actualizadoLabel": "Actualizado hace 44 días",
+      "actualizadoLabel": "Actualizado hace 49 días",
       "ubicacion": "133 e/ 505 y 506, José Hernández, La Plata"
     },
     {
@@ -324,7 +362,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-28",
       "fechaModificacion": "2026-05-28",
-      "actualizadoLabel": "Actualizado hace 64 días",
+      "actualizadoLabel": "Actualizado hace 68 días",
       "ubicacion": "160 e/ 455 y 467, City Bell, La Plata"
     },
     {
@@ -365,7 +403,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-28",
       "fechaModificacion": "2026-05-28",
-      "actualizadoLabel": "Actualizado hace 64 días",
+      "actualizadoLabel": "Actualizado hace 69 días",
       "ubicacion": "520 y 197, Abasto, La Plata"
     },
     {
@@ -411,7 +449,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-22",
       "fechaModificacion": "2026-05-22",
-      "actualizadoLabel": "Actualizado hace 70 días",
+      "actualizadoLabel": "Actualizado hace 74 días",
       "ubicacion": "51 e/ 18 y 19, La Plata"
     },
     {
@@ -451,7 +489,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-22",
       "fechaModificacion": "2026-05-22",
-      "actualizadoLabel": "Actualizado hace 70 días",
+      "actualizadoLabel": "Actualizado hace 74 días",
       "ubicacion": "51 e/ 18 y 19, La Plata"
     },
     {
@@ -490,7 +528,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-14",
       "fechaModificacion": "2026-06-03",
-      "actualizadoLabel": "Actualizado hace 58 días",
+      "actualizadoLabel": "Actualizado hace 62 días",
       "ubicacion": "28 e/ 494 y 495, Manuel B Gonnet, La Plata"
     },
     {
@@ -529,7 +567,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-14",
       "fechaModificacion": "2026-06-03",
-      "actualizadoLabel": "Actualizado hace 58 días",
+      "actualizadoLabel": "Actualizado hace 62 días",
       "ubicacion": "28 e/ 494 y 495, Manuel B Gonnet, La Plata"
     },
     {
@@ -575,7 +613,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-05-05",
       "fechaModificacion": "2026-06-12",
-      "actualizadoLabel": "Actualizado hace 49 días",
+      "actualizadoLabel": "Actualizado hace 53 días",
       "ubicacion": "Diagonal 73 entre 8 y 58, La Plata"
     },
     {
@@ -621,7 +659,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-04-29",
       "fechaModificacion": "2026-04-29",
-      "actualizadoLabel": "Actualizado hace 93 días",
+      "actualizadoLabel": "Actualizado hace 97 días",
       "ubicacion": "494 17 y 18, Manuel B Gonnet, La Plata"
     },
     {
@@ -662,7 +700,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-04-27",
       "fechaModificacion": "2026-06-03",
-      "actualizadoLabel": "Actualizado hace 58 días",
+      "actualizadoLabel": "Actualizado hace 62 días",
       "ubicacion": "160 e/ 455 y 467, City Bell, La Plata"
     },
     {
@@ -703,7 +741,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-04-27",
       "fechaModificacion": "2026-06-04",
-      "actualizadoLabel": "Actualizado hace 57 días",
+      "actualizadoLabel": "Actualizado hace 61 días",
       "ubicacion": "160 e/ 455 y 467, City Bell, La Plata"
     },
     {
@@ -744,7 +782,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-04-24",
       "fechaModificacion": "2026-04-27",
-      "actualizadoLabel": "Actualizado hace 95 días",
+      "actualizadoLabel": "Actualizado hace 99 días",
       "ubicacion": "av 520 y 197, Abasto, La Plata"
     },
     {
@@ -786,7 +824,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-04-20",
       "fechaModificacion": "2026-06-10",
-      "actualizadoLabel": "Actualizado hace 51 días",
+      "actualizadoLabel": "Actualizado hace 56 días",
       "ubicacion": "164 y 467, City Bell, La Plata"
     },
     {
@@ -830,7 +868,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-03-11",
       "fechaModificacion": "2026-06-03",
-      "actualizadoLabel": "Actualizado hace 58 días",
+      "actualizadoLabel": "Actualizado hace 62 días",
       "ubicacion": "520 y 200, Abasto, La Plata"
     },
     {
@@ -876,7 +914,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2026-01-29",
       "fechaModificacion": "2026-01-29",
-      "actualizadoLabel": "Actualizado hace 183 días",
+      "actualizadoLabel": "Actualizado hace 187 días",
       "ubicacion": "520 y 200, Abasto, La Plata"
     },
     {
@@ -890,7 +928,7 @@
       "precio": 3900000,
       "moneda": "ARS",
       "precioLabel": "$3.900.000",
-      "precioOrden": 2727,
+      "precioOrden": 2600,
       "m2Cubierta": 640,
       "m2Total": 1269,
       "dormitorios": 0,
@@ -920,7 +958,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-12-30",
       "fechaModificacion": "2026-06-03",
-      "actualizadoLabel": "Actualizado hace 58 días",
+      "actualizadoLabel": "Actualizado hace 62 días",
       "ubicacion": "520 y 200, Abasto, La Plata"
     },
     {
@@ -963,7 +1001,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-10-29",
       "fechaModificacion": "2025-10-30",
-      "actualizadoLabel": "Actualizado hace 274 días",
+      "actualizadoLabel": "Actualizado hace 279 días",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata"
     },
     {
@@ -1006,7 +1044,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-10-28",
       "fechaModificacion": "2025-10-28",
-      "actualizadoLabel": "Actualizado hace 276 días",
+      "actualizadoLabel": "Actualizado hace 281 días",
       "ubicacion": "11 e/ 456 y 457, City Bell, La Plata"
     },
     {
@@ -1052,7 +1090,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-10-28",
       "fechaModificacion": "2025-11-25",
-      "actualizadoLabel": "Actualizado hace 248 días",
+      "actualizadoLabel": "Actualizado hace 253 días",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata"
     },
     {
@@ -1098,7 +1136,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-10-28",
       "fechaModificacion": "2026-01-20",
-      "actualizadoLabel": "Actualizado hace 192 días",
+      "actualizadoLabel": "Actualizado hace 196 días",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata"
     },
     {
@@ -1144,7 +1182,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-10-28",
       "fechaModificacion": "2026-02-26",
-      "actualizadoLabel": "Actualizado hace 155 días",
+      "actualizadoLabel": "Actualizado hace 159 días",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata"
     },
     {
@@ -1190,7 +1228,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-09-16",
       "fechaModificacion": "2026-04-27",
-      "actualizadoLabel": "Actualizado hace 95 días",
+      "actualizadoLabel": "Actualizado hace 99 días",
       "ubicacion": "520 y 200, Abasto, La Plata"
     },
     {
@@ -1236,7 +1274,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-09-10",
       "fechaModificacion": "2025-10-28",
-      "actualizadoLabel": "Actualizado hace 276 días",
+      "actualizadoLabel": "Actualizado hace 281 días",
       "ubicacion": "13 y 34, La Plata"
     },
     {
@@ -1282,7 +1320,7 @@
       "recorridoVirtual": false,
       "fechaAlta": "2025-01-14",
       "fechaModificacion": "2025-02-11",
-      "actualizadoLabel": "Actualizado hace 535 días",
+      "actualizadoLabel": "Actualizado hace 539 días",
       "ubicacion": "21 e/ 40 y 41, La Plata"
     }
   ]

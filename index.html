@@ -1123,6 +1123,33 @@
 
         .foot-legal { font-size: 12.5px; max-width: 60ch; line-height: 1.7; }
 
+        /* Crédito del estudio: línea propia al pie, separada por una regla. */
+        .foot-credit {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: var(--display);
+            font-size: 12.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+        }
+
+        .foot-credit a {
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 600;
+            padding-bottom: 2px;
+            border-bottom: 1px solid rgba(190, 175, 135, 0.5);
+            transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+        }
+
+        .foot-credit a:hover {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+            text-decoration: none;
+        }
+
         /* ---------- REVELADO AL SCROLL ----------
            Sólo se oculta si hay JS con IntersectionObserver (clase `js`). Sin
            esa guarda, un error de JS o el navegador sin scripts dejarían toda
@@ -1461,6 +1488,13 @@
                 <a href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local" target="_blank" rel="noopener">century21.com.ar</a>.
                 Cada oficina es de propiedad y operación independiente.
                 La marca y el logotipo CENTURY 21 son propiedad de CENTURY 21 Real Estate LLC.
+            </p>
+        </div>
+
+        <div class="shell foot-credit">
+            <p>
+                Sitio web desarrollado por
+                <a href="https://kodagit.com" target="_blank" rel="noopener">Koda</a>
             </p>
         </div>
     </footer>

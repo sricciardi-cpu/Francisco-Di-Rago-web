@@ -1,43 +1,40 @@
 {
-  "actualizado": "2026-12-18T18:20:38.196Z",
+  "actualizado": "2026-12-18T18:33:21.486Z",
   "destacadas": [
     {
+      "id": "504824",
+      "foto": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/504824/8e382f7a-c806-413b-8a38-efbf8badf50d/v1/large.jpg"
+    },
+    {
       "id": "338743",
-      "titulo": "CASA EN VENTA DE POZO – BARRIO RIBERA | DTTO - CITY BELL",
-      "ubicacion": "160 e/ 455 y 467, City Bell, La Plata",
-      "precioLabel": "USD 350.000",
-      "tipoLabel": "Casa",
-      "url": "https://century21.com.ar/propiedades/338743",
-      "foto": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/338743/b5910d3f-3b0e-4e91-982a-455429c088f1_69ef57d9bbdd8.jpg"
+      "foto": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/338743/8d7dda94-34de-4ad3-a8db-647245581c9a_69ef57dd148eb.jpg"
     },
     {
-      "id": "510836",
-      "titulo": "Venta Departamento de 2 dormitorios con cochera-CITY BELL, Cno. Belgrano e/ 465 y 466. -",
-      "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata",
-      "precioLabel": "USD 179.000",
-      "tipoLabel": "Departamento",
-      "url": "https://century21.com.ar/propiedades/510836",
-      "foto": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/510836/740fa303-de41-4129-91cc-218b2ef748d2/v1/large.jpg"
+      "id": "210200",
+      "foto": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/210200/30242dd0-de78-4ff2-a23b-9cc91dbfb06b_c2177586_4.jpg"
     },
     {
-      "id": "505230",
-      "titulo": "Departamento en venta en La plata",
-      "ubicacion": "14 e/ 55 y 56, La plata",
-      "precioLabel": "USD 116.000",
-      "tipoLabel": "Departamento",
-      "url": "https://century21.com.ar/propiedades/505230",
-      "foto": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/505230/0790ad85-96d3-4fab-8b62-4d78ee193e6e/v1/large.jpg"
-    },
-    {
-      "id": "384077",
-      "titulo": "Venta, Departamento de 3 dormitorios – calle 20 y 48 –",
-      "ubicacion": "20 y 48, La Plata",
-      "precioLabel": "USD 76.000",
-      "tipoLabel": "Departamento",
-      "url": "https://century21.com.ar/propiedades/384077",
-      "foto": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/384077/bb08c2e9-9b45-4c96-bfbd-155ff4f67870_thumb646aa95adbbe268.jpg"
+      "id": "357537",
+      "foto": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/357537/6e200b0d-1339-4b2e-bdd1-6b0f04a53ac2_thumb506a3e961a487fd.jpg"
     }
   ],
+  "portadas": {
+    "tipos": {
+      "departamentos": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/504824/9bbd7b0a-c00d-4615-afba-43af327ee1d3/v1/large.jpg",
+      "galpones": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/280410/26959c24-a00b-41b4-ae05-a391d8a6190e_thumb5468c02992d5d42.jpg",
+      "lotes": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/501687/0f992047-c950-4f06-92a1-661d48a15771/v1/large.jpg",
+      "casas": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/338734/cf7e41a1-cf3d-4dcf-b0e8-c97856a642a7_69ef52d8c22cf.jpg"
+    },
+    "zonas": {
+      "city-bell": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/510836/8e786b69-2c8e-4781-bb49-07cdbb5ccb40/v1/large.jpg",
+      "platanos": "https://images.c21arg.urbanube.com/derived/acb4d621-8940-11f0-a138-06485c1c2593/509907/fcab7d46-99eb-4fb1-931a-048a92388699/v1/large.jpg",
+      "abasto": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/349096/81ffaa72-81fd-4da5-90e1-246c3d2f96a7_6a1847014517d.jpg",
+      "la-plata": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/347419/f54a6424-adbb-4fd5-b791-0627dfd844a4_thumb966a106ab85efce.jpg",
+      "gonnet": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/318196/94930c81-ad28-4a54-88c5-be2ef2f17908_6997324178706.jpg",
+      "berazategui": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/262500/723669a7-438f-4c89-9c1b-ae0d80826c0e_thumb756a33e98519dea.jpg",
+      "jose-hernandez": "https://img-original.c21arg.urbanube.com/migrated/acb4d621-8940-11f0-a138-06485c1c2593/210175/68d69bdb-a1f7-443e-8faf-5a25d3549b80_6a329f22c3cac.jpg"
+    }
+  },
   "fuente": "https://century21.com.ar/oficina/11-esposito",
   "asesor": {
     "id": "f9c7ccd2-c6da-4c8c-ac83-27dafbf5efae",
@@ -68,6 +65,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/510836",
       "fotos": [
@@ -109,6 +108,8 @@
       "barrio": "Platanos",
       "ciudad": "Berazategui",
       "provincia": "Provincia de Buenos Aires",
+      "zona": "platanos",
+      "zonaLabel": "Plátanos",
       "ubicacion": "Avenida 33, Platanos, Berazategui",
       "url": "https://century21.com.ar/propiedades/509907",
       "fotos": [
@@ -147,6 +148,8 @@
       "barrio": "Platanos",
       "ciudad": "Berazategui",
       "provincia": "Provincia de Buenos Aires",
+      "zona": "platanos",
+      "zonaLabel": "Plátanos",
       "ubicacion": "Avenida 33, Platanos, Berazategui",
       "url": "https://century21.com.ar/propiedades/509892",
       "fotos": [
@@ -182,6 +185,8 @@
       "barrio": "Abasto",
       "ciudad": "Abasto",
       "provincia": "Provincia de Buenos Aires",
+      "zona": "abasto",
+      "zonaLabel": "Abasto",
       "ubicacion": "Avenida 520, Abasto",
       "url": "https://century21.com.ar/propiedades/505537",
       "fotos": [
@@ -222,6 +227,8 @@
       "barrio": "La plata",
       "ciudad": "La Plata",
       "provincia": "Provincia de Buenos Aires",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "14 e/ 55 y 56, La plata",
       "url": "https://century21.com.ar/propiedades/505230",
       "fotos": [
@@ -263,6 +270,8 @@
       "barrio": "",
       "ciudad": "La Plata",
       "provincia": "Provincia de Buenos Aires",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "Avenida 51 e/ 21 y 22, La Plata",
       "url": "https://century21.com.ar/propiedades/504824",
       "fotos": [
@@ -304,6 +313,8 @@
       "barrio": "",
       "ciudad": "La Plata",
       "provincia": "Provincia de Buenos Aires",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "Calle 11, La Plata",
       "url": "https://century21.com.ar/propiedades/503857",
       "fotos": [
@@ -343,6 +354,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "Buenos Aires",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "21 b y 464, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/501687",
       "fotos": [
@@ -384,6 +397,8 @@
       "barrio": "La Plata",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "20 y 48, La Plata",
       "url": "https://century21.com.ar/propiedades/384077",
       "fotos": [
@@ -425,6 +440,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "calle 13 A e/ 474 y 476, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/372493",
       "fotos": [
@@ -466,6 +483,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "calle 13 A e/ 474 y 476, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/372487",
       "fotos": [
@@ -507,6 +526,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "calle 13 A e/ 474 y 476, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/372471",
       "fotos": [
@@ -548,6 +569,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "calle 13 A e/ 474 y 476, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/372458",
       "fotos": [
@@ -589,6 +612,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "calle 13 A e/ 474 y 476, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/372445",
       "fotos": [
@@ -630,6 +655,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "calle 13 A e/ 474 y 476, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/372415",
       "fotos": [
@@ -671,6 +698,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371770",
       "fotos": [
@@ -712,6 +741,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371763",
       "fotos": [
@@ -753,6 +784,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371760",
       "fotos": [
@@ -794,6 +827,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371736",
       "fotos": [
@@ -835,6 +870,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371696",
       "fotos": [
@@ -876,6 +913,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371695",
       "fotos": [
@@ -917,6 +956,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371694",
       "fotos": [
@@ -958,6 +999,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/371667",
       "fotos": [
@@ -999,6 +1042,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ 15A y 17, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/369825",
       "fotos": [
@@ -1040,6 +1085,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "466 e/ Belgrano y 21 B, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/365991",
       "fotos": [
@@ -1080,6 +1127,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "Cno. Gral. Belgrano y 466, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/365792",
       "fotos": [
@@ -1121,6 +1170,8 @@
       "barrio": "Abasto",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "abasto",
+      "zonaLabel": "Abasto",
       "ubicacion": "520 y 197, Abasto, La Plata",
       "url": "https://century21.com.ar/propiedades/357537",
       "fotos": [
@@ -1162,6 +1213,8 @@
       "barrio": "Abasto",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "abasto",
+      "zonaLabel": "Abasto",
       "ubicacion": "520 y 197, Abasto, La Plata",
       "url": "https://century21.com.ar/propiedades/349096",
       "fotos": [
@@ -1200,6 +1253,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "160 e/ 455 y 467, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/349057",
       "fotos": [
@@ -1241,6 +1296,8 @@
       "barrio": "La Plata",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "51 e/ 18 y 19, La Plata",
       "url": "https://century21.com.ar/propiedades/347420",
       "fotos": [
@@ -1278,6 +1335,8 @@
       "barrio": "La Plata",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "51 e/ 18 y 19, La Plata",
       "url": "https://century21.com.ar/propiedades/347419",
       "fotos": [
@@ -1319,6 +1378,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "160 e/ 455 y 467, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/338743",
       "fotos": [
@@ -1357,6 +1418,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "160 e/ 455 y 467, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/338734",
       "fotos": [
@@ -1395,6 +1458,8 @@
       "barrio": "Abasto",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "abasto",
+      "zonaLabel": "Abasto",
       "ubicacion": "av 520 y 197, Abasto, La Plata",
       "url": "https://century21.com.ar/propiedades/338145",
       "fotos": [
@@ -1436,6 +1501,8 @@
       "barrio": "Manuel B Gonnet",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "gonnet",
+      "zonaLabel": "Gonnet",
       "ubicacion": "494 17 y 18, Manuel B Gonnet, La Plata",
       "url": "https://century21.com.ar/propiedades/318196",
       "fotos": [
@@ -1477,6 +1544,8 @@
       "barrio": "Abasto",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "abasto",
+      "zonaLabel": "Abasto",
       "ubicacion": "520 y 200, Abasto, La Plata",
       "url": "https://century21.com.ar/propiedades/313632",
       "fotos": [
@@ -1518,6 +1587,8 @@
       "barrio": "La Plata",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "51 e/ 18 y 19, La Plata",
       "url": "https://century21.com.ar/propiedades/298600",
       "fotos": [
@@ -1555,6 +1626,8 @@
       "barrio": "Abasto",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "abasto",
+      "zonaLabel": "Abasto",
       "ubicacion": "520 y 200, Abasto, La Plata",
       "url": "https://century21.com.ar/propiedades/280410",
       "fotos": [
@@ -1596,6 +1669,8 @@
       "barrio": "Berazategui",
       "ciudad": "Berazategui",
       "provincia": "GBA Sur",
+      "zona": "berazategui",
+      "zonaLabel": "Berazategui",
       "ubicacion": "774 e/ 704 y 706, Berazategui",
       "url": "https://century21.com.ar/propiedades/262500",
       "fotos": [
@@ -1637,6 +1712,8 @@
       "barrio": "Manuel B Gonnet",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "gonnet",
+      "zonaLabel": "Gonnet",
       "ubicacion": "28 e/ 494 y 495, Manuel B Gonnet, La Plata",
       "url": "https://century21.com.ar/propiedades/228709",
       "fotos": [
@@ -1673,6 +1750,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "471 y 21 B, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/228055",
       "fotos": [
@@ -1714,6 +1793,8 @@
       "barrio": "La Plata",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "la-plata",
+      "zonaLabel": "La Plata",
       "ubicacion": "21 e/ 40 y 41, La Plata",
       "url": "https://century21.com.ar/propiedades/219071",
       "fotos": [
@@ -1755,6 +1836,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/210203",
       "fotos": [
@@ -1796,6 +1879,8 @@
       "barrio": "City Bell",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "city-bell",
+      "zonaLabel": "City Bell",
       "ubicacion": "Camino Gral. Belgrano e/ 465 y 466, City Bell, La Plata",
       "url": "https://century21.com.ar/propiedades/210200",
       "fotos": [
@@ -1837,6 +1922,8 @@
       "barrio": "José Hernández",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "jose-hernandez",
+      "zonaLabel": "José Hernández",
       "ubicacion": "133 e/ 505 y 506, José Hernández, La Plata",
       "url": "https://century21.com.ar/propiedades/210175",
       "fotos": [
@@ -1876,6 +1963,8 @@
       "barrio": "Manuel B Gonnet",
       "ciudad": "La Plata",
       "provincia": "GBA Sur",
+      "zona": "gonnet",
+      "zonaLabel": "Gonnet",
       "ubicacion": "28 e/ 494 y 495, Manuel B Gonnet, La Plata",
       "url": "https://century21.com.ar/propiedades/210123",
       "fotos": [

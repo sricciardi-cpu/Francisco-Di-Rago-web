@@ -17,6 +17,8 @@
  * navegador no puede leer esas respuestas desde otro dominio.
  */
 
+const PORTADAS = require('./_portadas');
+
 const BASE = 'https://century21.com.ar';
 
 // Oficina CENTURY 21 Espósito (org_slug "11-esposito").
@@ -70,6 +72,12 @@ const GRUPO = {
   local: 'galpones',
   oficina: 'galpones',
   edificio: 'galpones',
+};
+
+// El mismo barrio aparece escrito de varias formas según quién cargó el aviso.
+const ZONA_NOMBRE = {
+  'manuel-b-gonnet': 'Gonnet',
+  platanos: 'Plátanos',
 };
 
 // Mismas etiquetas que muestra century21.com.ar.
@@ -127,6 +135,22 @@ function unirUnicos(partes) {
     .join(', ');
 }
 
+function slug(texto) {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** "La plata" y "La Plata" son la misma zona; sin barrio, vale la ciudad. */
+function zonaDe(barrio, ciudad) {
+  const crudo = barrio || ciudad;
+  const nombre = ZONA_NOMBRE[slug(crudo)] || crudo.replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+  return { zona: slug(nombre), zonaLabel: nombre };
+}
+
 function ordenarFotos(imagenes) {
   return (imagenes || [])
     .filter((f) => f && f.image_path)
@@ -178,6 +202,7 @@ function normalizar(r) {
     barrio,
     ciudad,
     provincia: (r.addr_region || '').trim(),
+    ...zonaDe(barrio, ciudad),
     ubicacion: unirUnicos([direccion, barrio, ciudad]),
 
     url: r.property_url || `${BASE}/propiedades/${r.property_id}`,
@@ -192,37 +217,53 @@ function normalizar(r) {
   };
 }
 
-/**
- * Elige las propiedades del hero: en venta, disponibles y con varias fotos,
- * priorizando casas y exclusivas. Una sola por dirección, porque las unidades
- * de un mismo emprendimiento comparten los renders.
- */
-function elegirDestacadas(propiedades, cantidad = 4) {
-  const peso = (p) =>
-    (p.grupo === 'casas' ? 100 : p.grupo === 'departamentos' ? 50 : 0) +
-    (p.exclusiva ? 20 : 0) +
-    p.totalFotos;
+/** Primera foto de la lista que siga publicada, con la propiedad a la que pertenece. */
+function buscarFoto(ids, propiedades) {
+  for (const id of ids) {
+    for (const p of propiedades) {
+      const foto = p.fotos.find((f) => f.includes(id));
+      if (foto) return { p, foto };
+    }
+  }
+  return null;
+}
 
-  const direcciones = new Set();
-  return propiedades
-    .filter((p) => p.operacion === 'venta' && !p.estadoLabel && p.totalFotos >= 5)
+/**
+ * Fotos del hero: primero las elegidas en _portadas.js y, si quedaron menos de
+ * cuatro, se completa con casas y departamentos disponibles, de a uno por
+ * dirección porque las unidades de un emprendimiento comparten los renders.
+ */
+function elegirDestacadas(propiedades) {
+  const disponibles = propiedades.filter((p) => !p.estadoLabel && p.fotos.length);
+  const elegidas = PORTADAS.HERO.map((id) => buscarFoto([id], disponibles)).filter(Boolean);
+
+  const peso = (p) => (p.grupo === 'casas' ? 100 : p.grupo === 'departamentos' ? 50 : 0) + p.totalFotos;
+  const relleno = disponibles
+    .filter((p) => p.totalFotos >= 5)
     .sort((a, b) => peso(b) - peso(a))
-    .filter((p) => {
-      const clave = p.ubicacion.toLowerCase();
-      if (direcciones.has(clave)) return false;
-      direcciones.add(clave);
-      return true;
-    })
-    .slice(0, cantidad)
-    .map((p) => ({
-      id: p.id,
-      titulo: p.titulo,
-      ubicacion: p.ubicacion,
-      precioLabel: p.precioLabel,
-      tipoLabel: p.tipoLabel,
-      url: p.url,
-      foto: p.fotoPrincipal,
-    }));
+    .map((p) => ({ p, foto: p.fotoPrincipal }));
+
+  const direcciones = new Set(elegidas.map(({ p }) => p.ubicacion));
+  for (const r of relleno) {
+    if (elegidas.length >= 4) break;
+    if (direcciones.has(r.p.ubicacion)) continue;
+    direcciones.add(r.p.ubicacion);
+    elegidas.push(r);
+  }
+  return elegidas.map(({ p, foto }) => ({ id: p.id, foto }));
+}
+
+/** Una foto por cada tipo o barrio que tenga propiedades: { casas: url, ... } */
+function elegirPortadas(propiedades, campo, elegidas) {
+  const portadas = {};
+  for (const p of propiedades) {
+    const clave = p[campo];
+    if (portadas[clave]) continue;
+    const grupo = propiedades.filter((x) => x[campo] === clave && x.fotos.length);
+    const hallada = buscarFoto(elegidas[clave] || [], grupo);
+    portadas[clave] = hallada ? hallada.foto : (grupo[0] && grupo[0].fotoPrincipal) || null;
+  }
+  return portadas;
 }
 
 /** Trae TODAS las propiedades publicadas del asesor. */
@@ -265,6 +306,10 @@ async function listarPropiedades() {
   return {
     actualizado: new Date().toISOString(),
     destacadas: elegirDestacadas(propiedades),
+    portadas: {
+      tipos: elegirPortadas(propiedades, 'grupo', PORTADAS.TIPOS),
+      zonas: elegirPortadas(propiedades, 'zona', PORTADAS.ZONAS),
+    },
     fuente: OFICINA_URL,
     asesor: { id: ASESOR_ID, nombre: 'Francisco di Rago', oficina: 'CENTURY 21 Espósito' },
     total: propiedades.length,

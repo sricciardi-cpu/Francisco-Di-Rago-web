@@ -47,23 +47,23 @@ sin funciones serverless (GitHub Pages, Netlify estático, etc.).
 
 ## Diseño
 
-Paleta y tipografías tomadas del sitio oficial de la marca:
+Paleta de la marca (oro `#BEAF87`, negro `#212529`) con las formas redondeadas
+del sitio nuevo de century21.com.ar. Tipografía: **Barlow**.
 
-| Token | Valor | Uso |
-|---|---|---|
-| Relentless Gold | `#BEAF87` | acentos, botones, reglas |
-| Oro profundo | `#847252` | oro sobre fondo claro (contraste AA) |
-| Negro C21 | `#212529` | fondos oscuros, texto |
-| Grises | `#3C3A3C` · `#808285` · `#E6E7E8` | cuerpo, bordes |
+Todas las animaciones se desactivan con `prefers-reduced-motion`.
 
-Tipografía: **Barlow Semi Condensed** para titulares (es una de las fuentes de
-marca de CENTURY 21 y está en Google Fonts con licencia OFL) y **Barlow** para
-texto corrido. Las otras dos fuentes de la marca, Typold y Oakes, son
-propietarias y no se pueden usar acá.
+### Filtros con foto
 
-Animaciones: pase de fotos con Ken Burns en el hero, paralaje del titular,
-revelado por scroll, contadores y zoom en las tarjetas. Todo se desactiva con
-`prefers-reduced-motion`.
+"Buscá por tipo" y "Buscá por barrio" se arman solos con lo que haya publicado:
+los cuatro barrios con más avisos van con foto y el resto como botones.
+Tocar una tarjeta empieza una búsqueda nueva; para combinar filtros están el
+buscador del hero y los controles del catálogo.
+
+### Elegir las fotos del hero y de las tarjetas
+
+Están en [`api/_portadas.js`](api/_portadas.js), elegidas a mano porque la
+primera foto de muchos avisos es un plano o un flyer. Si una propiedad se da de
+baja, su foto se reemplaza sola.
 
 ## Archivos
 
@@ -71,6 +71,7 @@ revelado por scroll, contadores y zoom en las tarjetas. Todo se desactiva con
 index.html                 sitio completo (HTML + CSS + JS, sin build)
 img/                       logo (PNG con transparencia) y retrato
 api/_c21.js                cliente y normalizador del feed de CENTURY 21
+api/_portadas.js           fotos elegidas para el hero y los filtros
 api/propiedades.js         GET /api/propiedades
 api/propiedad.js           GET /api/propiedad?id=
 data/propiedades.json      copia de respaldo del catálogo

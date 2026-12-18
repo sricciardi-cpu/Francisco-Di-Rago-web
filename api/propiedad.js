@@ -1,9 +1,9 @@
 /**
  * GET /api/propiedad?id=363034
  *
- * Ficha completa de una propiedad: fotos en 1200x900, descripción real y
- * amenities. Se pide sólo cuando el visitante abre la galería, para no
- * descargar 29 fichas en la carga inicial.
+ * Ficha completa de una propiedad: todas las fotos, descripción real y
+ * amenities. Se pide sólo cuando el visitante abre la galería: CENTURY 21
+ * limita los pedidos, y bajar todas las fichas juntas hace que dejen de salir.
  */
 const { detallePropiedad } = require('./_c21');
 

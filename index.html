@@ -29,7 +29,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Las fotos de las propiedades vienen del CDN de CENTURY 21 -->
-    <link rel="preconnect" href="https://cdn.21online.lat" crossorigin>
+    <link rel="preconnect" href="https://img-original.c21arg.urbanube.com">
+    <link rel="preconnect" href="https://images.c21arg.urbanube.com">
 
     <!-- Vercel Web Analytics. Vercel sirve este archivo cuando la opción está
          activada en el proyecto (Settings → Analytics). Si no lo está, el 404
@@ -1490,7 +1491,7 @@
             </div>
             <p class="foot-legal">
                 Catálogo sincronizado con
-                <a href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local" target="_blank" rel="noopener">century21.com.ar</a>.
+                <a href="https://century21.com.ar/oficina/11-esposito" target="_blank" rel="noopener">century21.com.ar</a>.
                 Cada oficina es de propiedad y operación independiente.
                 La marca y el logotipo CENTURY 21 son propiedad de CENTURY 21 Real Estate LLC.
             </p>
@@ -1735,7 +1736,7 @@
                     '<div class="empty"><h3>Catálogo no disponible</h3>' +
                     '<p>Podés ver todas las propiedades en el sitio de CENTURY 21.</p>' +
                     '<a class="btn" target="_blank" rel="noopener" ' +
-                    'href="https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local">' +
+                    'href="https://century21.com.ar/oficina/11-esposito">' +
                     '<span>Ver en CENTURY 21</span></a></div>';
                 $('#catalog-meta').textContent = 'Catálogo no disponible';
             });
@@ -1862,6 +1863,7 @@
                     : '<img src="' + SIN_FOTO + '" alt="Sin foto disponible" class="active" width="400" height="300">';
 
                 var tags = '<span class="tag">' + esc(p.operacionLabel) + '</span>';
+                if (p.estadoLabel) tags += '<span class="tag">' + esc(p.estadoLabel) + '</span>';
                 if (p.exclusiva) tags += '<span class="tag gold">Exclusiva</span>';
 
                 var flechas = fotos.length > 1
@@ -1880,7 +1882,7 @@
                     '<div class="card-media" data-idx="0">' + img +
                         '<button class="media-open" type="button" aria-label="Abrir galería de ' + esc(p.titulo) + '"></button>' +
                         '<div class="tags">' + tags + '</div>' +
-                        (p.totalFotos > 1 ? '<span class="shots">' + p.totalFotos + ' fotos</span>' : '') +
+                        (p.totalFotos > 1 ? '<span class="shots">' + p.totalFotos + (p.masFotos ? '+' : '') + ' fotos</span>' : '') +
                         flechas + dots +
                     '</div>' +
                     '<div class="card-body">' +
@@ -2002,7 +2004,8 @@
             lbFotos = (p.fotos || []).map(function (s) { return { grande: s, alt: p.titulo }; });
 
             $('#lb-title').textContent = p.titulo;
-            $('#lb-price').textContent = p.precioLabel + ' · ' + p.operacionLabel;
+            $('#lb-price').textContent = p.precioLabel + ' · ' + p.operacionLabel +
+                (p.estadoLabel ? ' · ' + p.estadoLabel : '');
             $('#lb-zone').textContent = p.ubicacion || p.provincia;
             $('#lb-specs').innerHTML = specs(p).map(function (s) {
                 return '<span>' + esc(s) + '</span>';

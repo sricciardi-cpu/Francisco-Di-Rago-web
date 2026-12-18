@@ -6,28 +6,33 @@ da de baja una propiedad: aparece y desaparece sola.
 
 ## Cómo funciona el catálogo
 
-CENTURY 21 no publica una API documentada, pero su buscador (plataforma 21online)
-devuelve JSON en cualquier ruta agregando `?json=1`. El asesor tiene un ID interno
-propio, y filtrando por ese ID salen exactamente sus propiedades:
+CENTURY 21 no publica una API documentada. Desde que cambiaron su web (segunda
+mitad de 2026, plataforma Urbanube) el `?json=1` de antes ya no existe, y usamos
+lo mismo que consume su buscador nuevo:
 
-```
-https://century21.com.ar/v/resultados/asesor_400-francisco-di-rago_local?json=1
-```
+- **Listado**: `GET https://century21.com.ar/api/search?org_id=<oficina>&limit=100&page=N`.
+  No hay filtro por asesor: se trae la oficina entera (unos 650 avisos, 7 páginas)
+  y se filtra por el `user_id` de Francisco. Pide la cookie de visitante anónimo
+  que el sitio entrega al entrar; sin ella responde `500`.
+- **Ficha**: la página de la propiedad con el header `RSC: 1`, que devuelve los
+  datos en texto. De ahí salen todas las fotos, la descripción y los amenities.
 
-`400` es el `idAsesoresDB` de Francisco en la oficina 11 (CENTURY 21 Espósito).
-El texto que sigue al número es decorativo: el servidor sólo usa el ID.
-
-**No se puede llamar desde el navegador**: el endpoint responde `500` si la request
-trae header `Origin`, que es justamente lo que manda el browser en cualquier fetch
-cross-origin. Por eso el sitio lo consume a través de dos funciones serverless:
+El navegador no puede leer esas respuestas desde otro dominio, así que el sitio
+las consume a través de dos funciones serverless:
 
 | Ruta | Qué devuelve | Caché |
 |---|---|---|
-| `GET /api/propiedades` | Listado normalizado de todas sus propiedades activas, con hasta 10 fotos por aviso (399×299), más `destacadas` (4 casas con foto en 1200×900 para el hero) | 10 min + 24 h `stale-while-revalidate` |
-| `GET /api/propiedad?id=363034` | Ficha completa: fotos en 1200×900, descripción real y amenities. Se pide sólo al abrir la galería | 1 h + 24 h `stale-while-revalidate` |
+| `GET /api/propiedades` | Listado normalizado de sus propiedades publicadas, con hasta 8 fotos por aviso, más `destacadas` (4 para el hero) | 10 min + 24 h `stale-while-revalidate` |
+| `GET /api/propiedad?id=347419` | Ficha completa: todas las fotos, descripción real y amenities. Se pide sólo al abrir la galería | 1 h + 24 h `stale-while-revalidate` |
 
-Las fotos salen del CDN de CENTURY 21 (`cdn.21online.lat`), que permite hotlinking.
-Son las fotos originales del aviso — ya no hay capturas de pantalla.
+Las fotos salen del CDN nuevo (`*.c21arg.urbanube.com`), que permite hotlinking.
+
+**Cuidado con los datos crudos**: el buscador manda también comisiones, IDs de
+clientes y el precio real de los avisos marcados como "consultar precio".
+`normalizar()` copia sólo los campos elegidos; no devolver nunca el objeto entero.
+
+**Límite de pedidos**: con unas 30 fichas seguidas, CENTURY 21 deja de
+devolverlas por un rato. No bajar todas las fichas en un loop.
 
 ### Si la API falla
 
@@ -89,11 +94,8 @@ npx vercel dev
 
 ## Si cambia el asesor o la oficina
 
-Editar las constantes al principio de [`api/_c21.js`](api/_c21.js):
+Editar `OFICINA_ID` y `ASESOR_ID` al principio de [`api/_c21.js`](api/_c21.js).
 
-```js
-const ASESOR_ID = 400;
-```
-
-Para averiguar el ID de otro asesor: buscar una de sus propiedades en
-century21.com.ar, abrir la ficha con `?json=1` y leer `entity.idAsesorExclusiva`.
+Para averiguarlos: entrar a century21.com.ar/search, buscar una propiedad del
+asesor y abrir en el mismo navegador `century21.com.ar/api/search?q=<título>`.
+En el aviso, `org_id` es la oficina y `user_id` el asesor.

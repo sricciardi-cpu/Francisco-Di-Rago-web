@@ -1,22 +1,34 @@
 /**
  * Cliente del catálogo público de CENTURY 21 Argentina.
  *
- * El sitio century21.com.ar (plataforma 21online) devuelve JSON en cualquiera
- * de sus rutas agregando `?json=1`. No hay API documentada ni key: es el mismo
- * feed que consume su propio buscador.
+ * Desde la segunda mitad de 2026 century21.com.ar corre sobre otra plataforma
+ * (Urbanube, una app Next.js). Las rutas viejas con `?json=1` ya no existen.
+ * Ahora usamos lo mismo que consume su propio buscador:
  *
- * Importante: el endpoint responde 500 si la request trae header `Origin`,
- * así que NO se puede llamar desde el navegador. Por eso este proxy corre en
- * el servidor (función serverless de Vercel), que además normaliza y cachea.
+ *   - Listado: GET /api/search?org_id=<oficina>&limit=100&page=N
+ *     Pide la sesión anónima que el sitio le da por cookie a cualquier
+ *     visitante; sin ella responde 500. No hay filtro por asesor, así que se
+ *     trae la oficina entera y se filtra por `user_id`.
+ *   - Ficha: la página de la propiedad pedida con el header `RSC: 1`, que
+ *     devuelve los datos de React en texto en vez del HTML.
+ *
+ * No es una API documentada: si vuelven a cambiar el sitio, se toca sólo este
+ * archivo. Corre en el servidor (función serverless de Vercel) porque el
+ * navegador no puede leer esas respuestas desde otro dominio.
  */
 
 const BASE = 'https://century21.com.ar';
 
-// ID del asesor en el sistema de CENTURY 21 (idAsesoresDB).
-// El slug que va después del número es decorativo: sólo se usa el ID.
-const ASESOR_ID = 400;
-const ASESOR_SLUG = 'francisco-di-rago';
-const ASESOR_FILTRO = `asesor_${ASESOR_ID}-${ASESOR_SLUG}_local`;
+// Oficina CENTURY 21 Espósito (org_slug "11-esposito").
+const OFICINA_ID = 'acb4d621-8940-11f0-a138-06485c1c2593';
+const OFICINA_URL = `${BASE}/oficina/11-esposito`;
+
+// Francisco di Rago (slug "francisco-dirago-400").
+const ASESOR_ID = 'f9c7ccd2-c6da-4c8c-ac83-27dafbf5efae';
+
+const POR_PAGINA = 100; // máximo que acepta el buscador
+const MAX_PAGINAS = 30;
+const FOTOS_EN_LISTADO = 8; // el listado recorta ahí; la ficha las trae todas
 
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
@@ -25,9 +37,11 @@ const UA =
 const TIPO_LABEL = {
   casa: 'Casa',
   'casa-duplex': 'Casa dúplex',
+  duplex: 'Dúplex',
   departamento: 'Departamento',
   ph: 'PH',
   terreno: 'Lote / Terreno',
+  lote: 'Lote / Terreno',
   lote_residencial: 'Lote residencial',
   galpon: 'Galpón',
   local: 'Local',
@@ -43,11 +57,13 @@ const TIPO_LABEL = {
 const GRUPO = {
   casa: 'casas',
   'casa-duplex': 'casas',
+  duplex: 'casas',
   quinta: 'casas',
   cabana: 'casas',
   departamento: 'departamentos',
   ph: 'departamentos',
   terreno: 'lotes',
+  lote: 'lotes',
   lote_residencial: 'lotes',
   campo: 'lotes',
   galpon: 'galpones',
@@ -56,212 +72,200 @@ const GRUPO = {
   edificio: 'galpones',
 };
 
-async function pedirJson(path, { timeoutMs = 12000 } = {}) {
-  const url = `${BASE}${path}${path.includes('?') ? '&' : '?'}json=1`;
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        'User-Agent': UA,
-        Accept: 'application/json,text/plain,*/*',
-        'Accept-Language': 'es-AR,es;q=0.9',
-      },
-    });
-    if (!res.ok) {
-      throw new Error(`CENTURY 21 respondió ${res.status} en ${path}`);
-    }
-    return await res.json();
-  } finally {
-    clearTimeout(t);
-  }
+// Mismas etiquetas que muestra century21.com.ar.
+const ESTADO_LABEL = {
+  reserved: 'Reservada',
+  under_offer: 'En negociación',
+};
+
+async function pedir(path, headers = {}, method = 'GET') {
+  const res = await fetch(`${BASE}${path}`, {
+    method,
+    signal: AbortSignal.timeout(12000),
+    headers: { 'User-Agent': UA, 'Accept-Language': 'es-AR,es;q=0.9', ...headers },
+  });
+  if (!res.ok) throw new Error(`CENTURY 21 respondió ${res.status} en ${path}`);
+  return res;
+}
+
+/**
+ * Cookie de visitante anónimo (dura 24 h). Tiene que salir de una página
+ * dinámica como /search: las estáticas (robots.txt, /contactanos) las cachea
+ * CloudFront con la cookie incluida, y devuelven sesiones ya vencidas.
+ */
+async function abrirSesion() {
+  const res = await pedir('/search', {}, 'HEAD');
+  const cookie = res.headers
+    .getSetCookie()
+    .map((c) => c.split(';')[0])
+    .join('; ');
+  if (!cookie) throw new Error('CENTURY 21 no entregó la sesión de visitante');
+  return cookie;
 }
 
 function numeroONull(v) {
+  if (v == null || v === '') return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 }
 
-/** "$227.370.000 ARS" -> 227370000 */
-function parsearMonto(txt) {
-  if (!txt) return null;
-  const solo = String(txt).replace(/[^\d.,]/g, '').replace(/\./g, '').replace(',', '.');
-  const n = Number(solo);
-  return Number.isFinite(n) && n > 0 ? n : null;
+function formatearPrecio(precio, moneda) {
+  const n = precio.toLocaleString('es-AR', { maximumFractionDigits: 0 });
+  return moneda === 'ARS' ? `$${n}` : `${moneda || 'USD'} ${n}`;
 }
 
-/**
- * Cotización implícita ARS/USD: los avisos en dólares traen el equivalente en
- * pesos, así que sale del propio feed en vez de hardcodear un número que
- * envejece. Se usa sólo para ordenar por precio, nunca para mostrar.
- */
-function cotizacionImplicita(lista) {
-  const ratios = lista
-    .filter((p) => p.moneda === 'USD' && p.precio && p._arsSecundario)
-    .map((p) => p._arsSecundario / p.precio)
-    .filter((r) => r > 1)
-    .sort((a, b) => a - b);
-  return ratios.length ? ratios[Math.floor(ratios.length / 2)] : null;
-}
-
-/** Convierte un resultado crudo del buscador a nuestro formato estable. */
-function normalizar(r) {
-  const tipo = r.tipoPropiedad || '';
-  const ocultarPrecio = r.ocultarPrecioInternet || !r.precio;
-  const precio = ocultarPrecio ? null : numeroONull(r.precio);
-
-  // urlCorrectaPropiedad viene con el filtro de asesor como sufijo; lo
-  // conservamos para que la ficha de CENTURY 21 muestre sus datos de contacto.
-  const path = r.urlCorrectaPropiedad || '';
-
-  const fotos = (r.fotos && r.fotos.propiedadThumbnail) || [];
-
-  return {
-    id: String(r.id),
-    titulo: (r.encabezado || '').trim(),
-    tipo,
-    tipoLabel: TIPO_LABEL[tipo] || (r.tipoPropiedadTrans || tipo || 'Propiedad'),
-    grupo: GRUPO[tipo] || 'otros',
-    operacion: r.tipoOperacion === 'renta' ? 'alquiler' : 'venta',
-    operacionLabel: r.tipoOperacion === 'renta' ? 'En alquiler' : 'En venta',
-
-    precio,
-    moneda: r.moneda || null,
-    precioLabel: precio == null ? 'A consultar' : r.precioFormat || String(precio),
-    // precioOrden se completa después: hay avisos en ARS y en USD, y ordenar
-    // por el número crudo mezclaría monedas (3.900.000 ARS > 350.000 USD).
-    precioOrden: null,
-    _arsSecundario: parsearMonto(r.precioSecundarioFormat),
-
-    m2Cubierta: numeroONull(r.m2C),
-    m2Total: numeroONull(r.m2T),
-    dormitorios: numeroONull(r.recamaras),
-    banos: numeroONull(r.banos),
-    cocheras: numeroONull(r.estacionamientos),
-
-    direccion: (r.calle || '').trim(),
-    barrio: (r.colonia || '').trim(),
-    ciudad: (r.municipio || '').trim(),
-    provincia: (r.estado || '').trim(),
-    lat: numeroONull(r.lat),
-    lon: numeroONull(r.lon),
-
-    url: path ? `${BASE}${path}` : `${BASE}/v/resultados/${ASESOR_FILTRO}`,
-    fotos,
-    fotoPrincipal: fotos[0] || null,
-    totalFotos: (r.fotos && r.fotos.totalFotos) || fotos.length,
-
-    exclusiva: Boolean(r.exclusiva),
-    conVideo: Boolean(r.conVideo),
-    recorridoVirtual: Boolean(r.recorridoVirtual),
-    fechaAlta: r.fechaAlta || null,
-    fechaModificacion: r.fechaModificacion || null,
-    actualizadoLabel: r.diasModificacionTxt || null,
-  };
-}
-
-/** Ubicación legible en una línea. */
-function ubicacion(p) {
-  return [p.direccion, p.barrio, p.ciudad]
-    .filter((x, i, arr) => x && arr.indexOf(x) === i)
+/** Une textos salteando vacíos y repetidos ("La plata" = "La Plata"). */
+function unirUnicos(partes) {
+  const vistos = new Set();
+  return partes
+    .filter((x) => {
+      const clave = x.toLowerCase();
+      if (!x || vistos.has(clave)) return false;
+      vistos.add(clave);
+      return true;
+    })
     .join(', ');
 }
 
-/**
- * Elige las propiedades del hero y les busca la foto en 1200x900 (el listado
- * sólo trae miniaturas de 399x299, que a pantalla completa se ven borrosas).
- * Prioriza casas en venta, exclusivas y con muchas fotos.
- */
-async function elegirDestacadas(propiedades, cantidad = 4) {
-  const candidatas = propiedades
-    .filter((p) => p.operacion === 'venta' && p.totalFotos >= 5)
-    .sort((a, b) => {
-      const peso = (p) =>
-        (p.grupo === 'casas' ? 100 : p.grupo === 'departamentos' ? 50 : 0) +
-        (p.exclusiva ? 20 : 0) +
-        Math.min(p.totalFotos, 30);
-      return peso(b) - peso(a);
-    })
-    .slice(0, cantidad);
-
-  const fichas = await Promise.all(
-    candidatas.map((p) => detallePropiedad(p.id).catch(() => null))
-  );
-
-  return candidatas
-    .map((p, i) => {
-      const ficha = fichas[i];
-      const foto = ficha && ficha.fotos.length ? ficha.fotos[0].grande : p.fotoPrincipal;
-      if (!foto) return null;
-      return {
-        id: p.id,
-        titulo: p.titulo,
-        ubicacion: p.ubicacion,
-        precioLabel: p.precioLabel,
-        tipoLabel: p.tipoLabel,
-        url: p.url,
-        foto,
-      };
-    })
-    .filter(Boolean);
+function ordenarFotos(imagenes) {
+  return (imagenes || [])
+    .filter((f) => f && f.image_path)
+    .sort((a, b) => (a.order_id || 0) - (b.order_id || 0));
 }
 
 /**
- * Trae TODAS las propiedades activas del asesor (pagina sola si hiciera falta).
+ * Convierte un resultado crudo del buscador a nuestro formato estable.
+ *
+ * Se copian sólo los campos elegidos, nunca el objeto entero: el buscador
+ * también manda comisiones, IDs de clientes y el precio real de los avisos
+ * marcados como "consultar precio", y nada de eso tiene que llegar a la web.
  */
+function normalizar(r) {
+  const tipo = r.prop_type || '';
+  const precio = r.price_hidden ? null : numeroONull(r.price) || null;
+  const moneda = r.currency_id || null;
+  const alquiler = r.operation_type !== 'sell';
+  const fotos = ordenarFotos(r.images).map((f) => f.image_path);
+
+  const direccion = r.addr_hidden ? '' : (r.addr_street || '').trim();
+  const barrio = (r.addr_neighborhood || '').trim();
+  const ciudad = (r.addr_district || '').trim();
+
+  return {
+    id: String(r.property_id),
+    titulo: (r.title || '').trim(),
+    tipo,
+    tipoLabel: TIPO_LABEL[tipo] || 'Propiedad',
+    grupo: GRUPO[tipo] || 'otros',
+    operacion: alquiler ? 'alquiler' : 'venta',
+    operacionLabel: alquiler ? 'En alquiler' : 'En venta',
+    estadoLabel: ESTADO_LABEL[r.status] || null,
+
+    precio,
+    moneda,
+    precioLabel: precio == null ? 'A consultar' : formatearPrecio(precio, moneda),
+    // Para ordenar sólo se comparan dólares: 3.900.000 ARS no es más caro que
+    // 350.000 USD. Los avisos en pesos quedan al final, con los "A consultar".
+    precioOrden: moneda === 'USD' ? precio : null,
+
+    m2Cubierta: numeroONull(r.covered_square_meters),
+    m2Total: numeroONull(r.land_square_meters),
+    dormitorios: numeroONull(r.bedrooms),
+    banos: numeroONull(r.bathrooms),
+    cocheras: numeroONull(r.garage),
+
+    direccion,
+    barrio,
+    ciudad,
+    provincia: (r.addr_region || '').trim(),
+    ubicacion: unirUnicos([direccion, barrio, ciudad]),
+
+    url: r.property_url || `${BASE}/propiedades/${r.property_id}`,
+    fotos,
+    fotoPrincipal: fotos[0] || null,
+    totalFotos: fotos.length,
+    masFotos: fotos.length >= FOTOS_EN_LISTADO,
+
+    exclusiva: r.contract_type === 'Exclusiva',
+    fechaAlta: r.created_at || null,
+    fechaModificacion: r.updated_at || null,
+  };
+}
+
+/**
+ * Elige las propiedades del hero: en venta, disponibles y con varias fotos,
+ * priorizando casas y exclusivas. Una sola por dirección, porque las unidades
+ * de un mismo emprendimiento comparten los renders.
+ */
+function elegirDestacadas(propiedades, cantidad = 4) {
+  const peso = (p) =>
+    (p.grupo === 'casas' ? 100 : p.grupo === 'departamentos' ? 50 : 0) +
+    (p.exclusiva ? 20 : 0) +
+    p.totalFotos;
+
+  const direcciones = new Set();
+  return propiedades
+    .filter((p) => p.operacion === 'venta' && !p.estadoLabel && p.totalFotos >= 5)
+    .sort((a, b) => peso(b) - peso(a))
+    .filter((p) => {
+      const clave = p.ubicacion.toLowerCase();
+      if (direcciones.has(clave)) return false;
+      direcciones.add(clave);
+      return true;
+    })
+    .slice(0, cantidad)
+    .map((p) => ({
+      id: p.id,
+      titulo: p.titulo,
+      ubicacion: p.ubicacion,
+      precioLabel: p.precioLabel,
+      tipoLabel: p.tipoLabel,
+      url: p.url,
+      foto: p.fotoPrincipal,
+    }));
+}
+
+/** Trae TODAS las propiedades publicadas del asesor. */
 async function listarPropiedades() {
-  const propiedades = [];
-  const vistos = new Set();
-  let pagina = 1;
-  let total = 0;
+  const cookie = await abrirSesion();
 
-  // Tope defensivo: 10 páginas x 100 = 1000 propiedades.
-  while (pagina <= 10) {
-    const path =
-      pagina === 1
-        ? `/v/resultados/${ASESOR_FILTRO}`
-        : `/v/resultados/${ASESOR_FILTRO}/pagina_${pagina}`;
-    const data = await pedirJson(path);
-    const results = data.results || [];
+  const pagina = async (n) => {
+    const q = new URLSearchParams({
+      org_id: OFICINA_ID,
+      limit: String(POR_PAGINA),
+      page: String(n),
+      with_total: 'true',
+    });
+    const res = await pedir(`/api/search?${q}`, { Cookie: cookie, Accept: 'application/json' });
+    const json = await res.json();
+    if (!Array.isArray(json.data)) throw new Error('El buscador de CENTURY 21 cambió de formato');
+    return json;
+  };
 
-    if (pagina === 1) {
-      total = Number(String(data.totalHits || '0').replace(/[^\d]/g, '')) || results.length;
-    }
+  const primera = await pagina(1);
+  const totalPaginas = Math.min((primera.pagination && primera.pagination.total_pages) || 1, MAX_PAGINAS);
+  const resto = await Promise.all(
+    Array.from({ length: totalPaginas - 1 }, (_, i) => pagina(i + 2))
+  );
 
-    for (const r of results) {
-      if (vistos.has(String(r.id))) continue;
-      vistos.add(String(r.id));
-      propiedades.push(normalizar(r));
-    }
+  // Map por ID: si publican algo mientras paginamos, un aviso puede venir dos veces.
+  const porId = new Map();
+  [primera, ...resto]
+    .flatMap((p) => p.data)
+    .filter((r) => r.user_id === ASESOR_ID)
+    .forEach((r) => porId.set(String(r.property_id), normalizar(r)));
+  const propiedades = [...porId.values()];
 
-    if (results.length < 100 || propiedades.length >= total) break;
-    pagina += 1;
+  // Cero avisos es casi seguro que cambiaron los IDs o el filtro, no que
+  // Francisco se quedó sin propiedades. Con el error, la web usa el respaldo.
+  if (!propiedades.length) {
+    throw new Error('CENTURY 21 no devolvió propiedades del asesor');
   }
-
-  const cotizacion = cotizacionImplicita(propiedades);
-
-  propiedades.forEach((p) => {
-    p.ubicacion = ubicacion(p);
-
-    if (p.precio == null) {
-      p.precioOrden = null; // "A consultar" va siempre al final
-    } else if (p.moneda === 'ARS') {
-      p.precioOrden = cotizacion ? Math.round(p.precio / cotizacion) : null;
-    } else {
-      p.precioOrden = p.precio;
-    }
-
-    delete p._arsSecundario;
-  });
-
-  const destacadas = await elegirDestacadas(propiedades);
 
   return {
     actualizado: new Date().toISOString(),
-    cotizacionUsada: cotizacion ? Math.round(cotizacion) : null,
-    destacadas,
-    fuente: `${BASE}/v/resultados/${ASESOR_FILTRO}`,
+    destacadas: elegirDestacadas(propiedades),
+    fuente: OFICINA_URL,
     asesor: { id: ASESOR_ID, nombre: 'Francisco di Rago', oficina: 'CENTURY 21 Espósito' },
     total: propiedades.length,
     propiedades,
@@ -269,56 +273,122 @@ async function listarPropiedades() {
 }
 
 /**
- * Ficha completa de una propiedad: fotos en alta (1200x900), descripción y
- * amenities. Se pide sólo cuando el visitante abre la galería.
+ * Parsea una respuesta RSC ("Flight") de Next.js. Son filas `id:contenido`:
+ * JSON hasta el fin de línea, o `T<largo hex>,<texto>` para textos largos.
+ * Devuelve los árboles JSON y los textos por ID.
+ */
+function parsearRsc(buf) {
+  const arboles = [];
+  const textos = new Map();
+  let i = 0;
+
+  while (i < buf.length) {
+    const dosPuntos = buf.indexOf(':', i);
+    if (dosPuntos === -1) break;
+    const id = buf.toString('utf8', i, dosPuntos).trim();
+    const inicio = dosPuntos + 1;
+
+    if (buf[inicio] === 0x54 /* T */) {
+      const coma = buf.indexOf(',', inicio);
+      const largo = parseInt(buf.toString('utf8', inicio + 1, coma), 16);
+      if (coma === -1 || !Number.isFinite(largo)) break;
+      textos.set(id, buf.toString('utf8', coma + 1, coma + 1 + largo));
+      i = coma + 1 + largo;
+      continue;
+    }
+
+    let fin = buf.indexOf('\n', inicio);
+    if (fin === -1) fin = buf.length;
+    try {
+      arboles.push(JSON.parse(buf.toString('utf8', inicio, fin)));
+    } catch {
+      // Filas de módulos, hints y errores: no son JSON y no nos interesan.
+    }
+    i = fin + 1;
+  }
+
+  return { arboles, textos };
+}
+
+function recorrer(nodo, visitar) {
+  if (!nodo || typeof nodo !== 'object') return;
+  visitar(nodo);
+  Object.values(nodo).forEach((hijo) => recorrer(hijo, visitar));
+}
+
+/** Textos visibles de un nodo de React (["$", tipo, key, props]). */
+function textoDe(nodo) {
+  if (typeof nodo === 'string') return nodo.startsWith('$') ? '' : nodo;
+  if (typeof nodo === 'number') return String(nodo);
+  if (!Array.isArray(nodo)) return '';
+  if (nodo[0] === '$') return nodo[1] === 'svg' ? '' : textoDe(nodo[3] && nodo[3].children);
+  return nodo.map(textoDe).join('');
+}
+
+/**
+ * Ficha completa de una propiedad: todas las fotos, descripción y amenities.
+ * Se pide sólo cuando el visitante abre la galería.
  */
 async function detallePropiedad(id) {
   const limpio = String(id).replace(/[^\d]/g, '');
   if (!limpio) throw new Error('ID inválido');
 
-  const data = await pedirJson(`/propiedad/${limpio}`);
+  // La ruta es /propiedades/pais/region/zona/operacion/tipo/titulo-ID y el
+  // servidor sólo mira el ID del final; el resto es decorativo.
+  const res = await pedir(`/propiedades/argentina/-/-/-/-/p-${limpio}`, { RSC: '1' });
+  const { arboles, textos } = parsearRsc(Buffer.from(await res.arrayBuffer()));
 
-  // `large2` es la versión 1200x900; `large` es la miniatura de 399x299.
-  const fotos = (data.fotos || [])
-    .slice()
-    .sort((a, b) => (a.orden || 0) - (b.orden || 0))
-    .map((f) => ({
-      grande: f.large2 || f.largeSMA || f.large,
-      thumb: f.large || f.large2,
-      alt: f.alt || '',
-    }))
-    .filter((f) => f.grande);
+  let imagenes = [];
+  let descripcion = '';
+  const amenities = [];
 
-  const entity = data.entity || {};
+  recorrer(arboles, (n) => {
+    if (Array.isArray(n)) {
+      // Cada característica es un <li> dentro de <div key="caracteristicas-...">
+      if (n[0] === '$' && typeof n[2] === 'string' && n[2].startsWith('caracteristicas-')) {
+        recorrer(n[3], (li) => {
+          if (Array.isArray(li) && li[0] === '$' && li[1] === 'li') {
+            const texto = textoDe(li).trim();
+            if (texto) amenities.push(texto);
+          }
+        });
+      }
+      return;
+    }
 
-  // `amenities` es un mapa {clave: {label, value, group}}. Lo aplanamos a una
-  // lista de textos cortos para mostrar como chips.
-  const amenities = Object.values(data.amenities || {})
-    .map((a) => {
-      if (!a || !a.label) return null;
-      const v = a.value;
-      return v === '' || v == null ? a.label : `${a.label}: ${v}`;
-    })
-    .filter(Boolean);
+    // La página también trae propiedades similares: sólo valen las fotos de ésta.
+    if (
+      Array.isArray(n.images) &&
+      n.images.length > imagenes.length &&
+      n.images.every((f) => f && f.image_path && String(f.property_id) === limpio)
+    ) {
+      imagenes = n.images;
+    }
+
+    // El componente de la descripción recibe esa única prop.
+    if (!descripcion && typeof n.description === 'string' && Object.keys(n).length === 1) {
+      const ref = /^\$([0-9a-f]+)$/.exec(n.description);
+      descripcion = ref ? textos.get(ref[1]) || '' : n.description;
+    }
+  });
+
+  if (!imagenes.length && !descripcion) {
+    throw new Error(`CENTURY 21 no devolvió la ficha ${limpio}`);
+  }
+
+  const fotos = ordenarFotos(imagenes).map((f) => ({
+    grande: f.image_path,
+    thumb: f.thumbnail_path || f.image_path,
+    alt: '',
+  }));
 
   return {
     id: limpio,
-    titulo: (entity.encabezado || '').trim(),
-    descripcion: (entity.descripcion || data.descripcionMeta || '')
-      .replace(/\r\n/g, '\n')
-      .trim(),
-    ambientes: numeroONull(entity.ambientes),
-    expensas: numeroONull(entity.cuotaMantenimiento) || null,
-    amenities,
+    descripcion: descripcion.replace(/\r\n/g, '\n').trim(),
+    amenities: [...new Set(amenities)],
     fotos,
     totalFotos: fotos.length,
   };
 }
 
-module.exports = {
-  BASE,
-  ASESOR_ID,
-  ASESOR_FILTRO,
-  listarPropiedades,
-  detallePropiedad,
-};
+module.exports = { listarPropiedades, detallePropiedad };
